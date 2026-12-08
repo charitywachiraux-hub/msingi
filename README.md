@@ -1,0 +1,8 @@
+# Msingi
+
+Msingi, Swahili for "foundation", is Charity Wachira's design system. It has no brand of its own: products keep their own colours and fonts and use Msingi's tokens, components and rules. Bunge Hub is the first theme, Msingi v0.
+
+This is its own project, separate from the portfolio and from Bunge Hub.
+
+- `docs/MSINGI_PROJECT_START.md`: everything decided so far, and what is still open.
+- `WORKLOG.md`: what was decided, when and why. The portfolio case study is written from it.
