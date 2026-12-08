@@ -101,7 +101,7 @@ These ideas come from a design system you built at a previous employer, and you 
 
 ## 13. Then the case study (later, in the portfolio)
 
-Once the project exists, give the portfolio's Msingi session access to the new repo (its local folder path, or the GitHub link). It will read the code, the docs and the work log to write the case study.
+The project lives at `~/Projects/msingi`. The portfolio's Msingi session reads the code, the docs and the work log to write the case study.
 
 The case study follows your Onafriq design system page (`/projects/onafriq/design-system`): a facts strip (Company · My role · What I owned · Timeframe) and numbered sections 01 to 10, in Msingi's own look rather than Onafriq's. A first idea for the sections, to change as you like:
 
