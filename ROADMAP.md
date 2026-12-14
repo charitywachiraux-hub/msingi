@@ -20,7 +20,7 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [ ] 11. Search: ⌘K search across the docs
 - [ ] 12. Foundations made visual: colour swatches, type scale, spacing and radius examples
 - [ ] 13. Themes: switch the whole docs site between Msingi and the Bunge Hub theme
-- [ ] 14. Go public: GitHub repo and Vercel
+- [ ] 14. Go public: GitHub repo done (github.com/charitywachiraux-hub/msingi, 14 Dec 2026), Vercel next
 - [ ] 15. Portfolio: link the site and write the case study
 
 ## Decisions only Charity can make

@@ -33,3 +33,9 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Added `ROADMAP.md`: the order we work in, so the next step is always clear.
 - Wrote Chip as plain React (`chip.js`) and ChipGroup in its own file (`chip-group.js`), because only the group needs state. That keeps Chip usable anywhere, including server-rendered pages.
 - The Chip page has: static, interactive and selected chips, a working filter demo with `aria-pressed`, a chip group with "+N more", long labels, as a link, props, accessibility, and do and don't.
+
+## 14 Dec 2026: going public early
+
+- Decided to put the site live now and add pages one at a time, instead of waiting for all 15 steps.
+- Created the public repo github.com/charitywachiraux-hub/msingi and pushed `main`.
+- Vercel: imported from GitHub, so every push to `main` updates the live site.
