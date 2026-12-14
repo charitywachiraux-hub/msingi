@@ -1,5 +1,15 @@
+export interface NavItem {
+  title: string;
+  href: string;
+}
+
+export interface NavGroup {
+  title: string;
+  items: NavItem[];
+}
+
 // The docs sidebar. Add a page here when you add it under src/app/docs.
-export const docsNav = [
+export const docsNav: NavGroup[] = [
   {
     title: "Getting started",
     items: [
@@ -38,7 +48,7 @@ export const docsNav = [
   },
 ];
 
-export const headerNav = [
+export const headerNav: NavItem[] = [
   { title: "Docs", href: "/docs" },
   { title: "Components", href: "/docs/components" },
   { title: "Themes", href: "/docs/themes/bunge-hub" },

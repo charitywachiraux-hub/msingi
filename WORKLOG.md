@@ -38,4 +38,15 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 
 - Decided to put the site live now and add pages one at a time, instead of waiting for all 15 steps.
 - Created the public repo github.com/charitywachiraux-hub/msingi and pushed `main`.
-- Vercel: imported from GitHub, so every push to `main` updates the live site.
+- Vercel: the first import was never finished (GitHub showed no deployments). Charity then made a separate `msingi` project in her Vercel account, next to `portfolio`, and imported the repo.
+- Live at https://msingi-rho.vercel.app. Every push to `main` now updates it.
+
+## 14 Dec 2026: TypeScript
+
+- A developer friend recommended TypeScript over JavaScript. Charity agreed to switch now, while there were only 17 files, before adding more components.
+- Why it fits a design system: each component states exactly what it accepts, so a wrong prop (like `variant="primary"`) is underlined in the editor before anything breaks, and the editor suggests the right options. Most React design systems, shadcn/ui among them, are written in TypeScript.
+- Renamed every file to `.ts` or `.tsx`, added `tsconfig.json` with strict checking and moved `next.config` to TypeScript. Stayed on TypeScript 6, the version the linting tools already support.
+- Msingi components now export their types (`ButtonProps`, `ButtonVariant`, `ChipProps`, `ChipGroupProps`). ChipGroup takes plain labels, or any items when you pass `renderChip`.
+- The docs pages now show and copy the `.tsx` files, and the Chip props tables use the real type names.
+- Checked: type check, lint and production build all pass; the Button and Chip pages work, including the filter chips and "+N more".
+- Open question: offer a plain JavaScript copy of each component for people not using TypeScript.

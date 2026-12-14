@@ -8,6 +8,7 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [x] 2. Msingi comes first: no-colour core, light purple only for showing things (14 Dec 2026)
 - [x] 3. Button: live page with Preview / Code, states, props, accessibility (14 Dec 2026)
 - [x] 4. Chip: live page with filter chips and a chip group (14 Dec 2026)
+- [x] 14. Go public: repo github.com/charitywachiraux-hub/msingi, live at https://msingi-rho.vercel.app (14 Dec 2026)
 
 ## Next, in order
 
@@ -20,7 +21,6 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [ ] 11. Search: ⌘K search across the docs
 - [ ] 12. Foundations made visual: colour swatches, type scale, spacing and radius examples
 - [ ] 13. Themes: switch the whole docs site between Msingi and the Bunge Hub theme
-- [ ] 14. Go public: GitHub repo done (github.com/charitywachiraux-hub/msingi, 14 Dec 2026), Vercel next
 - [ ] 15. Portfolio: link the site and write the case study
 
 ## Decisions only Charity can make

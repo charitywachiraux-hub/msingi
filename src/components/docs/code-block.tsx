@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function CopyButton({ text }) {
+export function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -24,7 +24,7 @@ export function CopyButton({ text }) {
   );
 }
 
-export function CodeBlock({ code, title }) {
+export function CodeBlock({ code, title }: { code: string; title: string }) {
   return (
     <div className="overflow-hidden rounded-control border border-border">
       <div className="flex items-center justify-between border-b border-border bg-muted px-3 py-1.5">

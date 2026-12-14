@@ -6,8 +6,8 @@ import { Chip } from "@/msingi/chip";
 const options = ["Health", "Education", "Finance", "Agriculture", "Housing"];
 
 export default function ChipFilterDemo() {
-  const [on, setOn] = useState(["Health"]);
-  const toggle = (o) => setOn((list) => (list.includes(o) ? list.filter((x) => x !== o) : [...list, o]));
+  const [on, setOn] = useState<string[]>(["Health"]);
+  const toggle = (o: string) => setOn((list) => (list.includes(o) ? list.filter((x) => x !== o) : [...list, o]));
 
   return (
     <div className="flex flex-col items-center gap-4">

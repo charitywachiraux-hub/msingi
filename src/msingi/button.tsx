@@ -17,12 +17,30 @@
  * to your framework's own Link.
  */
 
+import type { ComponentPropsWithoutRef } from "react";
+
+export type ButtonVariant = "filled" | "outlined" | "text";
+export type ButtonSize = "sm" | "md";
+
+export interface ButtonStyleOptions {
+  /** How much the button stands out. Default: "outlined". */
+  variant?: ButtonVariant;
+  /** sm is 28px tall, md is 32px. Default: "md". */
+  size?: ButtonSize;
+  /** Stretch to the width of its container. Default: false. */
+  fullWidth?: boolean;
+  /** Extra classes, added last. */
+  className?: string;
+}
+
+export type ButtonProps = ButtonStyleOptions & ComponentPropsWithoutRef<"button">;
+
 const base =
   "inline-flex items-center justify-center gap-2 rounded-control border font-medium " +
   "whitespace-nowrap cursor-pointer transition-colors " +
   "disabled:cursor-not-allowed aria-disabled:pointer-events-none";
 
-const variants = {
+const variants: Record<ButtonVariant, string> = {
   filled:
     "border-transparent bg-accent text-accent-contrast hover:bg-accent-hover active:bg-accent-pressed " +
     "disabled:border-border disabled:bg-muted disabled:text-muted-foreground",
@@ -34,15 +52,20 @@ const variants = {
     "disabled:bg-transparent disabled:text-muted-foreground",
 };
 
-const sizes = {
+const sizes: Record<ButtonSize, string> = {
   sm: "h-7 px-2.5 text-xs",
   md: "h-8 px-3 text-sm",
 };
 
-export function buttonClasses({ variant = "outlined", size = "md", fullWidth = false, className } = {}) {
+export function buttonClasses({
+  variant = "outlined",
+  size = "md",
+  fullWidth = false,
+  className,
+}: ButtonStyleOptions = {}): string {
   return [base, variants[variant], sizes[size], fullWidth && "w-full", className].filter(Boolean).join(" ");
 }
 
-export function Button({ variant, size, fullWidth, className, type = "button", ...props }) {
+export function Button({ variant, size, fullWidth, className, type = "button", ...props }: ButtonProps) {
   return <button type={type} className={buttonClasses({ variant, size, fullWidth, className })} {...props} />;
 }

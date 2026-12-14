@@ -1,16 +1,29 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { CodeBlock } from "@/components/docs/code-block";
+
+type Tab = "preview" | "code";
+
+interface ComponentPreviewProps {
+  /** The code shown in the Code tab. */
+  code: string;
+  /** The live example shown in the Preview tab. */
+  children: ReactNode;
+  /** Where the example sits in the preview box. Default: "center". */
+  align?: "center" | "start";
+  /** The label above the code. Default: "tsx". */
+  title?: string;
+}
 
 /**
  * Shows a component live, with a switch to see the code that makes it.
  * Usage in MDX: <ComponentPreview code={`<Button>Save</Button>`}><Button>Save</Button></ComponentPreview>
  */
-export default function ComponentPreview({ code, children, align = "center" }) {
-  const [tab, setTab] = useState("preview");
+export default function ComponentPreview({ code, children, align = "center", title = "tsx" }: ComponentPreviewProps) {
+  const [tab, setTab] = useState<Tab>("preview");
   const id = useId();
-  const tabs = [
+  const tabs: { key: Tab; label: string }[] = [
     { key: "preview", label: "Preview" },
     { key: "code", label: "Code" },
   ];
@@ -51,7 +64,7 @@ export default function ComponentPreview({ code, children, align = "center" }) {
         </div>
       ) : (
         <div role="tabpanel" id={`${id}-code`} aria-labelledby={`${id}-code-tab`}>
-          <CodeBlock code={code} title="jsx" />
+          <CodeBlock code={code} title={title} />
         </div>
       )}
     </div>

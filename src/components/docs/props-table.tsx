@@ -1,4 +1,7 @@
-export default function PropsTable({ rows }) {
+/** One row: prop name, type, default, what it does. */
+export type PropRow = [prop: string, type: string, defaultValue: string, description: string];
+
+export default function PropsTable({ rows }: { rows: PropRow[] }) {
   return (
     <div className="my-6 overflow-x-auto rounded-control border border-border">
       <table className="w-full text-left text-sm">

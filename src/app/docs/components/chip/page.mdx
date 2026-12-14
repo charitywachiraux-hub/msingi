@@ -23,18 +23,18 @@ A small, fully rounded label for a tag, a topic or a filter.
 
 ## Installation
 
-Copy this file into your project, for example into `components/msingi/chip.js`. It is plain React, so it works in Next.js, React Router or any React app.
+Copy this file into your project, for example into `components/msingi/chip.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
 
 <ComponentSource name="chip" />
 
-For the chip group, also copy `chip-group.js`.
+For the chip group, also copy `chip-group.tsx`.
 
 <ComponentSource name="chip-group" />
 
 ## Usage
 
 <CodeBlock
-  title="jsx"
+  title="tsx"
   code={`import { Chip } from "@/components/msingi/chip";
 
 export default function Example() {
@@ -110,7 +110,7 @@ A chip never grows wider than its container. A long label is cut off with "…",
 For a chip that goes to another page, give your framework's own link the chip classes with `chipClasses()`.
 
 <CodeBlock
-  title="jsx"
+  title="tsx"
   code={`import Link from "next/link"; // or: import { Link } from "react-router";
 import { chipClasses } from "@/components/msingi/chip";
 
@@ -125,8 +125,8 @@ import { chipClasses } from "@/components/msingi/chip";
 
 <PropsTable
   rows={[
-    ["children", "node", "", "The label."],
-    ["onClick", "function", "", "Makes the chip a button."],
+    ["children", "ReactNode", "", "The label."],
+    ["onClick", "(event) => void", "", "Makes the chip a button."],
     ["selected", "boolean", "", "Makes the chip a filter that turns on and off."],
     ["className", "string", "", "Extra classes, added after Msingi's."],
   ]}
@@ -137,9 +137,9 @@ import { chipClasses } from "@/components/msingi/chip";
 <PropsTable
   rows={[
     ["label", "string", "", "A short label shown before the chips."],
-    ["items", "array", "", "The chip labels, or any items you show with renderChip."],
+    ["items", "T[]", "", "The chip labels, or any items you show with renderChip."],
     ["step", "number", "5", "How many chips show at first, and how many each \"+N more\" adds."],
-    ["renderChip", "function", "", "Draws each item your way, for example as a link."],
+    ["renderChip", "(item: T, index: number) => ReactNode", "", "Draws each item your way, for example as a link."],
   ]}
 />
 

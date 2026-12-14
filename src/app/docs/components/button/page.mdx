@@ -16,14 +16,14 @@ Starts an action, like saving, searching or opening a filter.
 
 ## Installation
 
-Msingi is not a package to install. Copy this file into your project, for example into `components/msingi/button.js`. It is plain React, so it works in Next.js, React Router or any React app.
+Msingi is not a package to install. Copy this file into your project, for example into `components/msingi/button.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app, and your editor will suggest the right props as you type.
 
 <ComponentSource name="button" />
 
 ## Usage
 
 <CodeBlock
-  title="jsx"
+  title="tsx"
   code={`import { Button } from "@/components/msingi/button";
 
 export default function Example() {
@@ -94,7 +94,7 @@ Hover over these buttons, click and hold them, or press Tab to move the keyboard
 For navigation that should look like a button, give your framework's own link the same classes with `buttonClasses()`. That keeps Msingi free of any one framework.
 
 <CodeBlock
-  title="jsx"
+  title="tsx"
   code={`import Link from "next/link"; // or: import { Link } from "react-router";
 import { buttonClasses } from "@/components/msingi/button";
 
