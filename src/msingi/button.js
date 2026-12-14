@@ -1,0 +1,48 @@
+/**
+ * Msingi Button: the one way to render an action.
+ *
+ * Variants
+ * - filled:   the main action in a group. Use one per group.
+ * - outlined: secondary actions, like filters, pagination or "load more".
+ * - text:     quiet actions that sit inside content.
+ *
+ * Sizes: sm (28px) for dense rows, md (32px) for toolbars and forms.
+ *
+ * States are built in: hover, pressed, keyboard focus and disabled. Colours
+ * come from Msingi's role tokens, so a product's theme changes the look
+ * without changing this file.
+ *
+ * Plain React, no framework imports, so it works in Next.js, React Router or
+ * any React app. For a link that looks like a button, pass buttonClasses()
+ * to your framework's own Link.
+ */
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-control border font-medium " +
+  "whitespace-nowrap cursor-pointer transition-colors " +
+  "disabled:cursor-not-allowed aria-disabled:pointer-events-none";
+
+const variants = {
+  filled:
+    "border-transparent bg-accent text-accent-contrast hover:bg-accent-hover active:bg-accent-pressed " +
+    "disabled:border-border disabled:bg-muted disabled:text-muted-foreground",
+  outlined:
+    "border-border bg-background text-foreground hover:border-foreground hover:bg-hover active:bg-pressed " +
+    "disabled:border-border disabled:bg-background disabled:text-muted-foreground",
+  text:
+    "border-transparent bg-transparent text-foreground hover:bg-hover active:bg-pressed " +
+    "disabled:bg-transparent disabled:text-muted-foreground",
+};
+
+const sizes = {
+  sm: "h-7 px-2.5 text-xs",
+  md: "h-8 px-3 text-sm",
+};
+
+export function buttonClasses({ variant = "outlined", size = "md", fullWidth = false, className } = {}) {
+  return [base, variants[variant], sizes[size], fullWidth && "w-full", className].filter(Boolean).join(" ");
+}
+
+export function Button({ variant, size, fullWidth, className, type = "button", ...props }) {
+  return <button type={type} className={buttonClasses({ variant, size, fullWidth, className })} {...props} />;
+}

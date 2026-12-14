@@ -19,6 +19,8 @@
   --accent-contrast: #ffffff;
   --hover: color-mix(in srgb, var(--foreground) 4%, var(--background));
   --pressed: color-mix(in srgb, var(--foreground) 8%, var(--background));
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, var(--background));
+  --accent-pressed: color-mix(in srgb, var(--accent) 80%, var(--background));
   --highlight: #f3effd;
   --highlight-foreground: #5b3fb5;
   --focus: #7c5cdb;
@@ -47,6 +49,8 @@
   --color-accent: var(--accent);
   --color-accent-contrast: var(--accent-contrast);
   --color-hover: var(--hover);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
   --color-pressed: var(--pressed);
   --color-focus: var(--focus);
   --color-highlight: var(--highlight);

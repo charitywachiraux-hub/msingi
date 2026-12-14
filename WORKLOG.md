@@ -21,3 +21,9 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Charity set the framing: Msingi is the foundation and came first. Bunge Hub is a product built on it, with its own theme. Msingi was never made for Bunge Hub alone, the same way Material UI was not made only for Google.
 - Removed every line that said components "came from" Bunge Hub or that Msingi started with a Bunge Hub audit. Dropped the "Msingi v0" label for Bunge Hub.
 - Msingi core has no colour: black, white and greys. A light purple is used only for showing things on the docs site (the sidebar highlight, a badge and the focus ring). All purple pairs pass WCAG AA (4.8:1 to 9.5:1).
+
+## 14 Dec 2026: live Button page
+
+- Wrote the Msingi Button as plain React in `src/msingi/button.js`, with no framework imports, so the same file works in Next.js, React Router or any React app. Links use `buttonClasses()` on the framework's own Link.
+- Built the docs pieces every component page will reuse: a Preview / Code switch with a copy button, the full source file read straight from `src/msingi`, and a props table.
+- The Button page now has: a live preview, installation (copy the file), usage, variants, sizes, states you can hover, press and Tab to, disabled, full width, as a link, props, accessibility, and do and don't. This page is the template for every other component.
