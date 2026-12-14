@@ -27,3 +27,9 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Wrote the Msingi Button as plain React in `src/msingi/button.js`, with no framework imports, so the same file works in Next.js, React Router or any React app. Links use `buttonClasses()` on the framework's own Link.
 - Built the docs pieces every component page will reuse: a Preview / Code switch with a copy button, the full source file read straight from `src/msingi`, and a props table.
 - The Button page now has: a live preview, installation (copy the file), usage, variants, sizes, states you can hover, press and Tab to, disabled, full width, as a link, props, accessibility, and do and don't. This page is the template for every other component.
+
+## 14 Dec 2026: Chip page and roadmap
+
+- Added `ROADMAP.md`: the order we work in, so the next step is always clear.
+- Wrote Chip as plain React (`chip.js`) and ChipGroup in its own file (`chip-group.js`), because only the group needs state. That keeps Chip usable anywhere, including server-rendered pages.
+- The Chip page has: static, interactive and selected chips, a working filter demo with `aria-pressed`, a chip group with "+N more", long labels, as a link, props, accessibility, and do and don't.

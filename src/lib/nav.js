@@ -19,7 +19,10 @@ export const docsNav = [
   },
   {
     title: "Components",
-    items: [{ title: "Button", href: "/docs/components/button" }],
+    items: [
+      { title: "Button", href: "/docs/components/button" },
+      { title: "Chip", href: "/docs/components/chip" },
+    ],
   },
   {
     title: "Patterns",

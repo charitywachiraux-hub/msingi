@@ -1,0 +1,32 @@
+# Msingi roadmap
+
+The order we work in. Take the next one down the list; no need to choose each time. Tick it off here when it's done, and log the details in `WORKLOG.md`.
+
+## Done
+
+- [x] 1. Site shell: home page, docs with a sidebar, light and dark mode (14 Dec 2026)
+- [x] 2. Msingi comes first: no-colour core, light purple only for showing things (14 Dec 2026)
+- [x] 3. Button: live page with Preview / Code, states, props, accessibility (14 Dec 2026)
+- [x] 4. Chip: live page with filter chips and a chip group (14 Dec 2026)
+
+## Next, in order
+
+- [ ] 5. Phone menu: the docs sidebar on small screens (next)
+- [ ] 6. Pagination: live page
+- [ ] 7. Tooltip: live page
+- [ ] 8. Toggle group: the filter pills, as a live page
+- [ ] 9. Empty state: live page
+- [ ] 10. Avatar: live page
+- [ ] 11. Search: ⌘K search across the docs
+- [ ] 12. Foundations made visual: colour swatches, type scale, spacing and radius examples
+- [ ] 13. Themes: switch the whole docs site between Msingi and the Bunge Hub theme
+- [ ] 14. Go public: GitHub repo and Vercel
+- [ ] 15. Portfolio: link the site and write the case study
+
+## Decisions only Charity can make
+
+These don't block the list above, but some pages show placeholders until they're decided.
+
+- Msingi core's own font (Geist is the placeholder).
+- Icons: Untitled UI Icons (decided 16 Nov) or your Figma icon set (Linear PF-7).
+- Is the plan to work across tech stacks final: tokens as CSS variables, CSS classes, and one React component set?

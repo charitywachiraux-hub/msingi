@@ -1,0 +1,158 @@
+import { Chip } from "@/msingi/chip";
+import { ChipGroup } from "@/msingi/chip-group";
+import ChipKindsDemo from "@/components/docs/examples/chip-kinds-demo";
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import ChipFilterDemo from "@/components/docs/examples/chip-filter-demo";
+
+export const metadata = { title: "Chip" };
+
+# Chip
+
+A small, fully rounded label for a tag, a topic or a filter.
+
+<ComponentPreview code={`<Chip>Health</Chip>
+<Chip>Education</Chip>
+<Chip>Finance</Chip>`}>
+  <Chip>Health</Chip>
+  <Chip>Education</Chip>
+  <Chip>Finance</Chip>
+</ComponentPreview>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/chip.js`. It is plain React, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="chip" />
+
+For the chip group, also copy `chip-group.js`.
+
+<ComponentSource name="chip-group" />
+
+## Usage
+
+<CodeBlock
+  title="jsx"
+  code={`import { Chip } from "@/components/msingi/chip";
+
+export default function Example() {
+  return <Chip>Health</Chip>;
+}`}
+/>
+
+## Kinds
+
+A chip is **static** when it only shows a label. It becomes **interactive** when you give it `onClick`, and a **filter** when you give it `selected`. A selected chip uses the filled accent, like a filled button.
+
+<ComponentPreview
+  code={`<Chip>Static</Chip>
+<Chip onClick={() => {}}>Interactive</Chip>
+<Chip selected>Selected</Chip>
+<Chip selected={false}>Not selected</Chip>`}
+>
+  <ChipKindsDemo />
+</ComponentPreview>
+
+## As a filter
+
+Click the chips to turn them on and off. Each one is a real button that tells screen readers whether it is on.
+
+<ComponentPreview
+  code={`const [on, setOn] = useState(["Health"]);
+const toggle = (o) =>
+  setOn((list) => (list.includes(o) ? list.filter((x) => x !== o) : [...list, o]));
+
+{options.map((o) => (
+  <Chip key={o} selected={on.includes(o)} onClick={() => toggle(o)}>
+    {o}
+  </Chip>
+))}`}
+>
+  <ChipFilterDemo />
+</ComponentPreview>
+
+## Chip group
+
+A labelled row of chips. It shows five, then "+N more" reveals five more at a time, so long lists stay short.
+
+<ComponentPreview
+  align="start"
+  code={`<ChipGroup
+  label="Topics"
+  items={["Health", "Education", "Finance", "Agriculture", "Housing",
+          "Roads", "Water", "Security", "Trade", "Energy", "Land", "Youth"]}
+/>`}
+>
+  <ChipGroup
+    label="Topics"
+    items={["Health", "Education", "Finance", "Agriculture", "Housing", "Roads", "Water", "Security", "Trade", "Energy", "Land", "Youth"]}
+  />
+</ComponentPreview>
+
+## Long labels
+
+A chip never grows wider than its container. A long label is cut off with "…", so give the chip a `title` with the full text.
+
+<ComponentPreview code={`<div className="w-48">
+  <Chip title="The Public Finance Management (Amendment) Bill">
+    The Public Finance Management (Amendment) Bill
+  </Chip>
+</div>`}>
+  <div className="w-48">
+    <Chip title="The Public Finance Management (Amendment) Bill">The Public Finance Management (Amendment) Bill</Chip>
+  </div>
+</ComponentPreview>
+
+## As a link
+
+For a chip that goes to another page, give your framework's own link the chip classes with `chipClasses()`.
+
+<CodeBlock
+  title="jsx"
+  code={`import Link from "next/link"; // or: import { Link } from "react-router";
+import { chipClasses } from "@/components/msingi/chip";
+
+<Link href="/topics/health" className={chipClasses({ interactive: true })}>
+  Health
+</Link>`}
+/>
+
+## Props
+
+### Chip
+
+<PropsTable
+  rows={[
+    ["children", "node", "", "The label."],
+    ["onClick", "function", "", "Makes the chip a button."],
+    ["selected", "boolean", "", "Makes the chip a filter that turns on and off."],
+    ["className", "string", "", "Extra classes, added after Msingi's."],
+  ]}
+/>
+
+### ChipGroup
+
+<PropsTable
+  rows={[
+    ["label", "string", "", "A short label shown before the chips."],
+    ["items", "array", "", "The chip labels, or any items you show with renderChip."],
+    ["step", "number", "5", "How many chips show at first, and how many each \"+N more\" adds."],
+    ["renderChip", "function", "", "Draws each item your way, for example as a link."],
+  ]}
+/>
+
+## Accessibility
+
+- A filter chip is a real `<button>` with `aria-pressed`, so screen readers say whether it is on or off.
+- A static chip is plain text, so it is not announced as something to click.
+- The keyboard focus ring is always visible.
+- Text and background pairs pass WCAG AA in light and dark mode.
+
+## Do and don't
+
+- **Do** keep labels to one or two words.
+- **Do** use a chip group when there could be more than five chips.
+- **Don't** use a chip for a main action. Use a [Button](/docs/components/button).
+- **Don't** make a static chip look clickable.
