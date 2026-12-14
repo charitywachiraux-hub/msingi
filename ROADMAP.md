@@ -9,18 +9,18 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [x] 3. Button: live page with Preview / Code, states, props, accessibility (14 Dec 2026)
 - [x] 4. Chip: live page with filter chips and a chip group (14 Dec 2026)
 - [x] 14. Go public: repo github.com/charitywachiraux-hub/msingi, live at https://msingi-rho.vercel.app (14 Dec 2026)
+- [x] 6. Pagination: live page with links or buttons, seven steady slots, and a phone layout (14 Dec 2026)
 
 ## Next, in order
 
-- [ ] 5. Phone menu: the docs sidebar on small screens (next)
-- [ ] 6. Pagination: live page
-- [ ] 7. Tooltip: live page
+- [ ] 7. Tooltip: live page (next)
 - [ ] 8. Toggle group: the filter pills, as a live page
 - [ ] 9. Empty state: live page
 - [ ] 10. Avatar: live page
 - [ ] 11. Search: ⌘K search across the docs
 - [ ] 12. Foundations made visual: colour swatches, type scale, spacing and radius examples
 - [ ] 13. Themes: switch the whole docs site between Msingi and the Bunge Hub theme
+- [ ] 5. Phone menu: a simple way to move between docs pages on a phone. Moved later (14 Dec 2026): the docs site is web first. Do it before step 15, because people opening the portfolio link on a phone need to get around.
 - [ ] 15. Portfolio: link the site and write the case study
 
 ## Decisions only Charity can make
