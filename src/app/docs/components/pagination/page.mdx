@@ -1,0 +1,139 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import PaginationDemo from "@/components/docs/examples/pagination-demo";
+
+export const metadata = { title: "Pagination" };
+
+# Pagination
+
+Moves between pages of a long list, like bills, members or search results.
+
+<ComponentPreview code={`<Pagination page={page} totalPages={12} getHref={(p) => \`?page=\${p}\`} />`}>
+  <PaginationDemo totalPages={12} start={5} />
+</ComponentPreview>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/pagination.tsx`. It uses the Msingi Button, so copy `button.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="pagination" />
+
+## Usage
+
+Give each page its own address with `getHref`. People can then share a page, open it in a new tab and use the back button.
+
+<CodeBlock
+  title="tsx"
+  code={`import { Pagination } from "@/components/msingi/pagination";
+
+export default function Bills({ page, totalPages }: { page: number; totalPages: number }) {
+  return (
+    <Pagination
+      page={page}
+      totalPages={totalPages}
+      getHref={(p) => \`?page=\${p}\`}
+    />
+  );
+}`}
+/>
+
+## With your framework's Link
+
+By default each page is a plain `<a>`. Pass `renderLink` to use your framework's own Link, so moving between pages doesn't reload the whole site. That keeps Msingi free of any one framework.
+
+<CodeBlock
+  title="tsx"
+  code={`import Link from "next/link"; // or: import { Link } from "react-router";
+
+<Pagination
+  page={page}
+  totalPages={totalPages}
+  getHref={(p) => \`?page=\${p}\`}
+  renderLink={({ href, ...props }) => <Link href={href} {...props} />}
+/>`}
+/>
+
+## Always seven slots
+
+With many pages, Pagination shows the first and last page, the current page and one on each side, with "…" for the gaps. It always uses the same seven slots, so Previous and Next stay where they are as you click through, and only move a little when the numbers get longer. Try it: click **Next** a few times.
+
+<ComponentPreview code={`<Pagination page={page} totalPages={20} onPageChange={setPage} />`}>
+  <PaginationDemo totalPages={20} />
+</ComponentPreview>
+
+With seven pages or fewer, every page is shown.
+
+<ComponentPreview code={`<Pagination page={page} totalPages={5} onPageChange={setPage} />`}>
+  <PaginationDemo totalPages={5} start={2} />
+</ComponentPreview>
+
+## When you don't know the total
+
+Some lists can't count their pages cheaply. Leave out `totalPages` and say whether there is a next page with `hasMore`. Pagination then shows "Page 3" between Previous and Next.
+
+<ComponentPreview code={`<Pagination page={page} hasMore={hasMore} onPageChange={setPage} />`}>
+  <PaginationDemo />
+</ComponentPreview>
+
+## First and last page
+
+On the first page, **Previous** stays in its place but is turned off. On the last page, **Next** does the same. Nothing moves or disappears, so the layout stays steady.
+
+## Sizes
+
+**md** (32px) is the default. Use **sm** (28px) under dense tables.
+
+<ComponentPreview code={`<Pagination size="sm" page={page} totalPages={12} onPageChange={setPage} />`}>
+  <PaginationDemo totalPages={12} start={3} size="sm" />
+</ComponentPreview>
+
+## On small screens
+
+The docs site is made for bigger screens, but Msingi components work everywhere. Below 640px the page numbers fold into "Page 5 of 12", and Previous and Next keep only their arrows. Make your browser narrow to see it.
+
+## Buttons instead of links
+
+When a list lives inside the page, with no address for each page, pass `onPageChange` instead of `getHref`. The pages become buttons.
+
+<CodeBlock
+  title="tsx"
+  code={`const [page, setPage] = useState(1);
+
+<Pagination page={page} totalPages={8} onPageChange={setPage} />`}
+/>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["page", "number", "", "The page being shown, counting from 1."],
+    ["totalPages", "number", "", "How many pages there are. Leave it out when you don't know."],
+    ["hasMore", "boolean", "false", "Without totalPages: is there a page after this one?"],
+    ["getHref", "(page: number) => string", "", "The address of a page. Makes each page a link."],
+    ["renderLink", "(props) => ReactNode", "a plain <a>", "Draws links with your framework's Link."],
+    ["onPageChange", "(page: number) => void", "", "Called with the new page, when pages are buttons."],
+    ["siblings", "number", "1", "How many pages to show on each side of the current one."],
+    ["size", '"sm" | "md"', '"md"', "28px or 32px tall."],
+    ["label", "string", '"Pagination"', "Names the navigation for screen readers."],
+    ["className", "string", "", "Extra classes on the <nav>."],
+  ]}
+/>
+
+The file also exports `paginationRange(page, totalPages, siblings)`, which returns the pages to show, if you want to build your own look.
+
+## Accessibility
+
+- It is a `<nav>` named "Pagination", so screen reader users can jump straight to it. Give it a different `label` if a page has more than one.
+- The current page is marked with `aria-current="page"`, and is filled so it doesn't rely on colour alone.
+- Every page is read out as "Page 5", and the arrows as "Previous page" and "Next page".
+- Previous and Next are turned off at the ends, not removed, so keyboard focus doesn't jump.
+- Numbers use even-width digits, so they line up and don't wobble.
+
+## Do and don't
+
+- **Do** use links with `getHref`, so every page has an address.
+- **Do** put Pagination below the list, centred or lined up with the list's left edge.
+- **Don't** use Pagination for a few items. Under about 20, show them all.
+- **Don't** use Pagination for a feed people scroll through. Use a "Load more" button instead.

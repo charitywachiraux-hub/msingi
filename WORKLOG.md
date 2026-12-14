@@ -50,3 +50,21 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - The docs pages now show and copy the `.tsx` files, and the Chip props tables use the real type names.
 - Checked: type check, lint and production build all pass; the Button and Chip pages work, including the filter chips and "+N more".
 - Open question: offer a plain JavaScript copy of each component for people not using TypeScript.
+- Merged to `main` and pushed; the live site updated in about 20 seconds.
+
+## 14 Dec 2026: web first
+
+- Charity decided the docs site is web first, not mobile first: people build interfaces on bigger screens, so that is where the docs are mostly read.
+- The phone menu (step 5) moves later, to just before linking the site from the portfolio. On phones the goal is only to show the pages respond and can be moved between.
+- This is about the docs site only. The components themselves stay responsive and touch friendly, because products built on Msingi, like Bunge Hub, are used on phones.
+
+## 14 Dec 2026: Pagination page
+
+- Wrote Pagination as plain React (`pagination.tsx`), built on the Msingi Button. Bunge Hub's own pagination showed what a real product needs: page links with `?page=`, and lists that only know whether there is a next page.
+- Framework free, like Button and Chip: `getHref` makes each page a link, `renderLink` lets a product use its framework's Link (Next.js or React Router), and `onPageChange` makes the pages buttons for lists with no address per page.
+- Changes from Bunge Hub's version, decided for Msingi:
+  - Always seven slots (first, last, current, one on each side, and "…" for gaps), so it stays steady while you click. "…" never hides just one page.
+  - Previous and Next stay in place, turned off, on the first and last page, instead of disappearing, so the layout and keyboard focus don't jump.
+  - Words with the arrows ("← Previous", "Next →"), and every control has a name for screen readers ("Page 5", "Previous page").
+  - On phones the numbers fold into "Page 5 of 12" with arrow buttons, which shows the components are responsive even though the docs are web first.
+- Checked: the page-number logic in all 820 cases up to 40 pages; clicking through the live demos; the phone layout at 375px; type check, lint and build.
