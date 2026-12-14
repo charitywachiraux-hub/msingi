@@ -1,0 +1,42 @@
+// The docs sidebar. Add a page here when you add it under src/app/docs.
+export const docsNav = [
+  {
+    title: "Getting started",
+    items: [
+      { title: "Introduction", href: "/docs" },
+      { title: "Principles", href: "/docs/principles" },
+    ],
+  },
+  {
+    title: "Foundations",
+    items: [
+      { title: "Colour", href: "/docs/foundations/colour" },
+      { title: "Typography", href: "/docs/foundations/typography" },
+      { title: "Spacing", href: "/docs/foundations/spacing" },
+      { title: "Radius", href: "/docs/foundations/radius" },
+      { title: "Icons", href: "/docs/foundations/icons" },
+    ],
+  },
+  {
+    title: "Components",
+    items: [{ title: "Button", href: "/docs/components/button" }],
+  },
+  {
+    title: "Patterns",
+    items: [{ title: "Layout", href: "/docs/patterns/layout" }],
+  },
+  {
+    title: "Themes",
+    items: [{ title: "Bunge Hub", href: "/docs/themes/bunge-hub" }],
+  },
+  {
+    title: "More",
+    items: [{ title: "Changelog", href: "/docs/changelog" }],
+  },
+];
+
+export const headerNav = [
+  { title: "Docs", href: "/docs" },
+  { title: "Components", href: "/docs/components" },
+  { title: "Themes", href: "/docs/themes/bunge-hub" },
+];

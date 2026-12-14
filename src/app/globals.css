@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Dark mode follows the .dark class on <html>, set by the theme toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Msingi core tokens.
+  These neutral values are placeholders for the site shell. Msingi core's own
+  colours and fonts are still to be decided. Bunge Hub becomes a theme later.
+*/
+:root {
+  --background: #ffffff;
+  --foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --border: #e4e4e7;
+  --accent: #18181b;
+  --accent-contrast: #ffffff;
+  --hover: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  --pressed: color-mix(in srgb, var(--foreground) 8%, var(--background));
+  --focus: #2563eb;
+  --radius-control: 4px;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --accent: #fafafa;
+  --accent-contrast: #09090b;
+  --focus: #60a5fa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-hover: var(--hover);
+  --color-pressed: var(--pressed);
+  --color-focus: var(--focus);
+  --radius-control: var(--radius-control);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Every interactive element gets a visible keyboard focus ring. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

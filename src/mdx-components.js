@@ -1,0 +1,25 @@
+import Link from "next/link";
+
+// How Markdown in the docs pages is styled.
+const components = {
+  h1: (props) => <h1 className="mb-3 text-3xl font-bold tracking-tight" {...props} />,
+  h2: (props) => (
+    <h2 className="mb-3 mt-10 border-b border-border pb-2 text-xl font-semibold tracking-tight" {...props} />
+  ),
+  h3: (props) => <h3 className="mb-2 mt-8 text-lg font-semibold" {...props} />,
+  p: (props) => <p className="mb-4 leading-7 text-muted-foreground [&:first-of-type]:text-lg" {...props} />,
+  ul: (props) => <ul className="mb-4 ml-6 list-disc space-y-1 leading-7 text-muted-foreground" {...props} />,
+  ol: (props) => <ol className="mb-4 ml-6 list-decimal space-y-1 leading-7 text-muted-foreground" {...props} />,
+  strong: (props) => <strong className="font-semibold text-foreground" {...props} />,
+  code: (props) => <code className="rounded-control bg-muted px-1.5 py-0.5 font-mono text-sm" {...props} />,
+  a: ({ href = "", ...props }) =>
+    href.startsWith("/") ? (
+      <Link href={href} className="font-medium text-foreground underline underline-offset-4" {...props} />
+    ) : (
+      <a href={href} className="font-medium text-foreground underline underline-offset-4" {...props} />
+    ),
+};
+
+export function useMDXComponents() {
+  return components;
+}
