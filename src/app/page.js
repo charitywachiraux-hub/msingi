@@ -8,12 +8,12 @@ const pillars = [
   },
   {
     title: "Components",
-    text: "Built and used in a real product first, then documented with every state.",
+    text: "Real React components you can see, try and copy, documented with every state.",
     href: "/docs/components",
   },
   {
     title: "Themes",
-    text: "Each product keeps its own colours and fonts. Bunge Hub is the first theme.",
+    text: "Each product brings its own colours and fonts. Msingi stays the same underneath.",
     href: "/docs/themes/bunge-hub",
   },
 ];
@@ -22,7 +22,9 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-screen-xl px-4 sm:px-6">
       <section className="py-20 sm:py-28">
-        <p className="text-sm font-medium text-muted-foreground">Msingi means foundation in Swahili</p>
+        <p className="inline-block rounded-full bg-highlight px-3 py-1 text-sm font-medium text-highlight-foreground">
+          Msingi means foundation in Swahili
+        </p>
         <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
           A foundation for building interfaces.
         </h1>

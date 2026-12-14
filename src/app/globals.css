@@ -5,8 +5,9 @@
 
 /*
   Msingi core tokens.
-  These neutral values are placeholders for the site shell. Msingi core's own
-  colours and fonts are still to be decided. Bunge Hub becomes a theme later.
+  Msingi has no brand colour: core is black, white and greys. Products add
+  their own colours as a theme. The light purple is only for showing things
+  on this site (highlights and the focus ring), not a brand colour.
 */
 :root {
   --background: #ffffff;
@@ -18,7 +19,9 @@
   --accent-contrast: #ffffff;
   --hover: color-mix(in srgb, var(--foreground) 4%, var(--background));
   --pressed: color-mix(in srgb, var(--foreground) 8%, var(--background));
-  --focus: #2563eb;
+  --highlight: #f3effd;
+  --highlight-foreground: #5b3fb5;
+  --focus: #7c5cdb;
   --radius-control: 4px;
 }
 
@@ -30,7 +33,9 @@
   --border: #27272a;
   --accent: #fafafa;
   --accent-contrast: #09090b;
-  --focus: #60a5fa;
+  --highlight: #221a3a;
+  --highlight-foreground: #cbbcf6;
+  --focus: #a993ec;
 }
 
 @theme inline {
@@ -44,6 +49,8 @@
   --color-hover: var(--hover);
   --color-pressed: var(--pressed);
   --color-focus: var(--focus);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --radius-control: var(--radius-control);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);

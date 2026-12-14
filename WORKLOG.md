@@ -15,3 +15,9 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Added first pages from decisions already made: Introduction, Principles, Colour, Typography, Spacing, Radius, Icons, Button, Layout, Bunge Hub theme and Changelog.
 - The colours and font (Geist) are neutral placeholders until Msingi core's own look is decided.
 - Not done yet: a menu for phones (the sidebar is hidden on small screens), search, live component examples with code, and putting it on Vercel.
+
+## 14 Dec 2026: Msingi comes first
+
+- Charity set the framing: Msingi is the foundation and came first. Bunge Hub is a product built on it, with its own theme. Msingi was never made for Bunge Hub alone, the same way Material UI was not made only for Google.
+- Removed every line that said components "came from" Bunge Hub or that Msingi started with a Bunge Hub audit. Dropped the "Msingi v0" label for Bunge Hub.
+- Msingi core has no colour: black, white and greys. A light purple is used only for showing things on the docs site (the sidebar highlight, a badge and the focus ring). All purple pairs pass WCAG AA (4.8:1 to 9.5:1).

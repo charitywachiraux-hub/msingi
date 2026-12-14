@@ -19,7 +19,7 @@
 1. **Msingi core:** tokens, components and rules, with no brand.
 2. **Product themes:** each product keeps its own colours and fonts but uses Msingi's components and rules.
 
-**Bunge Hub is the first theme, called "Msingi v0".** It lives in the Bunge Hub codebase (github.com/mwananchi-tech/bunge-hub, live at https://bunge-hub.mwananchi.tech). Everything built so far was built there.
+**Msingi came first. Bunge Hub is a product built on it** (github.com/mwananchi-tech/bunge-hub, live at https://bunge-hub.mwananchi.tech). Bunge Hub took Msingi's components and rules and added its own theme: colours and fonts. Msingi was never made for Bunge Hub alone, the same way Material UI was not made only for Google.
 
 ## 4. Working across tech stacks (proposed 13 Nov 2026, not final)
 
@@ -31,7 +31,7 @@ Bunge Hub (React Router) and a Msingi docs site (Next.js) would prove it works i
 
 ## 5. Principles (decided)
 
-- **Built from what exists, not invented.** The Bunge Hub audit came first, then the system.
+- **A foundation, not a brand.** Msingi core has no colour. Black, white and greys, with a light purple only for showing things on the docs site. Colour comes from each product's theme.
 - **Solid colours over transparency.** State colours are solid, pre-mixed with `color-mix()`, for example the accent at 8% on the page background. Transparency is only for scrims and overlays. (This was recommended, but your final yes isn't written down. See "Still open".)
 - **Accessibility first.**
   - Every text and background pair is checked against WCAG.
@@ -53,7 +53,7 @@ These ideas come from a design system you built at a previous employer, and you 
 - **Spacing:** the 8px grid, with 4px for tight spots. An icon sits 8px from its label.
 - **Radius:** one control radius of 4px for buttons, inputs and tiles. Pills are fully rounded.
 - **Colour roles (tokens):** accent-contrast, hover, pressed, subtle, subtle-pressed, focus and secondary.
-- **Contrast fixes found in Bunge Hub (good "before and after" material):**
+- **Contrast fixes in the Bunge Hub theme (good "before and after" material):**
   - White on the dark-mode accent was 3.1:1, so it now uses dark text at 6.0:1.
   - Gold text was 2.3:1, so it now uses a darker gold.
 
@@ -66,7 +66,7 @@ These ideas come from a design system you built at a previous employer, and you 
 - Clickable tiles have a quiet "View" that turns red with a sliding → on hover.
 - No duplicate controls.
 
-## 9. Components built so far (all in Bunge Hub, which is Msingi v0)
+## 9. Components so far (Bunge Hub uses these with its own theme)
 
 - `Button` / `ButtonLink`: filled, outlined and text. Sizes sm (28px) and md (32px). States: hover, pressed, focus and disabled.
 - The colour role tokens listed above.
@@ -88,13 +88,13 @@ These ideas come from a design system you built at a previous employer, and you 
 3. **Solid or transparent state colours:** solid was recommended. Say yes or no.
 4. **Icons:** Untitled UI (16 Nov) or your Figma icon set (PF-7)?
 5. **Your role and time frame** for the case study.
-6. **What goes in v1 of the docs:** foundations, components, patterns, the handoff story, Bunge Hub as the first theme.
+6. **What goes in v1 of the docs:** foundations, components, patterns, the handoff story, Bunge Hub as a product theme.
 
 ## 12. Suggested setup for the new project (proposed)
 
 - **Repo:** its own GitHub repo, for example `msingi`.
 - **Stack:** Next.js docs site, with the three layers from section 4 as folders, for example `tokens/`, `css/` and `react/`.
-- **Docs sections (shadcn style):** Introduction, Principles, Foundations (colour, type, spacing, radius, icons), Components (one page per component, with live examples, states and do/don't), Patterns (the layout rules), Themes (Bunge Hub as v0), Changelog.
+- **Docs sections (shadcn style):** Introduction, Principles, Foundations (colour, type, spacing, radius, icons), Components (one page per component, with live examples, states and do/don't), Patterns (the layout rules), Themes (Bunge Hub as one product theme), Changelog.
 - **Branch names** follow Linear: for example `pf-6-design-system`.
 - **No AI co-author lines** in commits or PRs.
 - **Keep a work log** (`WORKLOG.md`): what you decided and why, each PR, and where AI did the work. That log becomes the case study's "how it was made" section.
@@ -112,8 +112,8 @@ The case study follows your Onafriq design system page (`/projects/onafriq/desig
 5. Components
 6. Patterns (layout rules)
 7. Handoff: AI and pull requests instead of Figma to Storybook
-8. From audit to system (the Bunge Hub before and after, with the contrast fixes)
-9. In use: Bunge Hub as Msingi v0, linking to the Bunge Hub case study
+8. Theming: how a product like Bunge Hub adds its colours, with the contrast fixes
+9. In use: Bunge Hub, a product built on Msingi, linking to the Bunge Hub case study
 10. Impact and what's next
 
 Portfolio files for the case study: page `src/app/projects/msingi/`, components `src/components/msingi/`, images `public/projects/msingi/`, and the hidden card in `src/data/projects.js`.

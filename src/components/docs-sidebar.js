@@ -22,7 +22,7 @@ export default function DocsSidebar() {
                     aria-current={active ? "page" : undefined}
                     className={`block rounded-control px-2 py-1 ${
                       active
-                        ? "bg-pressed font-medium text-foreground"
+                        ? "bg-highlight font-medium text-highlight-foreground"
                         : "text-muted-foreground hover:bg-hover hover:text-foreground"
                     }`}
                   >
