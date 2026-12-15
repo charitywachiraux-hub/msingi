@@ -10,7 +10,7 @@ export const metadata = { title: "Pagination" };
 
 Moves between pages of a long list, like bills, members or search results.
 
-<ComponentPreview code={`<Pagination page={page} totalPages={12} getHref={(p) => \`?page=\${p}\`} />`}>
+<ComponentPreview code={`<Pagination page={page} totalPages={12} onPageChange={setPage} />`}>
   <PaginationDemo totalPages={12} start={5} />
 </ComponentPreview>
 

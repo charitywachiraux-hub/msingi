@@ -7,6 +7,7 @@
  * - text:     quiet actions that sit inside content.
  *
  * Sizes: sm (28px) for dense rows, md (32px) for toolbars and forms.
+ * iconOnly makes it square, for a button that holds only an icon.
  *
  * States are built in: hover, pressed, keyboard focus and disabled. Colours
  * come from Msingi's role tokens, so a product's theme changes the look
@@ -29,6 +30,8 @@ export interface ButtonStyleOptions {
   size?: ButtonSize;
   /** Stretch to the width of its container. Default: false. */
   fullWidth?: boolean;
+  /** A square button holding only an icon. Give it an aria-label. Default: false. */
+  iconOnly?: boolean;
   /** Extra classes, added last. */
   className?: string;
 }
@@ -57,15 +60,21 @@ const sizes: Record<ButtonSize, string> = {
   md: "h-8 px-3 text-sm",
 };
 
+const iconSizes: Record<ButtonSize, string> = {
+  sm: "size-7 text-xs",
+  md: "size-8 text-sm",
+};
+
 export function buttonClasses({
   variant = "outlined",
   size = "md",
   fullWidth = false,
+  iconOnly = false,
   className,
 }: ButtonStyleOptions = {}): string {
-  return [base, variants[variant], sizes[size], fullWidth && "w-full", className].filter(Boolean).join(" ");
+  return [base, variants[variant], iconOnly ? iconSizes[size] : sizes[size], fullWidth && "w-full", className].filter(Boolean).join(" ");
 }
 
-export function Button({ variant, size, fullWidth, className, type = "button", ...props }: ButtonProps) {
-  return <button type={type} className={buttonClasses({ variant, size, fullWidth, className })} {...props} />;
+export function Button({ variant, size, fullWidth, iconOnly, className, type = "button", ...props }: ButtonProps) {
+  return <button type={type} className={buttonClasses({ variant, size, fullWidth, iconOnly, className })} {...props} />;
 }

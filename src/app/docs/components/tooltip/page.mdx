@@ -2,7 +2,13 @@ import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
 import { CodeBlock } from "@/components/docs/code-block";
-import { ToolbarDemo, SideDemo, InfoTipDemo } from "@/components/docs/examples/tooltip-demos";
+import {
+  IntroDemo,
+  SideDemo,
+  ToolbarDemo,
+  InfoTipDemo,
+  InfoTipTryDemo,
+} from "@/components/docs/examples/tooltip-demos";
 
 export const metadata = { title: "Tooltip" };
 
@@ -10,13 +16,15 @@ export const metadata = { title: "Tooltip" };
 
 A short note that appears next to something when you point at it or move to it with the keyboard. Msingi has two kinds: **Tooltip** names a control, and **InfoTip** explains a number or a word.
 
-<ComponentPreview code={`<Tooltip content="Copy link">
-  <Button variant="text" aria-label="Copy link">
+<ComponentPreview code={`<Tooltip content="Copy link" open>
+  <Button variant="text" iconOnly aria-label="Copy link">
     <CopyIcon />
   </Button>
 </Tooltip>`}>
-  <ToolbarDemo />
+  <IntroDemo />
 </ComponentPreview>
+
+The small label above the button is the tooltip; the button is what it belongs to. Most examples on this page pass `open` so the tooltip stays showing and you can see it. In a product, leave `open` out, and the tooltip shows when someone points at the button or Tabs to it. You can try that further down, under Timing.
 
 ## Installation
 
@@ -38,7 +46,7 @@ Wrap the one element the tooltip belongs to. It must be something you can move t
   code={`import { Tooltip } from "@/components/msingi/tooltip";
 
 <Tooltip content="Download PDF">
-  <Button variant="text" aria-label="Download PDF">
+  <Button variant="text" iconOnly aria-label="Download PDF">
     <DownloadIcon />
   </Button>
 </Tooltip>`}
@@ -50,38 +58,65 @@ An icon-only button still needs its own `aria-label`. The tooltip shows the name
 
 Tooltips show above by default. Pass `side="bottom"` to show below. If there isn't room on the side you chose, the tooltip moves to the other side, and it shifts sideways to stay inside the window.
 
-<ComponentPreview code={`<Tooltip content="Shows above"><Button>Top</Button></Tooltip>
-<Tooltip content="Shows below" side="bottom"><Button>Bottom</Button></Tooltip>`}>
+<ComponentPreview code={`<Tooltip content="Shows above" open>
+  <Button>Top</Button>
+</Tooltip>
+<Tooltip content="Shows below" side="bottom" open>
+  <Button>Bottom</Button>
+</Tooltip>`}>
   <SideDemo />
 </ComponentPreview>
 
 ## Timing
 
+These tooltips work as they would in a product, with no `open`. Point at the buttons, or Tab to them.
+
+<ComponentPreview code={`<Tooltip content="Copy link">
+  <Button variant="text" iconOnly aria-label="Copy link"><CopyIcon /></Button>
+</Tooltip>
+<Tooltip content="Download PDF">
+  <Button variant="text" iconOnly aria-label="Download PDF"><DownloadIcon /></Button>
+</Tooltip>
+<Tooltip content="Share">
+  <Button variant="text" iconOnly aria-label="Share"><ShareIcon /></Button>
+</Tooltip>
+<Tooltip content="Delete">
+  <Button variant="text" iconOnly aria-label="Delete"><TrashIcon /></Button>
+</Tooltip>`}>
+  <ToolbarDemo />
+</ComponentPreview>
+
 - With a mouse, the tooltip waits 400ms before showing, so it doesn't flash as you move across the page. Change this with `delay`.
-- Once one tooltip has shown, the next one opens at once. Moving along a toolbar doesn't make you wait at every button. Try it in the first example.
+- Once one tooltip has shown, the next one opens at once. Moving along the toolbar doesn't make you wait at every button.
 - With the keyboard, it shows as soon as you Tab to the button.
 - It stays open while you move the pointer onto it, and closes when you move away, press Escape, or click elsewhere.
 
 ## InfoTip
 
-A small "?" next to a label. Point at it, Tab to it, or click or tap it. A click or tap keeps it open until you click somewhere else or press Escape, so you can read at your own pace.
+A small "?" next to a label. The box above it is the InfoTip's note, kept showing here with `open`.
 
 <ComponentPreview code={`<p>
   Attendance rate
-  <InfoTip content="Sittings the member attended, out of all sittings since they were sworn in." />
+  <InfoTip
+    label="About attendance rate"
+    content="Sittings the member attended, out of all sittings since they were sworn in."
+    open
+  />
 </p>`}>
   <InfoTipDemo />
 </ComponentPreview>
 
-<CodeBlock
-  title="tsx"
-  code={`import { InfoTip } from "@/components/msingi/tooltip";
+Without `open`, it works like this one. Point at the "?", Tab to it, or click or tap it. A click or tap keeps it open until you click somewhere else or press Escape, so you can read at your own pace.
 
-<InfoTip
-  label="About attendance rate"
-  content="Sittings the member attended, out of all sittings since they were sworn in."
-/>`}
-/>
+<ComponentPreview code={`<p>
+  Attendance rate
+  <InfoTip
+    label="About attendance rate"
+    content="Sittings the member attended, out of all sittings since they were sworn in."
+  />
+</p>`}>
+  <InfoTipTryDemo />
+</ComponentPreview>
 
 ## On small screens
 
@@ -97,6 +132,7 @@ Phones have no hover, so a Tooltip never shows there. That's why a tooltip shoul
     ["children", "ReactElement", "", "The one focusable element it belongs to, like a Button."],
     ["side", '"top" | "bottom"', '"top"', "Show above or below. Flips if there isn't room."],
     ["delay", "number", "400", "Milliseconds to wait on hover. Keyboard focus shows it at once."],
+    ["open", "boolean", "", "Keep it showing (true) or hidden (false). Leave it out to let hover and focus decide."],
     ["className", "string", "", "Extra classes on the tooltip."],
   ]}
 />
@@ -108,6 +144,7 @@ Phones have no hover, so a Tooltip never shows there. That's why a tooltip shoul
     ["content", "ReactNode", "", "The note. A sentence or two."],
     ["label", "string", '"More information"', "What screen readers call the \"?\" button. Make it specific."],
     ["side", '"top" | "bottom"', '"top"', "Show above or below. Flips if there isn't room."],
+    ["open", "boolean", "", "Keep it showing (true) or hidden (false). Leave it out to let hover, focus and taps decide."],
     ["className", "string", "", "Extra classes on the \"?\" button."],
   ]}
 />

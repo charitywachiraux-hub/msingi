@@ -82,3 +82,12 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Changes from Bunge Hub's version: keyboard and screen reader support (`role="tooltip"`, `aria-describedby`, a real button with a name), Escape to close, flipping, and colours from tokens instead of fixed hex values.
 - Found while testing: Button has no icon-only size, so the demo squares it up with `w-8 px-0!`. Worth adding an icon size to Button.
 - Checked: hover delay, instant switching, Tab and Escape, mouse click, touch ignored, InfoTip tap and outside click at 375px, flipping near the top edge; type check, lint and build (19 pages).
+
+## 15 Dec 2026: examples match what they describe
+
+- Charity noticed the Tooltip page looked like a page of buttons: the tooltips only appeared on hover, so the thing being described wasn't visible.
+- Rule from now on: every example shows the component its section is about, and the code next to it matches the preview exactly.
+- Added an `open` prop to Tooltip and InfoTip. The look examples keep their tooltip showing with `open`; the Timing example and the second InfoTip example work as they would in a product.
+- Added `iconOnly` to Button (square, 32px or 28px), with its own section on the Button page. It replaces the `w-8 px-0!` workaround, so the Tooltip code is honest.
+- Fixed: a tooltip that is showing now measures its position again when the page scrolls or resizes. Before, "Shows below" showed above, because it was measured while still off-screen.
+- Checked all four component pages. Button and Chip already matched. Pagination's first example showed links in its code but used buttons, so its code now says `onPageChange`.
