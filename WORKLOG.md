@@ -91,3 +91,13 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Added `iconOnly` to Button (square, 32px or 28px), with its own section on the Button page. It replaces the `w-8 px-0!` workaround, so the Tooltip code is honest.
 - Fixed: a tooltip that is showing now measures its position again when the page scrolls or resizes. Before, "Shows below" showed above, because it was measured while still off-screen.
 - Checked all four component pages. Button and Chip already matched. Pagination's first example showed links in its code but used buttons, so its code now says `onPageChange`.
+
+## 15 Dec 2026: Toggle group page
+
+- Wrote `toggle-group.tsx`: a row of options where exactly one is on, like "All · National Assembly · Senate". Based on the filter pills in Bunge Hub's `PageToolbar`. Bunge Hub's pages no longer pass any pill groups (their filters moved into the filter panel), so this is the reusable version for when a product needs a quick one-of-a-few choice.
+- Same shape as Pagination: `getHref` makes each option a link (`?house=senate`) so the filtered list can be shared and the back button undoes a choice; `renderLink` uses the framework's Link; `onValueChange` makes the options buttons.
+- Looks like the Msingi Button: the option that is on is filled, the others outlined. That keeps it visibly different from Chips, which are fully rounded and can have several on at once. The page has a side-by-side example of the two.
+- Accessibility: a named group; `aria-pressed` on buttons, `aria-current` on links. Kept plain Tab between options rather than arrow keys, to stay simple.
+- Wraps onto a new line when there isn't room. The page says to use a select menu if it wraps onto three lines.
+- Every example's code matches its preview, following yesterday's rule.
+- Checked: picking turns the others off, re-picking keeps it on, chips toggle on their own, the narrow example wraps, no overflow at 375px, no console errors; type check, lint and build (20 pages).

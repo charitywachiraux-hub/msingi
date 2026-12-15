@@ -33,6 +33,7 @@ export const docsNav: NavGroup[] = [
       { title: "Button", href: "/docs/components/button" },
       { title: "Chip", href: "/docs/components/chip" },
       { title: "Pagination", href: "/docs/components/pagination" },
+      { title: "Toggle group", href: "/docs/components/toggle-group" },
       { title: "Tooltip", href: "/docs/components/tooltip" },
     ],
   },
