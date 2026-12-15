@@ -1,0 +1,151 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { Avatar } from "@/msingi/avatar";
+
+export const metadata = { title: "Avatar" };
+
+# Avatar
+
+A small picture of a person, or of a team. When there is no photo, or the photo doesn't load, it shows initials instead, so there is never a broken image.
+
+<ComponentPreview code={`<Avatar name="Amina Hassan" src="/demo/person-1.svg" />
+<Avatar name="Brian Otieno" src="/demo/person-2.svg" />
+<Avatar name="Grace Wanjiru" src="/demo/person-3.svg" />
+<Avatar name="John Mutua" />`}>
+  <div className="flex items-center gap-3">
+    <Avatar name="Amina Hassan" src="/demo/person-1.svg" />
+    <Avatar name="Brian Otieno" src="/demo/person-2.svg" />
+    <Avatar name="Grace Wanjiru" src="/demo/person-3.svg" />
+    <Avatar name="John Mutua" />
+  </div>
+</ComponentPreview>
+
+The first three have photos. John Mutua has none, so the avatar shows initials instead. The photos here are simple drawings, not real people.
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/avatar.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="avatar" />
+
+## Initials
+
+Initials come from the first and last words of the name: "Grace Wanjiru" is GW. A one-word name gives one letter. The initials sit on the same grey as other quiet surfaces, with no colour, so a page full of people stays calm.
+
+If the photo address is broken, the avatar quietly switches to initials. The middle one here points at a photo that doesn't exist.
+
+<ComponentPreview code={`<Avatar name="Grace Wanjiru" />
+<Avatar name="Brian Otieno" src="/demo/missing.jpg" />
+<Avatar name="Wanjiku" />`}>
+  <div className="flex items-center gap-3">
+    <Avatar name="Grace Wanjiru" />
+    <Avatar name="Brian Otieno" src="/demo/missing.jpg" />
+    <Avatar name="Wanjiku" />
+  </div>
+</ComponentPreview>
+
+## Sizes
+
+- **sm** (24px): in dense lists and tables, and inside a line of text.
+- **md** (32px): the default, next to a name.
+- **lg** (48px): at the top of a profile or a card.
+
+<ComponentPreview code={`<Avatar size="sm" name="Amina Hassan" src="/demo/person-1.svg" />
+<Avatar size="md" name="Amina Hassan" src="/demo/person-1.svg" />
+<Avatar size="lg" name="Amina Hassan" src="/demo/person-1.svg" />
+<Avatar size="sm" name="John Mutua" />
+<Avatar size="md" name="John Mutua" />
+<Avatar size="lg" name="John Mutua" />`}>
+  <div className="flex flex-col gap-4">
+    <div className="flex items-center gap-3">
+      <Avatar size="sm" name="Amina Hassan" src="/demo/person-1.svg" />
+      <Avatar size="md" name="Amina Hassan" src="/demo/person-1.svg" />
+      <Avatar size="lg" name="Amina Hassan" src="/demo/person-1.svg" />
+    </div>
+    <div className="flex items-center gap-3">
+      <Avatar size="sm" name="John Mutua" />
+      <Avatar size="md" name="John Mutua" />
+      <Avatar size="lg" name="John Mutua" />
+    </div>
+  </div>
+</ComponentPreview>
+
+## Teams and organisations
+
+Use `shape="square"` for anything that isn't a person, like a team, a company or a project. The square tells people at a glance that it isn't someone's face.
+
+<ComponentPreview code={`<Avatar shape="square" name="Finance Team" />
+<Avatar shape="square" name="Design Studio" />
+<Avatar name="Amina Hassan" src="/demo/person-1.svg" />`}>
+  <div className="flex items-center gap-3">
+    <Avatar shape="square" name="Finance Team" />
+    <Avatar shape="square" name="Design Studio" />
+    <Avatar name="Amina Hassan" src="/demo/person-1.svg" />
+  </div>
+</ComponentPreview>
+
+## Next to a name
+
+Most of the time the name is written right beside the avatar. Pass `decorative` so screen readers read the name once, not twice ("Amina Hassan, Amina Hassan").
+
+<ComponentPreview code={`const people = [
+  { name: "Amina Hassan", role: "Editor", photo: "/demo/person-1.svg" },
+  { name: "Brian Otieno", role: "Reviewer", photo: "/demo/person-2.svg" },
+  { name: "John Mutua", role: "Viewer" },
+];
+
+<ul className="w-full max-w-xs divide-y divide-border rounded-control border border-border">
+  {people.map((p) => (
+    <li key={p.name} className="flex items-center gap-3 px-3 py-2">
+      <Avatar decorative name={p.name} src={p.photo} />
+      <div className="text-sm">
+        <p className="font-medium">{p.name}</p>
+        <p className="text-muted-foreground">{p.role}</p>
+      </div>
+    </li>
+  ))}
+</ul>`}>
+  <ul className="w-full max-w-xs divide-y divide-border rounded-control border border-border">
+    {[
+      { name: "Amina Hassan", role: "Editor", photo: "/demo/person-1.svg" },
+      { name: "Brian Otieno", role: "Reviewer", photo: "/demo/person-2.svg" },
+      { name: "John Mutua", role: "Viewer" },
+    ].map((p) => (
+      <li key={p.name} className="flex items-center gap-3 px-3 py-2">
+        <Avatar decorative name={p.name} src={p.photo} />
+        <div className="text-sm">
+          <p className="font-medium">{p.name}</p>
+          <p className="text-muted-foreground">{p.role}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["name", "string", "", "The person's or team's name. Gives the initials and what screen readers say."],
+    ["src", "string | null", "", "The photo's address. Leave it out to show initials."],
+    ["size", '"sm" | "md" | "lg"', '"md"', "24px, 32px or 48px."],
+    ["shape", '"circle" | "square"', '"circle"', "circle for people, square for teams and organisations."],
+    ["decorative", "boolean", "false", "The name is written next to it, so screen readers skip the avatar."],
+    ["className", "string", "", "Extra classes on the avatar."],
+  ]}
+/>
+
+## Accessibility
+
+- On its own, the avatar is read as the person's name. A photo gets the name as its `alt` text, and initials are read as the full name, not as letters ("Grace Wanjiru", not "G W").
+- With `decorative`, screen readers skip it. Use this whenever the name is written next to it.
+- The initials and their grey background meet the contrast needed for small text, in light and dark mode.
+- An avatar on its own is not a button. If clicking it opens a profile, wrap it in a link whose text or label says whose profile it opens.
+
+## Do and don't
+
+- **Do** use the person's real name, so the initials and the screen reader text are right.
+- **Do** use squares for teams and organisations, circles for people.
+- **Don't** give initials a random colour per person. Msingi keeps the core neutral; colour is for meaning, not decoration.
+- **Don't** use an avatar as the only way to tell who someone is. Show the name too, or at least on hover with a Tooltip.
