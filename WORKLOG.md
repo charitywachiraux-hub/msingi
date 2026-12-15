@@ -101,3 +101,13 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Wraps onto a new line when there isn't room. The page says to use a select menu if it wraps onto three lines.
 - Every example's code matches its preview, following yesterday's rule.
 - Checked: picking turns the others off, re-picking keeps it on, chips toggle on their own, the narrow example wraps, no overflow at 375px, no console errors; type check, lint and build (20 pages).
+
+## 15 Dec 2026: Empty state page
+
+- Wrote `empty-state.tsx`: a title, an optional description, icon and action, in two sizes (sm for tabs, panels and menus; md for a whole page or list).
+- Bunge Hub has the same plain grey line in eight places ("No bills found.", "No members found.", "No results for …", a local `Empty` helper on the member page). None says why the list is empty or offers a way back. The page splits empty into three kinds, each with its own wording: nothing yet, filtered to nothing, no search results.
+- `role="status"`, so when a filter or search empties a list, screen readers read the message without moving focus. The icon is hidden from screen readers; the title is a paragraph, not a heading, so it doesn't clutter the page outline.
+- The filter example's "Show all bills" button disappears when pressed, which would leave keyboard focus nowhere. The example moves focus to the "All" option, and the page tells people to do the same.
+- The examples say "items" (`No items match "Otieno"`, `No items marked "Published"`, `No saved items yet`) rather than bills or members, so the component reads as general-purpose and not tied to Bunge Hub. The page tells people to swap in the real name of the thing in their own product. Charity asked for this after the first draft.
+- The page also covers how to write the words, and says not to use an empty state while loading or for errors.
+- Checked: the filter and search examples switch between the list and the empty state; Show all bills returns focus to "All"; icons are hidden from screen readers and sized 24px (md) and 16px (sm); no overflow at 375px; type check, lint and build (21 pages).
