@@ -41,8 +41,10 @@ const SKIP_DELAY_MS = 500;
 const CLOSE_DELAY_MS = 100;
 const EDGE = 8;
 
-function useTip({ delay, side }: { delay: number; side: TooltipSide }) {
+function useTip({ delay, side, forced }: { delay: number; side: TooltipSide; forced?: boolean }) {
   const [open, setOpen] = useState(false);
+  // With the `open` prop, the caller decides; otherwise hover, focus and taps do.
+  const shown = forced ?? open;
   const [pinned, setPinned] = useState(false);
   const [placed, setPlaced] = useState<{ side: TooltipSide; shift: number }>({ side, shift: 0 });
   const wrapRef = useRef<HTMLSpanElement>(null);
@@ -98,23 +100,40 @@ function useTip({ delay, side }: { delay: number; side: TooltipSide }) {
   }, [open, hide]);
 
   // Measure before paint: flip below if there's no room above (or the other
-  // way round), then shift sideways to stay inside the window.
+  // way round), then shift sideways to stay inside the window. Measure again
+  // when the page scrolls or the window resizes while it is showing.
   useLayoutEffect(() => {
-    if (!open || !tipRef.current || !wrapRef.current) return;
-    const wrap = wrapRef.current.getBoundingClientRect();
-    const tip = tipRef.current.getBoundingClientRect();
-    const room = tip.height + EDGE * 2;
-    let next = side;
-    if (side === "top" && wrap.top < room && window.innerHeight - wrap.bottom > room) next = "bottom";
-    if (side === "bottom" && window.innerHeight - wrap.bottom < room && wrap.top > room) next = "top";
-    const centre = wrap.left + wrap.width / 2;
-    const left = centre - tip.width / 2;
-    const right = centre + tip.width / 2;
-    let shift = 0;
-    if (left < EDGE) shift = EDGE - left;
-    else if (right > window.innerWidth - EDGE) shift = window.innerWidth - EDGE - right;
-    setPlaced({ side: next, shift });
-  }, [open, side]);
+    if (!shown) return;
+    const measure = () => {
+      if (!tipRef.current || !wrapRef.current) return;
+      const wrap = wrapRef.current.getBoundingClientRect();
+      const tip = tipRef.current.getBoundingClientRect();
+      const room = tip.height + EDGE * 2;
+      let next = side;
+      if (side === "top" && wrap.top < room && window.innerHeight - wrap.bottom > room) next = "bottom";
+      if (side === "bottom" && window.innerHeight - wrap.bottom < room && wrap.top > room) next = "top";
+      const centre = wrap.left + wrap.width / 2;
+      const left = centre - tip.width / 2;
+      const right = centre + tip.width / 2;
+      let shift = 0;
+      if (left < EDGE) shift = EDGE - left;
+      else if (right > window.innerWidth - EDGE) shift = window.innerWidth - EDGE - right;
+      setPlaced((was) => (was.side === next && was.shift === shift ? was : { side: next, shift }));
+    };
+    measure();
+    let frame = 0;
+    const onChange = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    };
+    window.addEventListener("scroll", onChange, { passive: true, capture: true });
+    window.addEventListener("resize", onChange);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onChange, { capture: true });
+      window.removeEventListener("resize", onChange);
+    };
+  }, [shown, side]);
 
   const onPointerEnter = (e: PointerEvent) => {
     if (e.pointerType === "touch") return; // Touch has no hover.
@@ -125,7 +144,7 @@ function useTip({ delay, side }: { delay: number; side: TooltipSide }) {
     hide(CLOSE_DELAY_MS);
   };
 
-  return { open, pinned, setPinned, placed, wrapRef, tipRef, id, show, hide, onPointerEnter, onPointerLeave };
+  return { open: shown, pinned, setPinned, placed, wrapRef, tipRef, id, show, hide, onPointerEnter, onPointerLeave };
 }
 
 function Bubble({
@@ -176,12 +195,14 @@ export interface TooltipProps {
   side?: TooltipSide;
   /** Milliseconds to wait on hover before showing. Keyboard focus shows it at once. Default: 400. */
   delay?: number;
+  /** Keep it showing (true) or hidden (false), whatever the pointer does. Leave it out to let hover and focus decide. */
+  open?: boolean;
   /** Extra classes on the tooltip itself. */
   className?: string;
 }
 
-export function Tooltip({ content, children, side = "top", delay = 400, className }: TooltipProps) {
-  const { open, placed, wrapRef, tipRef, id, show, hide, onPointerEnter, onPointerLeave } = useTip({ delay, side });
+export function Tooltip({ content, children, side = "top", delay = 400, open: forced, className }: TooltipProps) {
+  const { open, placed, wrapRef, tipRef, id, show, hide, onPointerEnter, onPointerLeave } = useTip({ delay, side, forced });
   // Link the tooltip to the element it belongs to. This is done on the page
   // itself, so it also works when the element was drawn on the server.
   useEffect(() => {
@@ -223,13 +244,15 @@ export interface InfoTipProps {
   label?: string;
   /** Show above or below. Flips if there isn't room. Default: "top". */
   side?: TooltipSide;
+  /** Keep it showing (true) or hidden (false). Leave it out to let hover, focus and taps decide. */
+  open?: boolean;
   /** Extra classes on the "?" button, for example to change its colour. */
   className?: string;
 }
 
-export function InfoTip({ content, label = "More information", side = "top", className }: InfoTipProps) {
+export function InfoTip({ content, label = "More information", side = "top", open: forced, className }: InfoTipProps) {
   const { open, pinned, setPinned, placed, wrapRef, tipRef, id, show, hide, onPointerEnter, onPointerLeave } =
-    useTip({ delay: 200, side });
+    useTip({ delay: 200, side, forced });
 
   return (
     <span

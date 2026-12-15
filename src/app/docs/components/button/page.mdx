@@ -3,6 +3,7 @@ import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
 import { CodeBlock } from "@/components/docs/code-block";
+import { CopyIcon, DownloadIcon, TrashIcon } from "@/components/docs/examples/demo-icons";
 
 export const metadata = { title: "Button" };
 
@@ -89,6 +90,24 @@ Hover over these buttons, click and hold them, or press Tab to move the keyboard
   </div>
 </ComponentPreview>
 
+## Icon only
+
+For a button that holds only an icon, pass `iconOnly`. It becomes square: 32px, or 28px with `size="sm"`. It has no visible words, so always give it an `aria-label`, and add a [Tooltip](/docs/components/tooltip) so sighted people can see the name too.
+
+<ComponentPreview code={`<Button variant="outlined" iconOnly aria-label="Copy link">
+  <CopyIcon />
+</Button>
+<Button variant="text" iconOnly aria-label="Delete">
+  <TrashIcon />
+</Button>
+<Button variant="text" size="sm" iconOnly aria-label="Download PDF">
+  <DownloadIcon />
+</Button>`}>
+  <Button variant="outlined" iconOnly aria-label="Copy link"><CopyIcon /></Button>
+  <Button variant="text" iconOnly aria-label="Delete"><TrashIcon /></Button>
+  <Button variant="text" size="sm" iconOnly aria-label="Download PDF"><DownloadIcon /></Button>
+</ComponentPreview>
+
 ## As a link
 
 For navigation that should look like a button, give your framework's own link the same classes with `buttonClasses()`. That keeps Msingi free of any one framework.
@@ -110,6 +129,7 @@ import { buttonClasses } from "@/components/msingi/button";
     ["variant", '"filled" | "outlined" | "text"', '"outlined"', "How much attention the action gets."],
     ["size", '"sm" | "md"', '"md"', "28px or 32px tall."],
     ["fullWidth", "boolean", "false", "Stretches to the width of its container."],
+    ["iconOnly", "boolean", "false", "Makes it square, for a button holding only an icon. Needs an aria-label."],
     ["disabled", "boolean", "false", "Turns the button off and greys it out."],
     ["type", '"button" | "submit" | "reset"', '"button"', "Set to submit inside a form."],
     ["className", "string", "", "Extra classes, added after Msingi's."],
