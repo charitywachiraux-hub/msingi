@@ -30,6 +30,7 @@ export const docsNav: NavGroup[] = [
   {
     title: "Components",
     items: [
+      { title: "Avatar", href: "/docs/components/avatar" },
       { title: "Button", href: "/docs/components/button" },
       { title: "Chip", href: "/docs/components/chip" },
       { title: "Empty state", href: "/docs/components/empty-state" },

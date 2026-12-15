@@ -111,3 +111,16 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - The examples say "items" (`No items match "Otieno"`, `No items marked "Published"`, `No saved items yet`) rather than bills or members, so the component reads as general-purpose and not tied to Bunge Hub. The page tells people to swap in the real name of the thing in their own product. Charity asked for this after the first draft.
 - The page also covers how to write the words, and says not to use an empty state while loading or for errors.
 - Checked: the filter and search examples switch between the list and the empty state; Show all bills returns focus to "All"; icons are hidden from screen readers and sized 24px (md) and 16px (sm); no overflow at 375px; type check, lint and build (21 pages).
+
+## 15 Dec 2026: Avatar page
+
+- Wrote `avatar.tsx`, based on Bunge Hub's `MemberAvatar` (photo, or one letter when the photo fails). Msingi's version:
+  - Two initials (first and last word) instead of one letter, so people are easier to tell apart.
+  - Fixed sizes: sm 24px, md 32px, lg 48px. Bunge Hub set the size by hand at each use (32, 36 and 44px).
+  - `shape="square"` for teams and organisations.
+  - `decorative` for when the name is written next to it, so screen readers don't say the name twice. Bunge Hub always read it, which doubled the name in every list.
+  - Catches a photo that fails before the page is interactive (when `onError` has nothing listening yet), by checking the image when it is attached.
+  - Initials on the muted grey with no colour per person, keeping the core neutral. Contrast is 7.0:1 in light mode and 6.9:1 in dark.
+- Plain `<img>`, not Next's Image, because Msingi components don't import a framework. The lint warning is switched off on that line with the reason.
+- The demo photos are three simple drawn portraits in `public/demo/`, not real people. Names are general, not Bunge Hub's.
+- Checked: photos load; a missing photo falls back to initials; one-word names give one letter; sizes measure 24/32/48px; square is 4px radius; decorative avatars have empty alt or are hidden; light and dark mode; type check, lint and build (22 pages).
