@@ -68,3 +68,17 @@ What was decided, when and why, each pull request, and where AI did the work. Th
   - Words with the arrows ("← Previous", "Next →"), and every control has a name for screen readers ("Page 5", "Previous page").
   - On phones the numbers fold into "Page 5 of 12" with arrow buttons, which shows the components are responsive even though the docs are web first.
 - Checked: the page-number logic in all 820 cases up to 40 pages; clicking through the live demos; the phone layout at 375px; type check, lint and build.
+
+## 14 Dec 2026: Tooltip page
+
+- Wrote `tooltip.tsx` with two components. **Tooltip** names an icon-only button in a few words. **InfoTip** is a small "?" button for a sentence or two, based on Bunge Hub's `InfoTooltip`, which explains numbers on member pages.
+- Why two: a hover tooltip can't be reached on a phone, so it may only repeat something already there (the button's `aria-label`). InfoTip opens on tap too, so it can carry a real explanation.
+- Behaviour, decided for Msingi:
+  - Hover waits 400ms so tooltips don't flash; once one is open, the next opens at once, so moving along a toolbar is quick.
+  - Keyboard focus shows it straight away; a mouse click doesn't leave it stuck open.
+  - Follows WCAG 1.4.13: you can move the pointer onto it, Escape closes it, and it never hides on a timer. A click or tap keeps an InfoTip open until you click elsewhere.
+  - Above by default; flips below when there isn't room, and shifts sideways to stay in the window. Only top and bottom, to keep it simple.
+  - Dark on light, and light on dark, using the foreground and background tokens, so it needs no new colour.
+- Changes from Bunge Hub's version: keyboard and screen reader support (`role="tooltip"`, `aria-describedby`, a real button with a name), Escape to close, flipping, and colours from tokens instead of fixed hex values.
+- Found while testing: Button has no icon-only size, so the demo squares it up with `w-8 px-0!`. Worth adding an icon size to Button.
+- Checked: hover delay, instant switching, Tab and Escape, mouse click, touch ignored, InfoTip tap and outside click at 375px, flipping near the top edge; type check, lint and build (19 pages).
