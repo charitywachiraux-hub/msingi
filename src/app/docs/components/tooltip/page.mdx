@@ -1,0 +1,130 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { ToolbarDemo, SideDemo, InfoTipDemo } from "@/components/docs/examples/tooltip-demos";
+
+export const metadata = { title: "Tooltip" };
+
+# Tooltip
+
+A short note that appears next to something when you point at it or move to it with the keyboard. Msingi has two kinds: **Tooltip** names a control, and **InfoTip** explains a number or a word.
+
+<ComponentPreview code={`<Tooltip content="Copy link">
+  <Button variant="text" aria-label="Copy link">
+    <CopyIcon />
+  </Button>
+</Tooltip>`}>
+  <ToolbarDemo />
+</ComponentPreview>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/tooltip.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app. The examples here also use the Msingi Button.
+
+<ComponentSource name="tooltip" />
+
+## Which one to use
+
+- **Tooltip** names an icon-only button in a few words. It opens on hover and keyboard focus, and doesn't show on phones, because phones have no hover.
+- **InfoTip** explains a number, a term or a rule in a sentence or two. It opens on hover, keyboard focus, click and tap, so it works on phones too.
+
+## Usage
+
+Wrap the one element the tooltip belongs to. It must be something you can move to with the keyboard, like a Button or a link.
+
+<CodeBlock
+  title="tsx"
+  code={`import { Tooltip } from "@/components/msingi/tooltip";
+
+<Tooltip content="Download PDF">
+  <Button variant="text" aria-label="Download PDF">
+    <DownloadIcon />
+  </Button>
+</Tooltip>`}
+/>
+
+An icon-only button still needs its own `aria-label`. The tooltip shows the name to sighted people; the label gives it to screen readers. Use the same words for both.
+
+## Placement
+
+Tooltips show above by default. Pass `side="bottom"` to show below. If there isn't room on the side you chose, the tooltip moves to the other side, and it shifts sideways to stay inside the window.
+
+<ComponentPreview code={`<Tooltip content="Shows above"><Button>Top</Button></Tooltip>
+<Tooltip content="Shows below" side="bottom"><Button>Bottom</Button></Tooltip>`}>
+  <SideDemo />
+</ComponentPreview>
+
+## Timing
+
+- With a mouse, the tooltip waits 400ms before showing, so it doesn't flash as you move across the page. Change this with `delay`.
+- Once one tooltip has shown, the next one opens at once. Moving along a toolbar doesn't make you wait at every button. Try it in the first example.
+- With the keyboard, it shows as soon as you Tab to the button.
+- It stays open while you move the pointer onto it, and closes when you move away, press Escape, or click elsewhere.
+
+## InfoTip
+
+A small "?" next to a label. Point at it, Tab to it, or click or tap it. A click or tap keeps it open until you click somewhere else or press Escape, so you can read at your own pace.
+
+<ComponentPreview code={`<p>
+  Attendance rate
+  <InfoTip content="Sittings the member attended, out of all sittings since they were sworn in." />
+</p>`}>
+  <InfoTipDemo />
+</ComponentPreview>
+
+<CodeBlock
+  title="tsx"
+  code={`import { InfoTip } from "@/components/msingi/tooltip";
+
+<InfoTip
+  label="About attendance rate"
+  content="Sittings the member attended, out of all sittings since they were sworn in."
+/>`}
+/>
+
+## On small screens
+
+Phones have no hover, so a Tooltip never shows there. That's why a tooltip should only repeat something that is already available another way, like the button's `aria-label`. InfoTip works on phones: tap the "?" to open it, and tap anywhere else to close it.
+
+## Props
+
+### Tooltip
+
+<PropsTable
+  rows={[
+    ["content", "ReactNode", "", "What the tooltip says. A few words."],
+    ["children", "ReactElement", "", "The one focusable element it belongs to, like a Button."],
+    ["side", '"top" | "bottom"', '"top"', "Show above or below. Flips if there isn't room."],
+    ["delay", "number", "400", "Milliseconds to wait on hover. Keyboard focus shows it at once."],
+    ["className", "string", "", "Extra classes on the tooltip."],
+  ]}
+/>
+
+### InfoTip
+
+<PropsTable
+  rows={[
+    ["content", "ReactNode", "", "The note. A sentence or two."],
+    ["label", "string", '"More information"', "What screen readers call the \"?\" button. Make it specific."],
+    ["side", '"top" | "bottom"', '"top"', "Show above or below. Flips if there isn't room."],
+    ["className", "string", "", "Extra classes on the \"?\" button."],
+  ]}
+/>
+
+## Accessibility
+
+- The tooltip has `role="tooltip"` and is linked to its element with `aria-describedby`, so screen readers read it after the element's name.
+- It shows on keyboard focus as well as hover, but not when a mouse click focuses a button.
+- It follows WCAG 1.4.13: you can move the pointer onto it without it closing, Escape closes it, and it doesn't disappear on a timer.
+- InfoTip's "?" is a real button with its own name and `aria-expanded`, so it works with the keyboard, a screen reader and touch.
+- Fading in respects "reduce motion".
+
+## Do and don't
+
+- **Do** put a Tooltip on every icon-only button.
+- **Do** keep Tooltip text to a few words, without a full stop.
+- **Do** give each InfoTip a specific `label`, like "About attendance rate", when a page has more than one.
+- **Don't** put anything people need only in a tooltip. Phone users will never see it.
+- **Don't** put links or buttons inside a tooltip. Use a popover or a dialog instead.
+- **Don't** add a Tooltip that repeats a button's visible text.

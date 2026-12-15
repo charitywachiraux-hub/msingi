@@ -10,11 +10,11 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [x] 4. Chip: live page with filter chips and a chip group (14 Dec 2026)
 - [x] 14. Go public: repo github.com/charitywachiraux-hub/msingi, live at https://msingi-rho.vercel.app (14 Dec 2026)
 - [x] 6. Pagination: live page with links or buttons, seven steady slots, and a phone layout (14 Dec 2026)
+- [x] 7. Tooltip: live page with Tooltip for icon buttons and InfoTip for longer notes that also work on phones (14 Dec 2026)
 
 ## Next, in order
 
-- [ ] 7. Tooltip: live page (next)
-- [ ] 8. Toggle group: the filter pills, as a live page
+- [ ] 8. Toggle group: the filter pills, as a live page (next)
 - [ ] 9. Empty state: live page
 - [ ] 10. Avatar: live page
 - [ ] 11. Search: ⌘K search across the docs
