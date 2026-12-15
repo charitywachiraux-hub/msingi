@@ -1,0 +1,181 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { IntroDemo, NothingYetDemo, FilterDemo, SearchDemo } from "@/components/docs/examples/empty-state-demos";
+
+export const metadata = { title: "Empty state" };
+
+# Empty state
+
+What to show where a list, table or panel has nothing in it. A good empty state says what is empty, why, and what to do next, so a blank space never looks like something broke.
+
+The examples say "items" so they fit any product. In yours, use the real name of the thing: "No invoices yet", "No contacts match".
+
+<ComponentPreview code={`<EmptyState
+  icon={<FilterIcon />}
+  title="No items match these filters"
+  description="Try a different status, or clear the filters to see every item."
+  action={<Button>Clear filters</Button>}
+/>`}>
+  <IntroDemo />
+</ComponentPreview>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/empty-state.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app. The examples use the Msingi Button for the action, but any button or link works.
+
+<ComponentSource name="empty-state" />
+
+## Three kinds of empty
+
+Each kind needs different words. Work out which one you have before writing the message.
+
+- **Nothing yet**: there is nothing to show at all, like a new account with no saved items. Say so plainly. Often there is nothing to do about it.
+- **Filtered to nothing**: the filters hid everything. Say that, and give a way back.
+- **No search results**: repeat what was searched for, and suggest what to try instead.
+
+## Nothing yet
+
+Inside tabs, panels and menus, use `size="sm"`. This one sits in a panel. There is no action, because items are saved from somewhere else in the product.
+
+<ComponentPreview code={`<section className="w-full max-w-md rounded-control border border-border">
+  <h3 className="border-b border-border px-4 py-2 text-sm font-medium">Saved items</h3>
+  <EmptyState
+    size="sm"
+    icon={<DocumentIcon />}
+    title="No saved items yet"
+    description="Items you save will show up here."
+  />
+</section>`}>
+  <NothingYetDemo />
+</ComponentPreview>
+
+## Filtered to nothing
+
+No item has been published yet, so the list is empty. Press **Show all items** to get the list back. Focus moves to the "All" option, so keyboard users can carry on from the filter.
+
+<ComponentPreview code={`const items = [
+  { title: "Annual report", status: "Draft" },
+  { title: "Budget summary", status: "In review" },
+  { title: "Meeting notes", status: "Draft" },
+];
+
+const [status, setStatus] = useState("Published");
+const shown = status === "All" ? items : items.filter((item) => item.status === status);
+const filtersRef = useRef<HTMLDivElement>(null);
+
+function showAll() {
+  setStatus("All");
+  filtersRef.current?.querySelector("button")?.focus();
+}
+
+<div ref={filtersRef}>
+  <ToggleGroup
+    size="sm"
+    label="Status"
+    options={["All", "Draft", "In review", "Published"]}
+    value={status}
+    onValueChange={setStatus}
+  />
+</div>
+<div className="rounded-control border border-border">
+  {shown.length === 0 ? (
+    <EmptyState
+      size="sm"
+      icon={<FilterIcon />}
+      title={\`No items marked "\${status}"\`}
+      description="None of these items has been published yet."
+      action={
+        <Button size="sm" onClick={showAll}>
+          Show all items
+        </Button>
+      }
+    />
+  ) : (
+    <ul className="divide-y divide-border">
+      {shown.map((item) => (
+        <li key={item.title} className="flex justify-between px-4 py-2 text-sm">
+          {item.title}
+          <span className="text-muted-foreground">{item.status}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>`}>
+  <FilterDemo />
+</ComponentPreview>
+
+The title names the filter that caused it (No items marked "Passed"), so people can see which choice to undo.
+
+## No search results
+
+Nothing in this list matches "Otieno". Clear the box, or type part of a name like "report", to see the list come back.
+
+<ComponentPreview code={`const items = ["Annual report", "Budget summary", "Meeting notes", "Project plan"];
+
+const [query, setQuery] = useState("Otieno");
+const found = items.filter((item) => item.toLowerCase().includes(query.trim().toLowerCase()));
+
+<label className="flex flex-col gap-1 text-sm">
+  Search items
+  <input
+    type="search"
+    value={query}
+    onChange={(e) => setQuery(e.target.value)}
+    className="h-8 rounded-control border border-border bg-background px-2 text-sm"
+  />
+</label>
+<div className="rounded-control border border-border">
+  {found.length === 0 ? (
+    <EmptyState
+      size="sm"
+      icon={<SearchIcon />}
+      title={\`No items match "\${query.trim()}"\`}
+      description="Check the spelling, or try a shorter word."
+    />
+  ) : (
+    <ul className="divide-y divide-border">
+      {found.map((item) => (
+        <li key={item} className="px-4 py-2 text-sm">
+          {item}
+        </li>
+      ))}
+    </ul>
+  )}
+</div>`}>
+  <SearchDemo />
+</ComponentPreview>
+
+## Writing the words
+
+- **Title**: say what is empty, in the words of the page: "No saved items yet", not "No data".
+- **Description**: say why, or what to try. One or two short sentences.
+- **Action**: one clear way forward, named for what it does: "Clear filters", "Show all items". Leave it out when there is nothing useful to do.
+- Don't blame the person ("You entered an invalid search") and don't joke ("Oops!"). Keep it calm and plain.
+
+## Props
+
+<PropsTable
+  rows={[
+    ["title", "ReactNode", "", "One short line saying what is empty."],
+    ["description", "ReactNode", "", "Why it's empty, or what to try next."],
+    ["icon", "ReactNode", "", "A simple outline icon. Screen readers skip it."],
+    ["action", "ReactNode", "", "One way forward, usually a Button or a link."],
+    ["size", '"sm" | "md"', '"md"', "sm inside tabs, panels and menus; md for a whole page or list."],
+    ["className", "string", "", "Extra classes on the outer box."],
+  ]}
+/>
+
+## Accessibility
+
+- The empty state has `role="status"`. When filtering or searching empties a list, a screen reader reads the message out without moving focus away from the filter or the search box.
+- The icon is hidden from screen readers. The title carries the meaning on its own.
+- The title is a paragraph, not a heading, so it doesn't add an extra step to the page outline. Put a heading around it, like "Saved items" above, when the section needs one.
+- When the action makes the empty state go away, its button goes too, and keyboard focus would be lost. Move focus somewhere sensible. Here, "Show all items" moves focus to the first status option, "All".
+
+## Do and don't
+
+- **Do** keep the filters or search box on screen, so people can change them.
+- **Do** match the empty state's size to the space: sm in a panel, md for a whole page.
+- **Don't** show an empty state while the list is still loading. Show a loading state first, then the empty state if nothing came back.
+- **Don't** use an empty state for errors. "We couldn't load items" is a different message, with a "Try again" action.
