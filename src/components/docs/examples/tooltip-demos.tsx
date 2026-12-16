@@ -1,6 +1,6 @@
 import { Button } from "@/msingi/button";
 import { InfoTip, Tooltip } from "@/msingi/tooltip";
-import { CopyIcon, DownloadIcon, ShareIcon, TrashIcon } from "./demo-icons";
+import { CopyIcon, DownloadIcon, ShareIcon, BinIcon } from "@/msingi/icons";
 
 // Each demo matches, line for line, the code shown next to it on the page.
 
@@ -47,7 +47,7 @@ export function ToolbarDemo() {
       </Tooltip>
       <Tooltip content="Delete">
         <Button variant="text" iconOnly aria-label="Delete">
-          <TrashIcon />
+          <BinIcon />
         </Button>
       </Tooltip>
     </div>

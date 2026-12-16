@@ -146,3 +146,16 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Radius: square, 4px control and fully round, as tiles, then the real Button, Chip and Avatar side by side.
 - Sample text is general ("Msingi means foundation"), not Bunge Hub's.
 - Checked: swatches and mixed state colours resolve correctly in both modes; type specs match computed styles; spacing bars measure 4 to 48px; no overflow at 375px on all four pages; type check, lint and build (23 pages).
+
+## 16 Dec 2026: Msingi's own icons
+
+- Decision (Charity, 16 Dec): Msingi uses her own Figma icon set, made at a previous job; her old employer cleared her to publish it. Untitled UI Icons cover anything missing. This settles the open question between the 16 Nov decision (Untitled UI only) and Linear PF-7.
+- Source: Figma file "Daily-ui", frame "Icons" (node 520:104). That frame holds 81 icons named "Light-BG/…" on a 20px grid (hers) and about 1,170 Untitled UI icons at 24px (left out: Msingi links to Untitled UI and doesn't copy its icons).
+- Converted all 81 to React in `src/msingi/icons.tsx`, with a script: each icon moved back onto its own 20px grid from the frame export, Figma layer names removed, colours (#242729, #25262A and the red #D90C34) swapped for the text colour. Seven clip paths were only the icon's own box, so dropped. Three "Office" icons drew their outline inside the shape with a mask; replaced with a plain 1.5px outline like the rest.
+- Names are the Figma names plus "Icon". Repeated names get a 2 (Compliance, Activity, Edit, Cancel, Chat, Send). Some Figma names don't match their drawing: the second "Edit" is a small down arrow, the second "Activity" a compass, "Error" a filled dot, "Red info" an info circle. Left as in Figma for Charity to rename there.
+- Line weights vary a little (most 1.5px, a few about 1.67px), as drawn. Not changed.
+- Hidden from screen readers unless given a `title`; 20px by default, 16px in small buttons.
+- Icons page rewritten: all 81 with names, using them in buttons, and how to add Untitled UI (`@untitledui/icons`, set `size={20}`).
+- Replaced the hand-drawn demo icons across the docs (Button, Tooltip, Empty state, search box) with hers, and deleted the demo file.
+- Fixed before release: the Icons page gave four repeated names the same React key (warnings in the dev overlay). They now show as "Compliance 2", "Activity 2", "Edit 2", "Cancel 2", matching their code names.
+- Checked: all 81 draw inside their 20px box; icons follow the text colour, including on a filled button; sizes on the Button, Tooltip and Empty state pages; type check, lint and build (23 pages).

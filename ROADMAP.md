@@ -28,5 +28,5 @@ The order we work in. Take the next one down the list; no need to choose each ti
 These don't block the list above, but some pages show placeholders until they're decided.
 
 - Msingi core's own font (Geist is the placeholder).
-- Icons: Untitled UI Icons (decided 16 Nov) or your Figma icon set (Linear PF-7).
+- ~~Icons~~: decided 16 Dec 2026. Msingi uses your own Figma icon set (your old employer cleared it), and points to Untitled UI Icons for anything missing.
 - Is the plan to work across tech stacks final: tokens as CSS variables, CSS classes, and one React component set?

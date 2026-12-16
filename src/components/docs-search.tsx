@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { EmptyState } from "@/msingi/empty-state";
+import { SearchIcon } from "@/msingi/icons";
 import type { SearchPage } from "@/lib/search-index";
 
 interface Result {
@@ -179,7 +180,7 @@ export default function DocsSearch() {
         aria-keyshortcuts="Meta+K Control+K /"
         className="flex h-8 w-8 items-center justify-center gap-2 rounded-control border border-border text-sm text-muted-foreground transition-colors hover:bg-hover hover:text-foreground sm:w-56 sm:justify-start sm:px-2"
       >
-        <SearchIcon />
+        <SearchIcon size={16} className="shrink-0" />
         <span className="hidden sm:inline">Search docs</span>
         <kbd className="ml-auto hidden rounded-control border border-border px-1.5 font-sans text-xs sm:inline">
           {shortcut}
@@ -197,7 +198,7 @@ export default function DocsSearch() {
       >
         {/* Focus shows as the line under the box turning the focus colour, not a ring inside the dialog. */}
         <div className="flex items-center gap-2 border-b border-border px-3 focus-within:border-focus">
-          <SearchIcon />
+          <SearchIcon size={16} className="shrink-0" />
           <input
             type="text"
             role="combobox"
@@ -284,21 +285,4 @@ function focusWhenReady(path: string, id: string, triesLeft = 40) {
     return;
   }
   if (triesLeft > 0) setTimeout(() => focusWhenReady(path, id, triesLeft - 1), 50);
-}
-
-function SearchIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-4 shrink-0"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4" />
-    </svg>
-  );
 }

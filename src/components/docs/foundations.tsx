@@ -185,3 +185,17 @@ export function RadiusTile({ label, className, note }: { label: string; classNam
     </div>
   );
 }
+
+/** Every Msingi icon with its name, at the default 20px. */
+export function IconGallery({ icons }: { icons: readonly { name: string; Icon: (p: { size?: number }) => ReactNode }[] }) {
+  return (
+    <ul className="my-6 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+      {icons.map(({ name, Icon }) => (
+        <li key={name} className="flex items-center gap-3 rounded-control border border-border px-3 py-2.5 text-sm">
+          <Icon />
+          <span className="truncate text-muted-foreground">{name}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
