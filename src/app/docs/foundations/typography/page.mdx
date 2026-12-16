@@ -1,7 +1,45 @@
+import { TypeScale } from "@/components/docs/foundations";
+
 export const metadata = { title: "Typography" };
 
 # Typography
 
-Msingi uses named type styles, so a heading or a label looks the same everywhere.
+Msingi uses a short list of named type styles, so a heading or a label looks the same everywhere. Each one below is drawn with the classes the site really uses.
 
-Msingi core's own fonts are still to be decided. This page is still a draft.
+## Type styles
+
+<TypeScale
+  styles={[
+    { name: "Page title", className: "text-3xl font-bold tracking-tight", spec: "30 / 36 · bold", use: "One per page, at the top" },
+    { name: "Section heading", className: "text-xl font-semibold tracking-tight", spec: "20 / 28 · semibold", use: "Splits a page into sections" },
+    { name: "Subheading", className: "text-lg font-semibold", spec: "18 / 28 · semibold", use: "A heading inside a section" },
+    { name: "Lead", className: "text-lg leading-7", spec: "18 / 28 · regular", use: "The first paragraph under a page title" },
+    { name: "Body", className: "text-base leading-7", spec: "16 / 28 · regular", use: "Paragraphs and lists" },
+    { name: "Control", className: "text-sm font-medium", spec: "14 / 20 · medium", use: "Buttons, chips, toggle options, list titles" },
+    { name: "Small", className: "text-sm", spec: "14 / 20 · regular", use: "Dense lists, descriptions, table cells" },
+    { name: "Caption", className: "text-xs", spec: "12 / 16 · regular", use: "Hints, captions, small buttons, tooltips" },
+    { name: "Code", className: "font-mono text-sm", spec: "14 / 20 · mono", use: "Code, prop names and values", sample: "<Button variant=\"filled\">" },
+  ]}
+/>
+
+Sizes are in pixels: size / line height. Body text has a tall line height (28px) because it is read in long runs. Controls and captions are tighter, because they are short.
+
+## Weights
+
+- **Regular (400):** body text, descriptions, captions.
+- **Medium (500):** controls and the names in a list.
+- **Semibold (600):** section headings.
+- **Bold (700):** the page title only.
+
+Three weights on one screen is plenty. Use size and space to show what matters before reaching for bold.
+
+## Fonts
+
+The site uses Geist for text and Geist Mono for code. These are placeholders: Msingi core's own fonts are still to be chosen. A product theme brings its own fonts, and the styles above keep their sizes and weights.
+
+## Using type
+
+- **Do** use the named styles, not one-off sizes.
+- **Do** keep lines of body text under about 75 characters. The docs column does this for you.
+- **Don't** use all capitals for anything longer than a short label.
+- **Don't** make text smaller than 12px.

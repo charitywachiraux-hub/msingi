@@ -1,8 +1,30 @@
+import { SpacingScale } from "@/components/docs/foundations";
+
 export const metadata = { title: "Spacing" };
 
 # Spacing
 
-Spacing follows an 8px grid, with 4px for tight spots.
+Spacing follows an 8px grid, so everything lines up. 4px and 12px are for tight spots inside small things, like the gap between toggle options.
 
-- An icon sits 8px from its label.
-- Sections are separated by space, not divider lines.
+## The scale
+
+<SpacingScale
+  steps={[
+    { px: 4, className: "gap-1", use: "Between options in a Toggle group; tight padding" },
+    { px: 8, className: "gap-2", use: "An icon and its label; small groups of controls" },
+    { px: 12, className: "gap-3", use: "Avatars in a row; padding in list rows" },
+    { px: 16, className: "p-4", use: "Padding inside boxes and panels; page side margins on phones" },
+    { px: 24, className: "gap-6", use: "Between header items; page side margins on larger screens" },
+    { px: 32, className: "py-8", use: "Padding at the top of the sidebar" },
+    { px: 40, className: "mt-10", use: "Above each section heading on a page" },
+    { px: 48, className: "py-12", use: "Inside a full-size Empty state" },
+  ]}
+/>
+
+The class next to each size is the Tailwind class for it. One step of Tailwind's scale is 4px, so `gap-2` is 8px and `p-4` is 16px.
+
+## Rules of thumb
+
+- **Closer means related.** Put an icon 8px from its label, and a group of buttons 8px apart, but leave 24px or more between unrelated groups.
+- **Inside is smaller than outside.** The padding inside a box is smaller than the space around it, so the box reads as one thing.
+- **Use space before lines.** Space alone usually separates things well. Add a divider line only in lists and tables, where rows need to be told apart.

@@ -1,5 +1,36 @@
+import { RadiusTile } from "@/components/docs/foundations";
+import { Avatar } from "@/msingi/avatar";
+import { Button } from "@/msingi/button";
+import { Chip } from "@/msingi/chip";
+
 export const metadata = { title: "Radius" };
 
 # Radius
 
-One control radius, 4px, for buttons, inputs and tiles. Pills are fully rounded.
+Besides plain square corners, Msingi has just two corner shapes: a small 4px radius for anything you act on or that holds content, and fully round for small tags and people.
+
+<div className="my-8 flex flex-wrap justify-center gap-10">
+  <RadiusTile label="None" className="rounded-none" note="Page edges and full-width bands" />
+  <RadiusTile label="Control, 4px" className="rounded-control" note="Buttons, inputs, boxes, dialogs" />
+  <RadiusTile label="Full" className="rounded-full" note="Chips and people's avatars" />
+</div>
+
+## In the components
+
+<div className="my-8 flex flex-wrap items-center justify-center gap-4 rounded-control border border-border p-6">
+  <Button>Control</Button>
+  <Button variant="filled">Control</Button>
+  <Chip>Full</Chip>
+  <Avatar shape="square" name="Finance Team" />
+  <Avatar name="Amina Hassan" src="/demo/person-1.svg" />
+</div>
+
+- **Buttons, Toggle group options, inputs, boxes and the search dialog** use the control radius, `rounded-control`.
+- **Chips** are fully round, so tags look different from buttons.
+- **Avatars** are round for people and use the control radius for teams.
+
+## Why one small radius
+
+A small, single radius keeps things looking steady and serious, which suits information-heavy products. Using the same radius everywhere also means nested boxes line up without awkward gaps at the corners.
+
+A theme can change the control radius in one place: `--radius-control` in the stylesheet. Every component follows.

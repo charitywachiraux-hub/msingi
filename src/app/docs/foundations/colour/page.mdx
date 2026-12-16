@@ -1,19 +1,81 @@
+import { ColourSwatches, ContrastChecks } from "@/components/docs/foundations";
+
 export const metadata = { title: "Colour" };
 
 # Colour
 
-Colour is named by role, not by hue, so any theme can fill in its own values.
+Msingi core has no brand colour. It is black, white and greys, so a product's own colours are the only colours people see. Every colour is named by what it does, not by its hue, so a theme can swap in new values without touching a component.
 
-## Roles
+Each colour has a light and a dark value. The swatches below are read straight from the site's stylesheet, so they always match what you see.
 
-- **accent** and **accent-contrast:** the main action colour and the text that sits on it.
-- **hover**, **pressed:** solid state colours.
-- **subtle**, **subtle-pressed:** quiet backgrounds.
-- **focus:** the keyboard focus ring.
-- **secondary:** a second action colour.
+## Core
 
-## State layers
+The greys every component is built from.
 
-Hover 4%, selected 8%, focus 12%, focus-visible 30%, outlined border 50%.
+<ColourSwatches
+  rows={[
+    { token: "background", use: "The page." },
+    { token: "foreground", use: "Main text and icons." },
+    { token: "muted", use: "Quiet surfaces: code, avatar initials, empty state icons." },
+    { token: "muted-foreground", use: "Secondary text: descriptions, captions, hints." },
+    { token: "border", use: "Lines around boxes, lists and outlined buttons." },
+  ]}
+/>
 
-This page is still a draft.
+## Actions
+
+The colour of the main action, like a filled Button or the chosen option in a Toggle group. In core it is simply the text colour, so the main action is the darkest thing on a light page and the lightest on a dark one. A product theme gives it the brand colour.
+
+<ColourSwatches
+  rows={[
+    { token: "accent", use: "Filled buttons and anything that is on." },
+    { token: "accent-contrast", use: "Text and icons on the accent." },
+    { token: "accent-hover", use: "The accent while the pointer is over it: 88% accent." },
+    { token: "accent-pressed", use: "The accent while pressed: 80% accent." },
+  ]}
+/>
+
+## States
+
+Hover and pressed are solid colours, mixed from the text and page colours. They are never see-through, so they look the same on any surface.
+
+<ColourSwatches
+  rows={[
+    { token: "hover", use: "Under the pointer: 4% text colour on the page." },
+    { token: "pressed", use: "Pressed, or the highlighted search result: 8% text colour on the page." },
+  ]}
+/>
+
+## Showing
+
+The light purple. It is not part of any component's normal look. It only appears when the site needs to show you something: where keyboard focus is, or which page you are on in the sidebar. Products can keep it or swap in their own.
+
+<ColourSwatches
+  rows={[
+    { token: "focus", use: "The keyboard focus ring, on every interactive element." },
+    { token: "highlight", use: "A highlighted background: the current page in the sidebar, and the label on the home page." },
+    { token: "highlight-foreground", use: "Text on a highlight, and the bars on the Spacing page." },
+  ]}
+/>
+
+## Contrast
+
+Every text colour is checked against the backgrounds it sits on, in both modes. Normal text needs 4.5:1. The focus ring needs 3:1, because it isn't text.
+
+<ContrastChecks
+  pairs={[
+    { text: "foreground", on: "background", use: "Main text", needs: 4.5 },
+    { text: "muted-foreground", on: "background", use: "Secondary text", needs: 4.5 },
+    { text: "muted-foreground", on: "muted", use: "Initials and text on quiet surfaces", needs: 4.5 },
+    { text: "accent-contrast", on: "accent", use: "Text on filled buttons", needs: 4.5 },
+    { text: "highlight-foreground", on: "highlight", use: "Text on a highlight", needs: 4.5 },
+    { text: "focus", on: "background", use: "The focus ring against the page", needs: 3 },
+  ]}
+/>
+
+## Using colour
+
+- **Do** use the role names, like `bg-accent` or `text-muted-foreground`, never a hex value.
+- **Do** pair every background with its own text colour: `accent` with `accent-contrast`.
+- **Don't** use colour as the only sign of something. A chosen option is also filled; an error also has words.
+- **Don't** use the purple for decoration. It means "look here".
