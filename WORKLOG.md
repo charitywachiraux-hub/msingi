@@ -124,3 +124,14 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Plain `<img>`, not Next's Image, because Msingi components don't import a framework. The lint warning is switched off on that line with the reason.
 - The demo photos are three simple drawn portraits in `public/demo/`, not real people. Names are general, not Bunge Hub's.
 - Checked: photos load; a missing photo falls back to initials; one-word names give one letter; sizes measure 24/32/48px; square is 4px radius; decorative avatars have empty alt or are hidden; light and dark mode; type check, lint and build (22 pages).
+
+## 15 Dec 2026: ⌘K search
+
+- Search opens from the header button, ⌘K (Ctrl K off Apple devices), or "/" when you aren't typing in a field. It finds pages, sections, and words inside sections, with a short snippet for text matches. Titles that start with what you typed come first.
+- The index is built from the docs pages themselves (`src/lib/search-index.ts`): every page in the sidebar, split at its "## " headings, with code, imports and tags stripped and props tables kept. It is served as `/search-index.json`, which Cache Components builds once as a static file (about 30 KB). The browser fetches it the first time search opens, or when you point at the button, so pages don't carry it.
+- Section headings now get an id from their text (`src/lib/slug.ts`, used in `mdx-components.tsx`), so results can link to `#timing` and so on. This also brought back the Tooltip page's link to its Timing section, which had been plain text because headings had no anchors.
+- Compared with Bunge Hub's `CommandPalette`: uses the browser's own modal dialog (focus stays inside, the page behind can't be reached, Escape closes, and focus returns to the button), the combobox and listbox pattern with `aria-activedescendant`, and a spoken result count. Bunge Hub's palette had none of these.
+- After jumping to a section, keyboard focus moves to that heading. It waits for the new page's address first, because many pages share a section name like "Accessibility".
+- No results uses the Msingi Empty state.
+- Phone: the button shrinks to an icon, the header gaps tighten so nothing spills over at 375px, and the dialog fills the width.
+- Checked: ⌘K and / open it with the search box focused; "focus" finds 12 sections; arrow keys wrap; Enter goes to the section and focuses its heading (tested from a page with its own "Accessibility"); Escape and a click outside close it and focus returns to the button; no overflow at 375px; light and dark; type check, lint and build (23 pages, the index static).

@@ -14,11 +14,11 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [x] 8. Toggle group: live page, one-of-a-few choice as links or buttons, compared with filter chips (15 Dec 2026)
 - [x] 9. Empty state: live page with the three kinds of empty (nothing yet, filtered to nothing, no search results) and how to word each (15 Dec 2026)
 - [x] 10. Avatar: live page with photo or initials, three sizes, square for teams, and a quiet mode for when the name is next to it (15 Dec 2026)
+- [x] 11. Search: ⌘K, Ctrl K or / opens a search across every page and section, built from the docs with the site (15 Dec 2026)
 
 ## Next, in order
 
-- [ ] 11. Search: ⌘K search across the docs (next)
-- [ ] 12. Foundations made visual: colour swatches, type scale, spacing and radius examples
+- [ ] 12. Foundations made visual: colour swatches, type scale, spacing and radius examples (next)
 - [ ] 13. Themes: switch the whole docs site between Msingi and the Bunge Hub theme
 - [ ] 5. Phone menu: a simple way to move between docs pages on a phone. Moved later (14 Dec 2026): the docs site is web first. Do it before step 15, because people opening the portfolio link on a phone need to get around.
 - [ ] 15. Portfolio: link the site and write the case study
