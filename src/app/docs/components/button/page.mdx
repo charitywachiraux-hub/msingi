@@ -3,7 +3,7 @@ import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
 import { CodeBlock } from "@/components/docs/code-block";
-import { CopyIcon, DownloadIcon, TrashIcon } from "@/components/docs/examples/demo-icons";
+import { CopyIcon, DownloadIcon, BinIcon } from "@/msingi/icons";
 
 export const metadata = { title: "Button" };
 
@@ -98,14 +98,14 @@ For a button that holds only an icon, pass `iconOnly`. It becomes square: 32px, 
   <CopyIcon />
 </Button>
 <Button variant="text" iconOnly aria-label="Delete">
-  <TrashIcon />
+  <BinIcon />
 </Button>
 <Button variant="text" size="sm" iconOnly aria-label="Download PDF">
-  <DownloadIcon />
+  <DownloadIcon size={16} />
 </Button>`}>
   <Button variant="outlined" iconOnly aria-label="Copy link"><CopyIcon /></Button>
-  <Button variant="text" iconOnly aria-label="Delete"><TrashIcon /></Button>
-  <Button variant="text" size="sm" iconOnly aria-label="Download PDF"><DownloadIcon /></Button>
+  <Button variant="text" iconOnly aria-label="Delete"><BinIcon /></Button>
+  <Button variant="text" size="sm" iconOnly aria-label="Download PDF"><DownloadIcon size={16} /></Button>
 </ComponentPreview>
 
 ## As a link

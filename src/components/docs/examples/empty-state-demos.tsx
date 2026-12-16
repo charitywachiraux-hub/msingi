@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Button } from "@/msingi/button";
 import { EmptyState } from "@/msingi/empty-state";
 import { ToggleGroup } from "@/msingi/toggle-group";
-import { DocumentIcon, FilterIcon, SearchIcon } from "./demo-icons";
+import { DocIcon, FilterIcon, SearchIcon } from "@/msingi/icons";
 
 /** The first example on the page: filtered to nothing, with a way back. */
 export function IntroDemo() {
@@ -25,7 +25,7 @@ export function NothingYetDemo() {
       <h3 className="border-b border-border px-4 py-2 text-sm font-medium">Saved items</h3>
       <EmptyState
         size="sm"
-        icon={<DocumentIcon />}
+        icon={<DocIcon />}
         title="No saved items yet"
         description="Items you save will show up here."
       />

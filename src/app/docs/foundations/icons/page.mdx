@@ -1,7 +1,97 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { IconGallery } from "@/components/docs/foundations";
+import { Button } from "@/msingi/button";
+import { allIcons, BinIcon, DownloadIcon, FilterIcon, BellIcon, WarningIcon } from "@/msingi/icons";
+
 export const metadata = { title: "Icons" };
 
 # Icons
 
-Msingi uses Untitled UI Icons (free), through the official React package `@untitledui/icons`.
+Msingi has its own set of 81 icons, drawn by Charity Wachira in Figma on a 20px grid. For anything the set doesn't have, use Untitled UI Icons.
 
-Each project installs the package itself. Msingi credits and links it, and never copies the icons into its own set, as the licence asks.
+<ComponentPreview code={`<BinIcon />
+<DownloadIcon />
+<FilterIcon />
+<BellIcon />
+<WarningIcon />`}>
+  <div className="flex items-center gap-4">
+    <BinIcon />
+    <DownloadIcon />
+    <FilterIcon />
+    <BellIcon />
+    <WarningIcon />
+  </div>
+</ComponentPreview>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/icons.tsx`. Every icon is a small React component. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="icons" />
+
+## All icons
+
+Each icon's name is its Figma name. In code, add `Icon` to the end: **Bin** is `BinIcon`, **Log out** is `LogOutIcon`. Where Figma has two icons with the same name, the second gets a 2: **Edit 2** is `Edit2Icon`.
+
+<IconGallery icons={allIcons} />
+
+## Using an icon
+
+Icons take the colour of the text around them, so they match without any extra work. They are 20px by default, the grid they were drawn on. Use 16px inside small buttons and dense rows.
+
+<ComponentPreview code={`<Button><DownloadIcon /> Download</Button>
+<Button variant="filled"><DownloadIcon /> Download</Button>
+<Button variant="text" iconOnly aria-label="Delete"><BinIcon /></Button>
+<Button size="sm"><DownloadIcon size={16} /> Download</Button>`}>
+  <div className="flex flex-wrap items-center gap-3">
+    <Button><DownloadIcon /> Download</Button>
+    <Button variant="filled"><DownloadIcon /> Download</Button>
+    <Button variant="text" iconOnly aria-label="Delete"><BinIcon /></Button>
+    <Button size="sm"><DownloadIcon size={16} /> Download</Button>
+  </div>
+</ComponentPreview>
+
+The filled button turns the icon white in light mode and black in dark mode by itself, because the icon follows the button's text colour.
+
+## Anything else: Untitled UI Icons
+
+When you need an icon that isn't here, use [Untitled UI Icons](https://www.untitledui.com/free-icons), a free set of over 1,100 icons. Install their package in your own project:
+
+<CodeBlock title="Terminal" code={`npm install @untitledui/icons`} />
+
+<CodeBlock
+  title="tsx"
+  code={`import { Rocket01 } from "@untitledui/icons";
+
+<Rocket01 size={20} />`}
+/>
+
+Untitled UI icons are drawn on a 24px grid, so set `size={20}` to sit them next to Msingi's. Msingi links to Untitled UI rather than copying its icons into this set, as their licence asks.
+
+## Props
+
+<PropsTable
+  rows={[
+    ["size", "number", "20", "Width and height in px. Use 16 in small buttons and dense rows."],
+    ["title", "string", "", "A name for screen readers, when the icon stands alone with no words next to it."],
+    ["className", "string", "", "Extra classes on the icon."],
+    ["...props", "SVG props", "", "Anything an <svg> takes, like style or onClick."],
+  ]}
+/>
+
+## Accessibility
+
+- Icons are hidden from screen readers by default, because the words next to them usually say the same thing.
+- When an icon is the only thing in a button, put the name on the button with `aria-label`, as with Delete above. The icon stays hidden.
+- When an icon stands alone and means something, like a warning in a table cell, give it a `title`. Screen readers then read that name.
+- Icons follow the text colour, so they meet the same contrast as the text.
+
+## Do and don't
+
+- **Do** put an icon next to words when the meaning matters. Icons alone are easy to misread.
+- **Do** use one icon per idea across a product: always Bin for delete, never a cross.
+- **Don't** mix Msingi and Untitled UI icons for the same idea on one screen.
+- **Don't** colour icons by hand. Let them follow the text, so they work in light and dark.
