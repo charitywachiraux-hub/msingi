@@ -135,3 +135,14 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - No results uses the Msingi Empty state.
 - Phone: the button shrinks to an icon, the header gaps tighten so nothing spills over at 375px, and the dialog fills the width.
 - Checked: ⌘K and / open it with the search box focused; "focus" finds 12 sections; arrow keys wrap; Enter goes to the section and focuses its heading (tested from a page with its own "Accessibility"); Escape and a click outside close it and focus returns to the button; no overflow at 375px; light and dark; type check, lint and build (23 pages, the index static).
+
+## 16 Dec 2026: Foundations made visual
+
+- Colour: rewritten. The old page listed roles that don't exist in the code (subtle, secondary). The swatches are now read straight from `globals.css` (`src/lib/tokens.ts`), in light and dark, so the page can't drift from the site. Grouped as Core (greys), Actions, States and Showing (the purple).
+- Kept the purple, in the role decided on 14 Dec: not part of any component's normal look, only for showing things (the focus ring, the current page in the sidebar, the home page label). The page says so in its own group.
+- Contrast checks for six text-on-background pairs, worked out from the real values in both modes. All pass: the lowest is 6.6:1 for text (purple text on a highlight, light) and 4.8:1 for the focus ring (needs 3:1).
+- Typography: nine named styles drawn with the classes the site really uses, with size, line height and weight. Checked that each label matches what the browser draws.
+- Spacing: the 8px scale (with 4px and 12px for tight spots) as bars, each with its Tailwind class and where it's used. Kept the home page's "8px grid" wording. Replaced "sections are separated by space, not divider lines", which wasn't true (section headings have a line under them), with rules of thumb that are.
+- Radius: square, 4px control and fully round, as tiles, then the real Button, Chip and Avatar side by side.
+- Sample text is general ("Msingi means foundation"), not Bunge Hub's.
+- Checked: swatches and mixed state colours resolve correctly in both modes; type specs match computed styles; spacing bars measure 4 to 48px; no overflow at 375px on all four pages; type check, lint and build (23 pages).
