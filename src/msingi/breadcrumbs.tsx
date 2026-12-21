@@ -10,6 +10,11 @@
  *
  * Pass renderLink to use your framework's own Link.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Label (label): each page above this one, as a link. items.
+ * 2. Connector (connector): the › between steps. Always shown.
+ * 3. Label, current page (current): plain text, not a link. The last item.
+ *
  * Plain React, no framework imports. Needs text-link.tsx and icons.tsx next to it.
  */
 
@@ -53,14 +58,18 @@ export function Breadcrumbs({ items, collapse = true, renderLink = plainLink, cl
           return (
             <li key={`${crumb.title}-${i}`} className="flex min-w-0 items-center gap-1.5">
               {last || !crumb.href ? (
-                <span aria-current={last ? "page" : undefined} className={last ? "font-medium text-foreground" : undefined}>
+                <span aria-current={last ? "page" : undefined} data-part={last ? "current" : "label"} className={last ? "font-medium text-foreground" : undefined}>
                   {crumb.title}
                 </span>
               ) : (
-                renderLink({ href: crumb.href, className: textLinkClasses("quiet"), children: crumb.title })
+                renderLink({
+                  href: crumb.href,
+                  className: textLinkClasses("quiet"),
+                  children: <span data-part="label">{crumb.title}</span>,
+                })
               )}
               {/* Icons are hidden from screen readers, which say "list, 3 items" instead. */}
-              {!last && <ChevronRightIcon size={16} className="shrink-0" />}
+              {!last && <ChevronRightIcon data-part="connector" size={16} className="shrink-0" />}
             </li>
           );
         })}

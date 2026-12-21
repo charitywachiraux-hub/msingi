@@ -8,6 +8,10 @@
  * - Loading: wraps the skeletons and tells screen readers what's loading.
  *   The shapes themselves are hidden from screen readers.
  *
+ * Anatomy
+ * 1. Placeholder (placeholder): each grey shape. shape, className.
+ * 2. Label: what's loading, read by screen readers only. Loading's label.
+ *
  * The shapes pulse gently. People who ask their device for less motion get
  * still shapes instead.
  *
@@ -35,7 +39,7 @@ export function Skeleton({ shape = "line", className = "" }: SkeletonProps) {
   // A height or width you pass replaces the default, rather than fighting it.
   const own = (prefix: string) => new RegExp(`(^|\\s)(${prefix}|size)-`).test(className);
   const size = [own("h") ? "" : height, own("w") ? "" : width].join(" ");
-  return <div aria-hidden="true" className={`animate-pulse bg-muted motion-reduce:animate-none ${corner} ${size} ${className}`} />;
+  return <div aria-hidden="true" data-part="placeholder" className={`animate-pulse bg-muted motion-reduce:animate-none ${corner} ${size} ${className}`} />;
 }
 
 export interface SkeletonTextProps {

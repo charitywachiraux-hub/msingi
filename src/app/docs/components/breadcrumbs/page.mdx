@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -9,6 +12,8 @@ export const metadata = { title: "Breadcrumbs" };
 # Breadcrumbs
 
 The trail of pages above the one you're on. Each step links back up.
+
+<Status value="New" changed="21 Dec 2026" />
 
 <ComponentPreview code={`<Breadcrumbs
   collapse={false}
@@ -30,13 +35,38 @@ The trail of pages above the one you're on. Each step links back up.
 
 It's the trail for this page. The last step, "Breadcrumbs", is the page you're on, so it's plain text, not a link.
 
-## Installation
+## When to use it
 
-Copy this file into your project, for example into `components/msingi/breadcrumbs.tsx`. It uses the Msingi [Text link](/docs/components/text-link) styles and [icons](/docs/foundations/icons), so copy `text-link.tsx` and `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+- **Use it** on pages a few levels deep, so people see where they are and can go back up.
+- **Don't use it** on top-level pages, or when the trail is one step long.
+- **Use a [Sidebar nav](/docs/components/sidebar-nav) instead** to move between pages at the same level.
 
-<ComponentSource name="breadcrumbs" />
+## Anatomy
 
-## On a phone
+<Anatomy
+  parts={[
+    { part: "label", name: "Label", required: true, size: "text-sm 14px", prop: "items[].title, items[].href", rule: "Each page above this one, as a quiet link." },
+    { part: "connector", name: "Connector", required: true, size: "16px ›", prop: "always shown", rule: "Hidden from screen readers; the list says the order." },
+    { part: "current", name: "Label (current page)", required: true, size: "text-sm 14px, medium", prop: "last item, no href", rule: "Plain text, never a link to the page you're on." },
+  ]}
+>
+  <Breadcrumbs collapse={false} items={[{ title: "Docs", href: "/docs" }, { title: "Components", href: "/docs/components" }, { title: "Breadcrumbs" }]} />
+</Anatomy>
+
+**Not included:** a home icon at the start. "Home" as a word is clearer.
+
+**Changing it**
+
+- **With props:** the pages in the trail, and whether it folds on phones.
+- **With the theme:** the link and text colours.
+- **Never:** make the current page a link, or show the trail backwards.
+
+## Content
+
+- **Use the page titles** people see on those pages, word for word.
+- **Short titles:** long ones make the trail wrap.
+
+## On phones
 
 There's rarely room for the whole trail on a phone, so by default it becomes one back link to the page one level up. Below 640px wide this example shows only "← Components":
 
@@ -57,6 +87,38 @@ There's rarely room for the whole trail on a phone, so by default it becomes one
 </ComponentPreview>
 
 On a wide screen it shows the whole trail, like the first example. Pass `collapse={false}` to show the whole trail at every width, and let it wrap.
+
+## Accessibility
+
+- It's a nav landmark named "Breadcrumb", holding an ordered list, so screen readers say how many steps there are.
+- The page you're on is marked with `aria-current="page"`.
+- The arrows between steps are hidden from screen readers. The list already says the order.
+- On a phone, the back link reads "Back to Components".
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves along the links."],
+    ["Enter","Goes to that page."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Items","list of page titles","items"],
+    ["Collapse on phones","true, false","collapse"],
+  ]}
+/>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/breadcrumbs.tsx`. It uses the Msingi [Text link](/docs/components/text-link) styles and [icons](/docs/foundations/icons), so copy `text-link.tsx` and `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="breadcrumbs" />
 
 ## Usage
 
@@ -88,16 +150,14 @@ import { Breadcrumbs } from "@/components/msingi/breadcrumbs";
   ]}
 />
 
-## Accessibility
-
-- It's a nav landmark named "Breadcrumb", holding an ordered list, so screen readers say how many steps there are.
-- The page you're on is marked with `aria-current="page"`.
-- The arrows between steps are hidden from screen readers. The list already says the order.
-- On a phone, the back link reads "Back to Components".
-
 ## Do and don't
 
 - **Do** use breadcrumbs when pages sit inside other pages, three or more levels deep.
 - **Do** use the same names as the pages themselves.
 - **Don't** use breadcrumbs for steps in a form. They show where a page sits, not what comes next.
 - **Don't** make the page you're on a link to itself.
+
+## Related
+
+- [Sidebar nav](/docs/components/sidebar-nav): moving between pages.
+- [Text link](/docs/components/text-link): the look of each step.

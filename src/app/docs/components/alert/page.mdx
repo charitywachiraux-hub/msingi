@@ -1,3 +1,7 @@
+import { Button } from "@/msingi/button";
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -10,6 +14,8 @@ export const metadata = { title: "Alert" };
 # Alert
 
 A message in the page that people need to notice. It stays until the problem is fixed or the person moves on.
+
+<Status value="New" changed="21 Dec 2026" />
 
 <ComponentPreview code={`<Alert title="This item is shared with everyone">
   Anyone in the workspace can see it. Change who can see it in Settings.
@@ -27,13 +33,33 @@ A message in the page that people need to notice. It stays until the problem is 
   </div>
 </ComponentPreview>
 
-## Installation
+## When to use it
 
-Copy this file into your project, for example into `components/msingi/alert.tsx`. It uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+- **Use it** for a message people must notice, that stays until it's dealt with: an error, a warning, something worth knowing.
+- **Use helper text or an error under a field instead** when the message is about one field.
+- **Use a toast instead** (coming later) for a quick "Saved" that goes away by itself.
 
-It needs the error and warning colours from the [Colour](/docs/foundations/colour) page in your styles.
+## Anatomy
 
-<ComponentSource name="alert" />
+<Anatomy
+  parts={[
+    { part: "container", name: "Container", required: true, size: "p-3 12px padding, 4px coloured edge", prop: "tone", rule: "The colour is in the edge and the icon, never the words." },
+    { part: "icon-start", name: "Icon (start)", required: true, size: "20px", prop: "tone", rule: "Each tone has its own icon, so meaning doesn't rely on colour." },
+    { part: "label", name: "Label", required: true, size: "text-sm 14px, medium", prop: "title", rule: "What happened, in a few words.", marker: "right" },
+    { part: "helper-text", name: "Helper text", required: false, size: "text-sm 14px", prop: "children", rule: "What to do next.", marker: "right" },
+    { part: "action", name: "Action", required: false, size: "sm buttons, 28px", prop: "action", rule: "One way to fix it, like \"Try again\".", marker: "right" },
+  ]}
+>
+  <Alert tone="error" title="Changes not saved" action={<Button size="sm">Try again</Button>}>The connection dropped.</Alert>
+</Anatomy>
+
+**Not included:** a close (×) button. An alert stays until the problem is fixed; a message people can wave away is a toast.
+
+**Changing it**
+
+- **With props:** tone, title, detail and action.
+- **With the theme:** the error and warning colours.
+- **Never:** put the words in the tone's colour. Coloured text is harder to read; the edge and icon carry the colour.
 
 ## Tones
 
@@ -56,6 +82,43 @@ Give people a way out. Press Save to see the error appear.
 </Alert>`}>
   <AlertRetryDemo />
 </ComponentPreview>
+
+## Content
+
+- **Title:** what happened, in a few words: "Changes not saved".
+- **Detail:** why, and what to do next: "The connection dropped. Try again in a moment."
+- **No blame, no jargon:** never "Error 500" or "You did something wrong".
+
+## On phones
+
+- It fills the width, and the words wrap. Actions wrap onto a new line when there's no room.
+
+## Accessibility
+
+- An error is an alert: screen readers read it out as soon as it appears. Info and warning are a status, read at the next pause.
+- Screen readers announce an alert that appears after the page has loaded. One that's there from the start is read with the rest of the page, like any text.
+- Each tone has its own icon, so the meaning doesn't rely on colour alone.
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Tone","Info, Warning, Error","tone"],
+    ["Title","text","title"],
+    ["Detail","on or off, and text","children"],
+    ["Action","on or off","action"],
+  ]}
+/>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/alert.tsx`. It uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+It needs the error and warning colours from the [Colour](/docs/foundations/colour) page in your styles.
+
+<ComponentSource name="alert" />
 
 ## Usage
 
@@ -80,15 +143,14 @@ Give people a way out. Press Save to see the error appear.
   ]}
 />
 
-## Accessibility
-
-- An error is an alert: screen readers read it out as soon as it appears. Info and warning are a status, read at the next pause.
-- Screen readers announce an alert that appears after the page has loaded. One that's there from the start is read with the rest of the page, like any text.
-- Each tone has its own icon, so the meaning doesn't rely on colour alone.
-
 ## Do and don't
 
 - **Do** say what happened and what to do next, in plain words.
 - **Do** put it close to what it's about, like at the top of the form.
 - **Don't** use an error for something that isn't wrong. Too many red boxes and people stop reading them.
 - **Don't** use an Alert for a quick "Saved" message; that's a toast, coming later.
+
+## Related
+
+- [Text input](/docs/components/text-input): errors about one field go under it.
+- [Empty state](/docs/components/empty-state): when there's nothing to show.

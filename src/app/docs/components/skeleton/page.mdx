@@ -1,3 +1,7 @@
+import { Loading, Skeleton } from "@/msingi/skeleton";
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -9,6 +13,8 @@ export const metadata = { title: "Skeleton" };
 # Skeleton
 
 Grey shapes that stand in for content while it loads. The page keeps its layout, so nothing jumps when the content arrives.
+
+<Status value="New" changed="21 Dec 2026" />
 
 <ComponentPreview code={`{loading ? (
   <Loading label="Loading activity">
@@ -30,13 +36,38 @@ Grey shapes that stand in for content while it loads. The page keeps its layout,
 
 Switch between loading and loaded. The shapes match the size of what replaces them, so the list doesn't move.
 
-## Installation
+## When to use it
 
-Copy this file into your project, for example into `components/msingi/skeleton.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+- **Under about a second:** show nothing. A skeleton that flashes for a moment is worse than a short wait.
+- **About one to ten seconds:** a skeleton, shaped like what's coming.
+- **Longer, or a known amount of work:** a progress bar that says how far along it is.
+- **Nothing came back:** an [Empty state](/docs/components/empty-state), not a skeleton that never ends.
 
-<ComponentSource name="skeleton" />
+## Anatomy
 
-## Shapes
+<Anatomy
+  markers="left"
+  parts={[
+    { part: "placeholder", name: "Placeholder", required: true, size: "line h-4 16px · circle 32px · block h-24 96px", prop: "shape, className", rule: "Sized like the content that replaces it." },
+    { part: "loading-label", name: "Label (screen readers only)", required: true, size: "not shown", prop: "Loading's label", rule: "Says what's loading: \"Loading activity\"." },
+  ]}
+>
+  <Loading label="Loading item" className="w-48 space-y-2">
+    <Skeleton className="h-3.5 w-full" />
+  </Loading>
+</Anatomy>
+
+The label isn't drawn, so it has no number in the picture.
+
+**Not included:** a spinner. Skeletons show the shape of what's coming; a spinner only says "wait".
+
+**Changing it**
+
+- **With props:** the shape and size of each placeholder, and the label.
+- **With the theme:** the grey (the muted colour).
+- **Never:** keep the pulse for people who ask their device for less motion. Msingi stops it for them.
+
+## Variants
 
 - **line** for text. 16px tall and full width; set the width to match the words it stands for.
 - **circle** for an [Avatar](/docs/components/avatar). 32px; set the size to match.
@@ -54,6 +85,37 @@ Copy this file into your project, for example into `components/msingi/skeleton.t
   <ShapesDemo />
 </ComponentPreview>
 
+## Content
+
+- **Name what's loading** in the label: "Loading activity", not just "Loading".
+
+## On phones
+
+- Match the phone layout: if the content stacks on a phone, so should its skeleton.
+
+## Accessibility
+
+- The shapes are hidden from screen readers. `Loading` says what's loading instead, as a status that's read out once.
+- `Loading` marks its area as busy, so screen readers wait for the content before reading it.
+- The shapes pulse gently. People who ask their device for less motion see still shapes.
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Shape","Line, Circle, Block","shape"],
+    ["Size","width and height","className"],
+  ]}
+/>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/skeleton.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="skeleton" />
+
 ## Usage
 
 Wrap the skeletons in `Loading` and name what's loading. Screen readers hear "Loading activity" once, instead of a row of empty shapes.
@@ -67,13 +129,6 @@ Wrap the skeletons in `Loading` and name what's loading. Screen readers hear "Lo
 </Loading>`}
 />
 
-## When to show it
-
-- **Under about a second:** show nothing. A skeleton that flashes for a moment is worse than a short wait.
-- **About one to ten seconds:** a skeleton, shaped like what's coming.
-- **Longer than that, or a known amount of work:** a progress bar that says how far along it is.
-- **Nothing came back:** an [Empty state](/docs/components/empty-state), not a skeleton that never ends.
-
 ## Props
 
 <PropsTable
@@ -85,15 +140,14 @@ Wrap the skeletons in `Loading` and name what's loading. Screen readers hear "Lo
 
 SkeletonText takes `lines` (default 3) and `className`. Loading takes `label` (default "Loading"), `children` and `className`.
 
-## Accessibility
-
-- The shapes are hidden from screen readers. `Loading` says what's loading instead, as a status that's read out once.
-- `Loading` marks its area as busy, so screen readers wait for the content before reading it.
-- The shapes pulse gently. People who ask their device for less motion see still shapes.
-
 ## Do and don't
 
 - **Do** match the shapes to the content, so the page doesn't jump.
 - **Do** keep the real headings and buttons on the page while the rest loads. Only the content that's coming should be a skeleton.
 - **Don't** use a skeleton for something that takes under a second.
 - **Don't** make skeletons for a whole page when only one part is loading.
+
+## Related
+
+- [Empty state](/docs/components/empty-state): when nothing came back.
+- Progress bar (coming): for long or measured waits.

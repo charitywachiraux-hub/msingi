@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -10,6 +13,8 @@ export const metadata = { title: "Text link" };
 
 One look for links in words. Every link on this site is a Msingi Text link.
 
+<Status value="New" changed="21 Dec 2026" />
+
 <ComponentPreview code={`<div className="max-w-md text-sm leading-6 text-muted-foreground">
   Read the <TextLink href="/docs/components/button">Button guide</TextLink> before you start,
   or see the <TextLink href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG guidelines</TextLink>.
@@ -18,6 +23,78 @@ One look for links in words. Every link on this site is a Msingi Text link.
 </ComponentPreview>
 
 The first link stays on this site. The second goes to another site, so it opens in a new tab and shows a small arrow.
+
+## When to use it
+
+- **Use it** to go somewhere: another page, another site, or a place on this page.
+- **Use a [Button](/docs/components/button) instead** to do something, like save or delete. If it changes the address, it's a link, even when it looks like a button.
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { part: "label", name: "Label", required: true, size: "inherits the text around it", prop: "children, variant", rule: "Says where it goes. Never \"click here\"." },
+    { part: "icon-end", name: "Icon (end)", required: false, size: "14px", prop: "external", rule: "Only for links to other sites; shows they open a new tab." },
+  ]}
+>
+  <TextLink href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG guidelines</TextLink>
+</Anatomy>
+
+**Not included:** an icon before the words. A link's words should be enough.
+
+**Changing it**
+
+- **With props:** the look (default or quiet) and whether it opens a new tab.
+- **With the theme:** the text colour, which links use too.
+- **Never:** take the underline off a link inside a sentence. Without it, people can't tell it from the words around it.
+
+## Variants
+
+- **Default** is underlined in the text colour. Use it inside sentences: the underline is what tells a link apart from the words around it.
+- **Quiet** is grey and underlined only on hover. Use it only for links that stand alone, like a footer or a list of related pages.
+
+<ComponentPreview code={`<TextLink href="/docs">Introduction</TextLink>
+<TextLink variant="quiet" href="/docs/principles">Principles</TextLink>
+<TextLink variant="quiet" href="/docs/changelog">Changelog</TextLink>`}>
+  <TextLink href="/docs">Introduction</TextLink>
+  <TextLink variant="quiet" href="/docs/principles">Principles</TextLink>
+  <TextLink variant="quiet" href="/docs/changelog">Changelog</TextLink>
+</ComponentPreview>
+
+## Content
+
+- **Say where it goes:** "Read the Button guide", not "Click here" or "More".
+- **Link the words that matter,** not a whole sentence.
+
+## On phones
+
+- Links wrap with the sentence. The ↗ arrow stays with the last word, so it never sits on a line alone.
+
+## Accessibility
+
+- In sentences, links are underlined, not just a different colour, so they don't rely on colour alone.
+- Links that open a new tab say so: screen readers hear "opens in a new tab", and everyone else sees the arrow.
+- The arrow stays on the same line as the last word, so it never sits on a line by itself.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves to the link."],
+    ["Enter","Follows it."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Variant","Default, Quiet","variant"],
+    ["External","true, false","external"],
+    ["State","Default, Hover, Focus","built in"],
+  ]}
+/>
 
 ## Installation
 
@@ -41,23 +118,6 @@ import { TextLink } from "@/components/msingi/text-link";
 
 Any address that starts with `http://` or `https://` opens in a new tab. If it's your own site on a full address, pass `external={false}`.
 
-## Default or quiet?
-
-- **Default** is underlined in the text colour. Use it inside sentences: the underline is what tells a link apart from the words around it.
-- **Quiet** is grey and underlined only on hover. Use it only for links that stand alone, like a footer or a list of related pages.
-
-<ComponentPreview code={`<TextLink href="/docs">Introduction</TextLink>
-<TextLink variant="quiet" href="/docs/principles">Principles</TextLink>
-<TextLink variant="quiet" href="/docs/changelog">Changelog</TextLink>`}>
-  <TextLink href="/docs">Introduction</TextLink>
-  <TextLink variant="quiet" href="/docs/principles">Principles</TextLink>
-  <TextLink variant="quiet" href="/docs/changelog">Changelog</TextLink>
-</ComponentPreview>
-
-## Link or button?
-
-A link goes somewhere: another page, or a place on this one. A [Button](/docs/components/button) does something: saves, opens, deletes. If it changes the address, it's a link, even when it looks like a button.
-
 ## Props
 
 <PropsTable
@@ -72,15 +132,14 @@ A link goes somewhere: another page, or a place on this one. A [Button](/docs/co
 
 `textLinkClasses(variant)` gives the classes alone, for when something else draws the link.
 
-## Accessibility
-
-- In sentences, links are underlined, not just a different colour, so they don't rely on colour alone.
-- Links that open a new tab say so: screen readers hear "opens in a new tab", and everyone else sees the arrow.
-- The arrow stays on the same line as the last word, so it never sits on a line by itself.
-
 ## Do and don't
 
 - **Do** use words that say where the link goes: "the Button guide", not "click here".
 - **Do** use quiet links only where it's clear they're links, like a list of pages.
 - **Don't** open pages in your own site in a new tab.
 - **Don't** use a link to do something like save or delete. Use a Button.
+
+## Related
+
+- [Button](/docs/components/button): to do something.
+- [Breadcrumbs](/docs/components/breadcrumbs): links back up the trail.

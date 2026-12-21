@@ -11,6 +11,13 @@
  * so they're easy to read in every tone. Errors are announced to screen
  * readers as soon as they appear.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Container (container): the box, coloured edge. Always shown. tone.
+ * 2. Icon (icon-start): always shown; each tone has its own.
+ * 3. Label (label): the title. Required. title.
+ * 4. Helper text (helper-text): the detail. Optional. children.
+ * 5. Action (action): optional. action. Buttons or links.
+ *
  * Plain React, no framework imports. Needs icons.tsx next to it.
  */
 
@@ -42,13 +49,14 @@ export function Alert({ tone = "info", title, children, action, className = "" }
     <div
       // Errors interrupt; the others wait for a pause in what the screen reader is saying.
       role={tone === "error" ? "alert" : "status"}
+      data-part="container"
       className={`flex gap-3 rounded-control border border-l-4 p-3 text-sm ${box} ${className}`}
     >
-      <Icon size={20} className={`shrink-0 ${icon}`} />
+      <Icon data-part="icon-start" size={20} className={`shrink-0 ${icon}`} />
       <div className="min-w-0 flex-1 space-y-1">
-        <p className="font-medium text-foreground">{title}</p>
-        {children && <div className="text-foreground/80 leading-6">{children}</div>}
-        {action && <div className="flex flex-wrap gap-2 pt-1">{action}</div>}
+        <p data-part="label" className="font-medium text-foreground">{title}</p>
+        {children && <div data-part="helper-text" className="text-foreground/80 leading-6">{children}</div>}
+        {action && <div data-part="action" className="flex flex-wrap gap-2 pt-1">{action}</div>}
       </div>
     </div>
   );

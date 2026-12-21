@@ -12,6 +12,10 @@
  *
  * Pass renderLink to use your framework's own Link for pages in your site.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Label (label): the linked words. Required. children, variant.
+ * 2. Icon (icon-end): the ↗ arrow. Shown only for other sites. external.
+ *
  * Plain React, no framework imports. Needs icons.tsx next to it.
  */
 
@@ -51,12 +55,12 @@ export function TextLink({ href, variant = "default", external, renderLink, clas
 
   if (opensNewTab) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} {...props}>
+      <a href={href} target="_blank" rel="noopener noreferrer" data-part="label" className={classes} {...props}>
         {children}
         {/* The arrow stays with the last word, so it never wraps onto a line alone. */}
         <span className="whitespace-nowrap">
           &#8288;
-          <ExternalLinkIcon size={14} className="ml-0.5 inline-block align-[-2px]" />
+          <ExternalLinkIcon data-part="icon-end" size={14} className="ml-0.5 inline-block align-[-2px]" />
           <span className="sr-only"> (opens in a new tab)</span>
         </span>
       </a>
@@ -64,7 +68,7 @@ export function TextLink({ href, variant = "default", external, renderLink, clas
   }
   if (renderLink) return renderLink({ href, className: classes, children });
   return (
-    <a href={href} className={classes} {...props}>
+    <a href={href} data-part="label" className={classes} {...props}>
       {children}
     </a>
   );
