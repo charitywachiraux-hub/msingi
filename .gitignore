@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Vue and Svelte test app
+/playground/node_modules
+/playground/dist

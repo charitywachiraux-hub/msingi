@@ -1,3 +1,5 @@
+import { Framework } from "@/components/docs/framework";
+import { FrameworkPicker } from "@/components/docs/framework-picker";
 import { Anatomy } from "@/components/docs/anatomy";
 import Status from "@/components/docs/status";
 import SpecTable from "@/components/docs/spec-table";
@@ -180,9 +182,31 @@ Most of the time the name is written right beside the avatar. Pass `decorative` 
 
 ## Installation
 
+<FrameworkPicker />
+
+<Framework name="react">
+
 Copy this file into your project, for example into `components/msingi/avatar.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
 
 <ComponentSource name="avatar" />
+
+</Framework>
+
+<Framework name="vue">
+
+Copy this file into your project, for example into `components/msingi/vue/Avatar.vue`. It's a Vue 3 component written in TypeScript, so it works in Vite, Nuxt or any Vue 3 app. It uses the same classes and colours as React, so it looks the same.
+
+<ComponentSource name="Avatar" framework="vue" />
+
+</Framework>
+
+<Framework name="svelte">
+
+Copy this file into your project, for example into `lib/msingi/svelte/Avatar.svelte`. It's a Svelte 5 component written in TypeScript, so it works in SvelteKit or any Svelte 5 app. It uses the same classes and colours as React, so it looks the same.
+
+<ComponentSource name="Avatar" framework="svelte" />
+
+</Framework>
 
 ## Props
 
@@ -193,9 +217,10 @@ Copy this file into your project, for example into `components/msingi/avatar.tsx
     ["size", '"sm" | "md" | "lg"', '"md"', "24px, 32px or 48px."],
     ["shape", '"circle" | "square"', '"circle"', "circle for people, square for teams and organisations."],
     ["decorative", "boolean", "false", "The name is written next to it, so screen readers skip the avatar."],
-    ["className", "string", "", "Extra classes on the avatar."],
   ]}
 />
+
+Extra classes go in `className` in React, and `class` in Vue and Svelte. Everything else is the same in all three.
 
 ## Do and don't
 

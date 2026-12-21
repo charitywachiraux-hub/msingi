@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "paths": {
+      "vue": ["./node_modules/vue"],
+      "svelte": ["./node_modules/svelte"],
+      "svelte/*": ["./node_modules/svelte/*"]
+    }
+  },
+  "include": ["src/**/*", "tests/**/*", "../src/msingi/vue/**/*.vue", "../src/msingi/svelte/**/*.svelte", "../src/msingi/icon-paths.ts"]
+}

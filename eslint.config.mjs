@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Vue and Svelte test app has its own checks.
+    "playground/**",
   ]),
 ]);
 

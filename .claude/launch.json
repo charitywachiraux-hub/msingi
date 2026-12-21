@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "msingi", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3101"], "port": 3101 }
+    { "name": "msingi", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3101"], "port": 3101 },
+    { "name": "playground", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "playground", "run", "dev"], "port": 3102 }
   ]
 }

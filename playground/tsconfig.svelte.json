@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*.svelte", "../src/msingi/svelte/**/*.svelte", "../src/msingi/icon-paths.ts"]
+}

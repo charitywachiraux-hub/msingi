@@ -21,9 +21,12 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [x] Components 13 to 19: error and warning colours, Alert and the form fields (21 Dec 2026)
 - [x] The Anatomy rule: every component page in one order, with its parts numbered on the live component (21 Dec 2026)
 - [x] 5. Phone menu: a Menu button in the header opens every docs page, built as part of Sidebar nav (21 Dec 2026)
+- [x] Vue and Svelte, batch 1: Button, Chip, Text link, Skeleton, Avatar, Alert, Breadcrumbs, Empty state, with a React / Vue / Svelte picker in the docs (21 Dec 2026)
 
 ## Next, in order
 
+- [ ] Vue and Svelte, batch 2: Text input, Select, Checkbox, Radio, Switch
+- [ ] Vue and Svelte, batch 3: Tabs, Toggle group, Pagination, Tooltip, Theme toggle, Sidebar nav, Search
 - [ ] 13. Themes: switch the whole docs site between Msingi and the Bunge Hub theme (next)
 - [ ] 15. Portfolio: link the site and write the case study
 

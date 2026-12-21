@@ -1,3 +1,5 @@
+import { Framework } from "@/components/docs/framework";
+import { FrameworkPicker } from "@/components/docs/framework-picker";
 import { Button } from "@/msingi/button";
 import { Anatomy } from "@/components/docs/anatomy";
 import Status from "@/components/docs/status";
@@ -115,13 +117,37 @@ Give people a way to fix it. This is what people see when saving fails. Try agai
 
 ## Installation
 
-Copy this file into your project, for example into `components/msingi/alert.tsx`. It uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+<FrameworkPicker />
 
-It needs the error and warning colours from the [Colour](/docs/foundations/colour) page in your styles.
+<Framework name="react">
+
+Copy this file into your project, for example into `components/msingi/alert.tsx`. It uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
 
 <ComponentSource name="alert" />
 
+</Framework>
+
+<Framework name="vue">
+
+Copy this file into your project, for example into `components/msingi/vue/Alert.vue`. It uses the Msingi [icons](/docs/foundations/icons), so copy `Icon.vue` next to it and `icon-paths.ts` one folder up. It's a Vue 3 component written in TypeScript, so it works in Vite, Nuxt or any Vue 3 app.
+
+<ComponentSource name="Alert" framework="vue" />
+
+</Framework>
+
+<Framework name="svelte">
+
+Copy this file into your project, for example into `lib/msingi/svelte/Alert.svelte`. It uses the Msingi [icons](/docs/foundations/icons), so copy `Icon.svelte` next to it and `icon-paths.ts` one folder up. It's a Svelte 5 component written in TypeScript, so it works in SvelteKit or any Svelte 5 app.
+
+<ComponentSource name="Alert" framework="svelte" />
+
+</Framework>
+
+It needs the error and warning colours from the [Colour](/docs/foundations/colour) page in your styles.
+
 ## Usage
+
+<Framework name="react">
 
 <CodeBlock
   title="tsx"
@@ -132,7 +158,43 @@ It needs the error and warning colours from the [Colour](/docs/foundations/colou
 </Alert>`}
 />
 
+</Framework>
+
+<Framework name="vue">
+
+<CodeBlock
+  title="vue"
+  code={`<script setup lang="ts">
+import Alert from "@/components/msingi/vue/Alert.vue";
+</script>
+
+<template>
+  <Alert tone="warning" title="Your session ends in 5 minutes">
+    Save your work, or it will be lost.
+  </Alert>
+</template>`}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<CodeBlock
+  title="svelte"
+  code={`<script lang="ts">
+  import Alert from "$lib/msingi/svelte/Alert.svelte";
+</script>
+
+<Alert tone="warning" title="Your session ends in 5 minutes">
+  Save your work, or it will be lost.
+</Alert>`}
+/>
+
+</Framework>
+
 ## Props
+
+<Framework name="react">
 
 <PropsTable
   rows={[
@@ -143,6 +205,36 @@ It needs the error and warning colours from the [Colour](/docs/foundations/colou
     ["className", "string", "", "Spacing around it."],
   ]}
 />
+
+</Framework>
+
+<Framework name="vue">
+
+<PropsTable
+  rows={[
+    ["tone", '"info" | "warning" | "error"', '"info"', "What kind of message it is."],
+    ["title", "string, or #title slot", "", "A short summary, like \"Changes not saved\"."],
+    ["default slot", "slot", "", "More detail, and what to do next."],
+    ["#action", "slot", "", "Buttons or links, like \"Try again\"."],
+    ["class", "string", "", "Spacing around it."],
+  ]}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<PropsTable
+  rows={[
+    ["tone", '"info" | "warning" | "error"', '"info"', "What kind of message it is."],
+    ["title", "string", "", "A short summary, like \"Changes not saved\"."],
+    ["children", "Snippet", "", "More detail, and what to do next."],
+    ["action", "Snippet", "", "Buttons or links, like \"Try again\"."],
+    ["class", "string", "", "Spacing around it."],
+  ]}
+/>
+
+</Framework>
 
 ## Do and don't
 

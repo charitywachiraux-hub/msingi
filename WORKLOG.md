@@ -205,3 +205,15 @@ Charity's rule, agreed in conversation: every component names its parts the way 
 - **Principles** no longer repeats the Introduction and Themes ("no brand of its own" is said there). It now holds the rules nothing else explains: solid colours, accessibility, and respond to space, not devices.
 - **Wording:** Toggle group and Tooltip examples used Bunge Hub words (Houses, members, sittings). Now general: All, Active, Archived; "On-time rate".
 - **Landing pages** for Foundations, Components, Patterns, Themes, kept short (Charity: no long text nobody reads). Each sidebar group starts with Overview.
+
+## 21 Dec 2026: Vue and Svelte, batch 1
+
+Charity's decision: components come in React, Vue and Svelte (not Angular: heavier; no shared colour JSON: not needed). Colours and themes were already plain CSS, so only components are rebuilt.
+
+- **Batch 1 in Vue 3 and Svelte 5:** Button, Chip and ChipGroup, Text link, Skeleton (with SkeletonText and Loading), Avatar, Alert, Breadcrumbs, Empty state. Files in `src/msingi/vue/` and `src/msingi/svelte/`, same classes and same `data-part` names as React.
+- **Icons:** `scripts/build-icon-paths.mjs` turns `icons.tsx` into `src/msingi/icon-paths.ts` (all 81 drawings), shared by `Icon.vue` and `Icon.svelte`. Run it after changing icons. Vue and Svelte use `<Icon name="log-out" />`.
+- **How each framework does things:** React's `iconStart`/`action`/`icon` props are slots in Vue (`#iconStart`) and snippets in Svelte. React's `renderLink` is `as` in Vue (RouterLink or NuxtLink, given `to`); Svelte uses a plain `<a>`, which SvelteKit already handles. `className` is `class`.
+- **The check:** `playground/` (not deployed) renders every component in all three and compares the HTML: 41 cases, all the same. It caught Svelte dropping the space in "Back to Reports" and "(opens in a new tab)", fixed. It also has a side-by-side page (`npm --prefix playground run dev`, port 3102) and type checks (`npm --prefix playground run check`). Run both before pushing a Vue or Svelte change.
+- **Docs:** a React / Vue / Svelte picker on Installation; Installation, Usage and Props switch with it, and the choice holds on every page. Previews stay React, since all three draw the same thing. The Icons page has the picker too.
+- **Code samples keep their indentation:** MDX was removing up to two spaces from each line of every code sample on the site (React ones too, live). `mdx/remark-keep-code-indent.mjs` puts them back from the page source.
+- **Next:** batch 2 (Text input, Select, Checkbox, Radio, Switch), then batch 3 (Tabs, Toggle group, Pagination, Tooltip, Theme toggle, Sidebar nav, Search).

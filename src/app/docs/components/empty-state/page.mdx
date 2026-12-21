@@ -1,3 +1,5 @@
+import { Framework } from "@/components/docs/framework";
+import { FrameworkPicker } from "@/components/docs/framework-picker";
 import { EmptyState } from "@/msingi/empty-state";
 import { DocIcon } from "@/msingi/icons";
 import { Button } from "@/msingi/button";
@@ -214,11 +216,35 @@ const found = items.filter((item) => item.toLowerCase().includes(query.trim().to
 
 ## Installation
 
+<FrameworkPicker />
+
+<Framework name="react">
+
 Copy this file into your project, for example into `components/msingi/empty-state.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app. The examples use the Msingi Button for the action, but any button or link works.
 
 <ComponentSource name="empty-state" />
 
+</Framework>
+
+<Framework name="vue">
+
+Copy this file into your project, for example into `components/msingi/vue/EmptyState.vue`. It's a Vue 3 component written in TypeScript, so it works in Vite, Nuxt or any Vue 3 app. Any button or link works for the action.
+
+<ComponentSource name="EmptyState" framework="vue" />
+
+</Framework>
+
+<Framework name="svelte">
+
+Copy this file into your project, for example into `lib/msingi/svelte/EmptyState.svelte`. It's a Svelte 5 component written in TypeScript, so it works in SvelteKit or any Svelte 5 app. Any button or link works for the action.
+
+<ComponentSource name="EmptyState" framework="svelte" />
+
+</Framework>
+
 ## Props
+
+<Framework name="react">
 
 <PropsTable
   rows={[
@@ -230,6 +256,38 @@ Copy this file into your project, for example into `components/msingi/empty-stat
     ["className", "string", "", "Extra classes on the outer box."],
   ]}
 />
+
+</Framework>
+
+<Framework name="vue">
+
+<PropsTable
+  rows={[
+    ["title", "string", "", "One short line saying what is empty."],
+    ["description", "string", "", "Why it's empty, or what to try next."],
+    ["#icon", "slot", "", "A simple outline icon. Screen readers skip it."],
+    ["#action", "slot", "", "One way forward, usually a Button or a link."],
+    ["size", '"sm" | "md"', '"md"', "sm inside tabs, panels and menus; md for a whole page or list."],
+    ["class", "string", "", "Extra classes on the outer box."],
+  ]}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<PropsTable
+  rows={[
+    ["title", "string", "", "One short line saying what is empty."],
+    ["description", "string", "", "Why it's empty, or what to try next."],
+    ["icon", "Snippet", "", "A simple outline icon. Screen readers skip it."],
+    ["action", "Snippet", "", "One way forward, usually a Button or a link."],
+    ["size", '"sm" | "md"', '"md"', "sm inside tabs, panels and menus; md for a whole page or list."],
+    ["class", "string", "", "Extra classes on the outer box."],
+  ]}
+/>
+
+</Framework>
 
 ## Do and don't
 

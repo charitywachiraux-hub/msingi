@@ -54,3 +54,10 @@ Every component page follows the order and Anatomy section on /docs/components. 
 23. Dropdown menu: strict keyboard rules (arrows, typing to jump, Escape).
 24. Dialog: focus has to stay inside, a scrim (the one place transparency is allowed), and returning focus on close.
 25. Table: sorting, empty and loading rows, and a phone layout.
+
+**Vue and Svelte (decided 21 Dec 2026: React, Vue and Svelte; not Angular)**
+
+- Batch 1 done (21 Dec 2026): Button, Chip, ChipGroup, Text link, Skeleton, Avatar, Alert, Breadcrumbs, Empty state.
+- Batch 2: Text input, Select, Checkbox, Radio, Switch.
+- Batch 3: Tabs, Toggle group, Pagination, Tooltip, Theme toggle, Sidebar nav, Search.
+- From then on, each new component is built in all three, checked by `playground/` before it goes live.

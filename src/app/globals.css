@@ -85,3 +85,14 @@ body {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* Docs: show only the code for the framework picked (React unless chosen). See components/docs/framework.tsx. */
+[data-framework-panel] {
+  display: none;
+}
+html:not([data-framework]) [data-framework-panel="react"],
+html[data-framework="react"] [data-framework-panel="react"],
+html[data-framework="vue"] [data-framework-panel="vue"],
+html[data-framework="svelte"] [data-framework-panel="svelte"] {
+  display: block;
+}

@@ -1,3 +1,5 @@
+import { Framework } from "@/components/docs/framework";
+import { FrameworkPicker } from "@/components/docs/framework-picker";
 import { Anatomy } from "@/components/docs/anatomy";
 import Status from "@/components/docs/status";
 import SpecTable from "@/components/docs/spec-table";
@@ -115,13 +117,39 @@ It's the trail for this page. The last step, "Breadcrumbs", is the page you're o
 
 ## Installation
 
+<FrameworkPicker />
+
+<Framework name="react">
+
 Copy this file into your project, for example into `components/msingi/breadcrumbs.tsx`. It uses the Msingi [Text link](/docs/components/text-link) styles and [icons](/docs/foundations/icons), so copy `text-link.tsx` and `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
 
 <ComponentSource name="breadcrumbs" />
 
+</Framework>
+
+<Framework name="vue">
+
+Copy this file into your project, for example into `components/msingi/vue/Breadcrumbs.vue`. It uses the Msingi [Text link](/docs/components/text-link) styles and [icons](/docs/foundations/icons), so copy `TextLink.vue` and `Icon.vue` next to it, and `icon-paths.ts` one folder up. It's a Vue 3 component written in TypeScript, so it works in Vite, Nuxt or any Vue 3 app.
+
+<ComponentSource name="Breadcrumbs" framework="vue" />
+
+</Framework>
+
+<Framework name="svelte">
+
+Copy this file into your project, for example into `lib/msingi/svelte/Breadcrumbs.svelte`. It uses the Msingi [Text link](/docs/components/text-link) styles and [icons](/docs/foundations/icons), so copy `TextLink.svelte` and `Icon.svelte` next to it, and `icon-paths.ts` one folder up. It's a Svelte 5 component written in TypeScript, so it works in SvelteKit or any Svelte 5 app.
+
+<ComponentSource name="Breadcrumbs" framework="svelte" />
+
+</Framework>
+
 ## Usage
 
-List the steps from the top level down to the page you're on. Leave out `href` on the last one. Pass `renderLink` to use your framework's own Link.
+List the steps from the top level down to the page you're on. Leave out `href` on the last one.
+
+<Framework name="react">
+
+Pass `renderLink` to use your framework's own Link.
 
 <CodeBlock
   title="tsx"
@@ -138,7 +166,56 @@ import { Breadcrumbs } from "@/components/msingi/breadcrumbs";
 />`}
 />
 
+</Framework>
+
+<Framework name="vue">
+
+Pass your router's link as `as`. It gets the address as `to`.
+
+<CodeBlock
+  title="vue"
+  code={`<script setup lang="ts">
+import { RouterLink } from "vue-router"; // or NuxtLink in Nuxt
+import Breadcrumbs from "@/components/msingi/vue/Breadcrumbs.vue";
+
+const items = [
+  { title: "Items", href: "/items" },
+  { title: "Reports", href: "/items/reports" },
+  { title: "Annual report" },
+];
+</script>
+
+<template>
+  <Breadcrumbs :items="items" :as="RouterLink" />
+</template>`}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+Links are plain `<a>`, which SvelteKit already makes fast.
+
+<CodeBlock
+  title="svelte"
+  code={`<script lang="ts">
+  import Breadcrumbs from "$lib/msingi/svelte/Breadcrumbs.svelte";
+</script>
+
+<Breadcrumbs
+  items={[
+    { title: "Items", href: "/items" },
+    { title: "Reports", href: "/items/reports" },
+    { title: "Annual report" },
+  ]}
+/>`}
+/>
+
+</Framework>
+
 ## Props
+
+<Framework name="react">
 
 <PropsTable
   rows={[
@@ -148,6 +225,33 @@ import { Breadcrumbs } from "@/components/msingi/breadcrumbs";
     ["className", "string", "", "Extra classes on the nav."],
   ]}
 />
+
+</Framework>
+
+<Framework name="vue">
+
+<PropsTable
+  rows={[
+    ["items", "Crumb[]", "", "The steps, from the top down. Crumb is { title, href? }."],
+    ["collapse", "boolean", "true", "Below 640px, show only a back link to the page one level up."],
+    ["as", "string | Component", '"a"', "Your router's link, like RouterLink or NuxtLink."],
+    ["class", "string", "", "Extra classes on the nav."],
+  ]}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<PropsTable
+  rows={[
+    ["items", "Crumb[]", "", "The steps, from the top down. Crumb is { title, href? }."],
+    ["collapse", "boolean", "true", "Below 640px, show only a back link to the page one level up."],
+    ["class", "string", "", "Extra classes on the nav."],
+  ]}
+/>
+
+</Framework>
 
 ## Do and don't
 

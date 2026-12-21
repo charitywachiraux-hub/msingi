@@ -1,3 +1,5 @@
+import { Framework } from "@/components/docs/framework";
+import { FrameworkPicker } from "@/components/docs/framework-picker";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -28,13 +30,39 @@ Msingi has its own set of 81 icons, drawn by Charity Wachira in Figma on a 20px 
 
 ## Installation
 
+<FrameworkPicker />
+
+<Framework name="react">
+
 Copy this file into your project, for example into `components/msingi/icons.tsx`. Every icon is a small React component. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
 
 <ComponentSource name="icons" />
 
+</Framework>
+
+<Framework name="vue">
+
+Copy two files: `icon-paths.ts`, which holds every icon's drawing, into for example `components/msingi/`, and `Icon.vue` into `components/msingi/vue/`. Then `<Icon name="bin" />` draws an icon.
+
+<ComponentSource name="Icon" framework="vue" />
+
+<ComponentSource name="icon-paths" />
+
+</Framework>
+
+<Framework name="svelte">
+
+Copy two files: `icon-paths.ts`, which holds every icon's drawing, into for example `lib/msingi/`, and `Icon.svelte` into `lib/msingi/svelte/`. Then `<Icon name="bin" />` draws an icon.
+
+<ComponentSource name="Icon" framework="svelte" />
+
+<ComponentSource name="icon-paths" />
+
+</Framework>
+
 ## All icons
 
-Each icon's name is its Figma name. In code, add `Icon` to the end: **Bin** is `BinIcon`, **Log out** is `LogOutIcon`. Where Figma has two icons with the same name, the second gets a 2: **Edit 2** is `Edit2Icon`.
+Each icon's name is its Figma name. In code, add `Icon` to the end: **Bin** is `BinIcon`, **Log out** is `LogOutIcon`. Where Figma has two icons with the same name, the second gets a 2: **Edit 2** is `Edit2Icon`. In Vue and Svelte, the name is lowercase with dashes: `<Icon name="bin" />`, `<Icon name="log-out" />`, `<Icon name="edit2" />`.
 
 <IconGallery icons={allIcons} />
 
@@ -73,6 +101,8 @@ Untitled UI icons are drawn on a 24px grid, so set `size={20}` to sit them next 
 
 ## Props
 
+<Framework name="react">
+
 <PropsTable
   rows={[
     ["size", "number", "20", "Width and height in px. Use 16 in small buttons and dense rows."],
@@ -81,6 +111,38 @@ Untitled UI icons are drawn on a 24px grid, so set `size={20}` to sit them next 
     ["...props", "SVG props", "", "Anything an <svg> takes, like style or onClick."],
   ]}
 />
+
+</Framework>
+
+<Framework name="vue">
+
+<PropsTable
+  rows={[
+    ["name", "IconName", "", "Which icon, like \"bin\" or \"chevron-right\"."],
+    ["size", "number", "20", "Width and height in px. Use 16 in small buttons and dense rows."],
+    ["title", "string", "", "A name for screen readers, when the icon stands alone with no words next to it."],
+    ["class", "string", "", "Extra classes on the icon."],
+  ]}
+/>
+
+Any other attribute goes to the `<svg>`.
+
+</Framework>
+
+<Framework name="svelte">
+
+<PropsTable
+  rows={[
+    ["name", "IconName", "", "Which icon, like \"bin\" or \"chevron-right\"."],
+    ["size", "number", "20", "Width and height in px. Use 16 in small buttons and dense rows."],
+    ["title", "string", "", "A name for screen readers, when the icon stands alone with no words next to it."],
+    ["class", "string", "", "Extra classes on the icon."],
+  ]}
+/>
+
+Any other attribute goes to the `<svg>`.
+
+</Framework>
 
 ## Accessibility
 

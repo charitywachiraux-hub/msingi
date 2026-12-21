@@ -1,3 +1,5 @@
+import { Framework } from "@/components/docs/framework";
+import { FrameworkPicker } from "@/components/docs/framework-picker";
 import { Button } from "@/msingi/button";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
@@ -182,11 +184,35 @@ Every state is a solid colour, never see-through, so it looks the same on any su
 
 ## Installation
 
+<FrameworkPicker />
+
+<Framework name="react">
+
 Copy this file into your project, for example into `components/msingi/button.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
 
 <ComponentSource name="button" />
 
+</Framework>
+
+<Framework name="vue">
+
+Copy this file into your project, for example into `components/msingi/vue/Button.vue`. It's a Vue 3 component written in TypeScript, so it works in Vite, Nuxt or any Vue 3 app. It uses the same classes and colours as React, so it looks the same.
+
+<ComponentSource name="Button" framework="vue" />
+
+</Framework>
+
+<Framework name="svelte">
+
+Copy this file into your project, for example into `lib/msingi/svelte/Button.svelte`. It's a Svelte 5 component written in TypeScript, so it works in SvelteKit or any Svelte 5 app. It uses the same classes and colours as React, so it looks the same.
+
+<ComponentSource name="Button" framework="svelte" />
+
+</Framework>
+
 ## Usage
+
+<Framework name="react">
 
 <CodeBlock
   title="tsx"
@@ -196,9 +222,49 @@ import { PlusIcon } from "@/components/msingi/icons";
 <Button variant="filled" iconStart={<PlusIcon />}>Add item</Button>`}
 />
 
+</Framework>
+
+<Framework name="vue">
+
+<CodeBlock
+  title="vue"
+  code={`<script setup lang="ts">
+import Button from "@/components/msingi/vue/Button.vue";
+import Icon from "@/components/msingi/vue/Icon.vue";
+</script>
+
+<template>
+  <Button variant="filled">
+    <template #iconStart><Icon name="plus" /></template>
+    Add item
+  </Button>
+</template>`}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<CodeBlock
+  title="svelte"
+  code={`<script lang="ts">
+  import Button from "$lib/msingi/svelte/Button.svelte";
+  import Icon from "$lib/msingi/svelte/Icon.svelte";
+</script>
+
+<Button variant="filled">
+  {#snippet iconStart()}<Icon name="plus" />{/snippet}
+  Add item
+</Button>`}
+/>
+
+</Framework>
+
 ### As a link
 
-To go to another page with the look of a button, give your framework's own link `buttonClasses()`.
+To go to another page with the look of a button, give your link `buttonClasses()`.
+
+<Framework name="react">
 
 <CodeBlock
   title="tsx"
@@ -210,7 +276,40 @@ import { buttonClasses } from "@/components/msingi/button";
 </Link>`}
 />
 
+</Framework>
+
+<Framework name="vue">
+
+<CodeBlock
+  title="vue"
+  code={`<script setup lang="ts">
+import { RouterLink } from "vue-router"; // or NuxtLink in Nuxt
+import { buttonClasses } from "@/components/msingi/vue/Button.vue";
+</script>
+
+<template>
+  <RouterLink to="/docs" :class="buttonClasses({ variant: 'outlined' })">Read the docs</RouterLink>
+</template>`}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<CodeBlock
+  title="svelte"
+  code={`<script lang="ts">
+  import { buttonClasses } from "$lib/msingi/svelte/Button.svelte";
+</script>
+
+<a href="/docs" class={buttonClasses({ variant: "outlined" })}>Read the docs</a>`}
+/>
+
+</Framework>
+
 ## Props
+
+<Framework name="react">
 
 <PropsTable
   rows={[
@@ -227,6 +326,50 @@ import { buttonClasses } from "@/components/msingi/button";
 />
 
 Any other prop, like `onClick`, goes to the `<button>`.
+
+</Framework>
+
+<Framework name="vue">
+
+<PropsTable
+  rows={[
+    ["variant", '"filled" | "outlined" | "text"', '"outlined"', "How much attention the action gets."],
+    ["size", '"sm" | "md"', '"md"', "28px or 32px tall."],
+    ["#iconStart", "slot", "", "An icon before the label. Sized for you."],
+    ["#iconEnd", "slot", "", "An icon after the label, like a chevron."],
+    ["default slot", "slot", "", "The label."],
+    ["icon-only", "boolean", "false", "Square, holding only an icon. Needs an aria-label."],
+    ["full-width", "boolean", "false", "Stretches to the width of its container."],
+    ["disabled", "boolean", "false", "Turns it off and greys it out."],
+    ["type", '"button" | "submit" | "reset"', '"button"', "Set to submit inside a form."],
+    ["class", "string", "", "Extra classes, added after Msingi's."],
+  ]}
+/>
+
+Any other attribute or listener, like `@click`, goes to the `<button>`.
+
+</Framework>
+
+<Framework name="svelte">
+
+<PropsTable
+  rows={[
+    ["variant", '"filled" | "outlined" | "text"', '"outlined"', "How much attention the action gets."],
+    ["size", '"sm" | "md"', '"md"', "28px or 32px tall."],
+    ["iconStart", "Snippet", "", "An icon before the label. Sized for you."],
+    ["iconEnd", "Snippet", "", "An icon after the label, like a chevron."],
+    ["children", "Snippet", "", "The label."],
+    ["iconOnly", "boolean", "false", "Square, holding only an icon. Needs an aria-label."],
+    ["fullWidth", "boolean", "false", "Stretches to the width of its container."],
+    ["disabled", "boolean", "false", "Turns it off and greys it out."],
+    ["type", '"button" | "submit" | "reset"', '"button"', "Set to submit inside a form."],
+    ["class", "string", "", "Extra classes, added after Msingi's."],
+  ]}
+/>
+
+Any other attribute, like `onclick`, goes to the `<button>`.
+
+</Framework>
 
 ## Do and don't
 

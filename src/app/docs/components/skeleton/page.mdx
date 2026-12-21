@@ -1,3 +1,5 @@
+import { Framework } from "@/components/docs/framework";
+import { FrameworkPicker } from "@/components/docs/framework-picker";
 import { Loading, Skeleton } from "@/msingi/skeleton";
 import { Anatomy } from "@/components/docs/anatomy";
 import Status from "@/components/docs/status";
@@ -112,13 +114,45 @@ The label isn't drawn, so it has no number in the picture.
 
 ## Installation
 
+<FrameworkPicker />
+
+<Framework name="react">
+
 Copy this file into your project, for example into `components/msingi/skeleton.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
 
 <ComponentSource name="skeleton" />
 
+</Framework>
+
+<Framework name="vue">
+
+Copy these three files into your project, for example into `components/msingi/vue/`. They're Vue 3 components written in TypeScript, so they work in Vite, Nuxt or any Vue 3 app.
+
+<ComponentSource name="Skeleton" framework="vue" />
+
+<ComponentSource name="SkeletonText" framework="vue" />
+
+<ComponentSource name="Loading" framework="vue" />
+
+</Framework>
+
+<Framework name="svelte">
+
+Copy these three files into your project, for example into `lib/msingi/svelte/`. They're Svelte 5 components written in TypeScript, so they work in SvelteKit or any Svelte 5 app.
+
+<ComponentSource name="Skeleton" framework="svelte" />
+
+<ComponentSource name="SkeletonText" framework="svelte" />
+
+<ComponentSource name="Loading" framework="svelte" />
+
+</Framework>
+
 ## Usage
 
 Wrap the skeletons in `Loading` and name what's loading. Screen readers hear "Loading activity" once, instead of a row of empty shapes.
+
+<Framework name="react">
 
 <CodeBlock
   title="tsx"
@@ -129,7 +163,45 @@ Wrap the skeletons in `Loading` and name what's loading. Screen readers hear "Lo
 </Loading>`}
 />
 
+</Framework>
+
+<Framework name="vue">
+
+<CodeBlock
+  title="vue"
+  code={`<script setup lang="ts">
+import Loading from "@/components/msingi/vue/Loading.vue";
+import Skeleton from "@/components/msingi/vue/Skeleton.vue";
+</script>
+
+<template>
+  <Loading label="Loading items">
+    <Skeleton class="h-4 w-48" />
+  </Loading>
+</template>`}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<CodeBlock
+  title="svelte"
+  code={`<script lang="ts">
+  import Loading from "$lib/msingi/svelte/Loading.svelte";
+  import Skeleton from "$lib/msingi/svelte/Skeleton.svelte";
+</script>
+
+<Loading label="Loading items">
+  <Skeleton class="h-4 w-48" />
+</Loading>`}
+/>
+
+</Framework>
+
 ## Props
+
+<Framework name="react">
 
 <PropsTable
   rows={[
@@ -139,6 +211,34 @@ Wrap the skeletons in `Loading` and name what's loading. Screen readers hear "Lo
 />
 
 SkeletonText takes `lines` (default 3) and `className`. Loading takes `label` (default "Loading"), `children` and `className`.
+
+</Framework>
+
+<Framework name="vue">
+
+<PropsTable
+  rows={[
+    ["shape", '"line" | "circle" | "block"', '"line"', "Text, an avatar, or an image or card."],
+    ["class", "string", "", "Size and spacing, like \"h-4 w-32\". A plain string."],
+  ]}
+/>
+
+SkeletonText takes `lines` (default 3) and `class`. Loading takes `label` (default "Loading"), the default slot and `class`.
+
+</Framework>
+
+<Framework name="svelte">
+
+<PropsTable
+  rows={[
+    ["shape", '"line" | "circle" | "block"', '"line"', "Text, an avatar, or an image or card."],
+    ["class", "string", "", "Size and spacing, like \"h-4 w-32\"."],
+  ]}
+/>
+
+SkeletonText takes `lines` (default 3) and `class`. Loading takes `label` (default "Loading"), `children` and `class`.
+
+</Framework>
 
 ## Do and don't
 

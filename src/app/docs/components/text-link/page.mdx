@@ -1,3 +1,5 @@
+import { Framework } from "@/components/docs/framework";
+import { FrameworkPicker } from "@/components/docs/framework-picker";
 import { Anatomy } from "@/components/docs/anatomy";
 import Status from "@/components/docs/status";
 import SpecTable from "@/components/docs/spec-table";
@@ -98,11 +100,35 @@ The first link stays on this site. The second goes to another site, so it opens 
 
 ## Installation
 
+<FrameworkPicker />
+
+<Framework name="react">
+
 Copy this file into your project, for example into `components/msingi/text-link.tsx`. It uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
 
 <ComponentSource name="text-link" />
 
+</Framework>
+
+<Framework name="vue">
+
+Copy this file into your project, for example into `components/msingi/vue/TextLink.vue`. It uses the Msingi [icons](/docs/foundations/icons), so copy `Icon.vue` next to it and `icon-paths.ts` one folder up. It's a Vue 3 component written in TypeScript, so it works in Vite, Nuxt or any Vue 3 app.
+
+<ComponentSource name="TextLink" framework="vue" />
+
+</Framework>
+
+<Framework name="svelte">
+
+Copy this file into your project, for example into `lib/msingi/svelte/TextLink.svelte`. It uses the Msingi [icons](/docs/foundations/icons), so copy `Icon.svelte` next to it and `icon-paths.ts` one folder up. It's a Svelte 5 component written in TypeScript, so it works in SvelteKit or any Svelte 5 app.
+
+<ComponentSource name="TextLink" framework="svelte" />
+
+</Framework>
+
 ## Usage
+
+<Framework name="react">
 
 Pass `renderLink` to use your framework's own Link for pages in your site, so moving between them stays fast.
 
@@ -116,9 +142,46 @@ import { TextLink } from "@/components/msingi/text-link";
 </TextLink>`}
 />
 
+</Framework>
+
+<Framework name="vue">
+
+Pass your router's link as `as`, so moving between pages in your site stays fast. It gets the address as `to`.
+
+<CodeBlock
+  title="vue"
+  code={`<script setup lang="ts">
+import { RouterLink } from "vue-router"; // or NuxtLink in Nuxt
+import TextLink from "@/components/msingi/vue/TextLink.vue";
+</script>
+
+<template>
+  <TextLink href="/items" :as="RouterLink">All items</TextLink>
+</template>`}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+It's a plain `<a>`, and SvelteKit already makes links within your site fast, so there's nothing to pass.
+
+<CodeBlock
+  title="svelte"
+  code={`<script lang="ts">
+  import TextLink from "$lib/msingi/svelte/TextLink.svelte";
+</script>
+
+<TextLink href="/items">All items</TextLink>`}
+/>
+
+</Framework>
+
 Any address that starts with `http://` or `https://` opens in a new tab. If it's your own site on a full address, pass `external={false}`.
 
 ## Props
+
+<Framework name="react">
 
 <PropsTable
   rows={[
@@ -129,6 +192,36 @@ Any address that starts with `http://` or `https://` opens in a new tab. If it's
     ["...props", "<a> props", "", "Anything an <a> takes."],
   ]}
 />
+
+</Framework>
+
+<Framework name="vue">
+
+<PropsTable
+  rows={[
+    ["href", "string", "", "Where the link goes."],
+    ["variant", '"default" | "quiet"', '"default"', "Underlined in the text colour, or grey and underlined on hover."],
+    ["external", "boolean", "true for http(s) addresses", "Opens in a new tab with an arrow."],
+    ["as", "string | Component", '"a"', "Your router's link, like RouterLink or NuxtLink."],
+    ["default slot", "slot", "", "The linked words."],
+  ]}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<PropsTable
+  rows={[
+    ["href", "string", "", "Where the link goes."],
+    ["variant", '"default" | "quiet"', '"default"', "Underlined in the text colour, or grey and underlined on hover."],
+    ["external", "boolean", "true for http(s) addresses", "Opens in a new tab with an arrow."],
+    ["children", "Snippet", "", "The linked words."],
+    ["...props", "<a> attributes", "", "Anything an <a> takes."],
+  ]}
+/>
+
+</Framework>
 
 `textLinkClasses(variant)` gives the classes alone, for when something else draws the link.
 

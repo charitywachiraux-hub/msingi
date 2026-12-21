@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
@@ -15,6 +16,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({});
+// The plugin is passed by path, as Turbopack needs (functions can't cross into Rust).
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [path.resolve("mdx/remark-keep-code-indent.mjs")],
+  },
+});
 
 export default withMDX(nextConfig);

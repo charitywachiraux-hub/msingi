@@ -8,7 +8,7 @@ const pillars = [
   },
   {
     title: "Components",
-    text: "Real React components you can see, try and copy, documented with every state.",
+    text: "Real React components you can see, try and copy, documented with every state. A growing number also come in Vue and Svelte.",
     href: "/docs/components",
   },
   {
