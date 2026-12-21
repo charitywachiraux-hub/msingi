@@ -1,0 +1,86 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { Switch } from "@/msingi/switch";
+import { SwitchDemo } from "@/components/docs/examples/form-demos";
+
+export const metadata = { title: "Switch" };
+
+# Switch
+
+Turn a setting on or off, and it takes effect straight away.
+
+<ComponentPreview code={`<Switch
+  label="Email notifications"
+  hint="Get an email when someone shares an item with you."
+  checked={on}
+  onCheckedChange={setOn}
+/>`}>
+  <SwitchDemo />
+</ComponentPreview>
+
+## Installation
+
+Copy `switch.tsx` into your project, for example into `components/msingi/switch.tsx`, with `field.tsx` and `icons.tsx` next to it. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="switch" />
+
+## In a settings list
+
+With `labelFirst`, the label sits on the left and the switch on the right, as phone settings do.
+
+<ComponentPreview code={`<div className="divide-y divide-border">
+  <Switch label="Show completed items" labelFirst defaultChecked className="py-3" />
+  <Switch label="Weekly summary email" labelFirst className="py-3" />
+  <Switch label="Two-step sign in" hint="Your organisation has turned this on." labelFirst checked disabled className="py-3" />
+</div>`}>
+  <div className="w-full max-w-sm divide-y divide-border">
+    <Switch label="Show completed items" labelFirst defaultChecked className="py-3" />
+    <Switch label="Weekly summary email" labelFirst className="py-3" />
+    <Switch label="Two-step sign in" hint="Your organisation has turned this on." labelFirst checked disabled className="py-3" />
+  </div>
+</ComponentPreview>
+
+## Switch or checkbox?
+
+- **Switch:** the change happens as soon as it's flipped, like a light switch. No Save button.
+- **[Checkbox](/docs/components/checkbox):** the choice only counts once a form is sent.
+
+## Usage
+
+<CodeBlock
+  title="tsx"
+  code={`import { Switch } from "@/components/msingi/switch";
+
+const [on, setOn] = useState(true);
+
+<Switch label="Email notifications" checked={on} onCheckedChange={setOn} />`}
+/>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["label", "ReactNode", "", "The setting, like \"Email notifications\"."],
+    ["hint", "ReactNode", "", "What turning it on does."],
+    ["checked", "boolean", "", "On or off, when you keep it in state."],
+    ["defaultChecked", "boolean", "false", "Starting state, when you don't."],
+    ["onCheckedChange", "(checked: boolean) => void", "", "Called when it's flipped."],
+    ["disabled", "boolean", "false", "Shows the setting but can't be changed."],
+    ["labelFirst", "boolean", "false", "Label on the left, switch on the right."],
+    ["className", "string", "", "Spacing around it."],
+  ]}
+/>
+
+## Accessibility
+
+- It's a button with the switch role, so screen readers say "on" or "off", and Space or Enter flips it.
+- The label is tied to it, so clicking the label flips it too.
+- On and off differ in where the knob sits and in fill, not just colour. The knob slides, unless people ask their device for less motion.
+
+## Do and don't
+
+- **Do** name the setting, not the action: "Email notifications", not "Turn on emails".
+- **Do** save the change straight away, and say if it fails.
+- **Don't** put a switch in a form with a Submit button; use a checkbox there.

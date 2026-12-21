@@ -24,6 +24,13 @@
   --highlight: #f3effd;
   --highlight-foreground: #5b3fb5;
   --focus: #7c5cdb;
+  /* Outlines of form fields: 3:1 against the page, so the field can be seen (WCAG 1.4.11). */
+  --control-border: #82828b;
+  /* Error and warning: Msingi's only colours besides the showing purple (decided 21 Dec 2026). */
+  --error: #b91c1c;
+  --warning: #b45309;
+  --error-subtle: color-mix(in srgb, var(--error) 8%, var(--background));
+  --warning-subtle: color-mix(in srgb, var(--warning) 8%, var(--background));
   --radius-control: 4px;
 }
 
@@ -38,6 +45,9 @@
   --highlight: #221a3a;
   --highlight-foreground: #cbbcf6;
   --focus: #a993ec;
+  --control-border: #6b6b73;
+  --error: #f87171;
+  --warning: #fbbf24;
 }
 
 @theme inline {
@@ -55,6 +65,11 @@
   --color-focus: var(--focus);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
+  --color-control-border: var(--control-border);
+  --color-error: var(--error);
+  --color-error-subtle: var(--error-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
   --radius-control: var(--radius-control);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);

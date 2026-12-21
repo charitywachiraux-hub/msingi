@@ -1,0 +1,102 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { Checkbox, CheckboxGroup } from "@/msingi/checkbox";
+import { TermsDemo } from "@/components/docs/examples/form-demos";
+
+export const metadata = { title: "Checkbox" };
+
+# Checkbox
+
+Tick one thing on or off, or pick any number from a short list.
+
+<ComponentPreview code={`<CheckboxGroup legend="Topics" hint="Choose as many as you like.">
+  <Checkbox label="Design" defaultChecked />
+  <Checkbox label="Research" />
+  <Checkbox label="Writing" hint="Guides, release notes and help pages." />
+  <Checkbox label="Archived topics" disabled />
+</CheckboxGroup>`}>
+  <div className="w-full max-w-sm">
+  <CheckboxGroup legend="Topics" hint="Choose as many as you like.">
+    <Checkbox label="Design" defaultChecked />
+    <Checkbox label="Research" />
+    <Checkbox label="Writing" hint="Guides, release notes and help pages." />
+    <Checkbox label="Archived topics" disabled />
+  </CheckboxGroup>
+  </div>
+</ComponentPreview>
+
+## Installation
+
+Copy `checkbox.tsx` and `field.tsx` into your project, for example into `components/msingi/`, with `icons.tsx` next to them. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="checkbox" />
+
+## Errors
+
+A group shows its error under the options, with a red line beside them.
+
+<ComponentPreview code={`<CheckboxGroup legend="Topics" error="Choose at least one topic">
+  <Checkbox label="Design" />
+  <Checkbox label="Research" />
+  <Checkbox label="Writing" />
+</CheckboxGroup>`}>
+  <div className="w-full max-w-sm">
+  <CheckboxGroup legend="Topics" error="Choose at least one topic">
+    <Checkbox label="Design" />
+    <Checkbox label="Research" />
+    <Checkbox label="Writing" />
+  </CheckboxGroup>
+  </div>
+</ComponentPreview>
+
+A single box that must be ticked shows its own error. Press Continue without ticking it.
+
+<ComponentPreview code={`<Checkbox
+  label="I agree to the terms"
+  checked={agreed}
+  onChange={(e) => setAgreed(e.target.checked)}
+  error={tried && !agreed ? "Tick the box to agree to the terms" : undefined}
+/>`}>
+  <TermsDemo />
+</ComponentPreview>
+
+## Usage
+
+Everything an `<input type="checkbox">` takes still works: `name`, `value`, `checked`, `onChange`, `required` and so on.
+
+<CodeBlock
+  title="tsx"
+  code={`import { Checkbox, CheckboxGroup } from "@/components/msingi/checkbox";
+
+<CheckboxGroup legend="Topics">
+  <Checkbox label="Design" name="topics" value="design" />
+  <Checkbox label="Research" name="topics" value="research" />
+</CheckboxGroup>`}
+/>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["label", "ReactNode", "", "What ticking it means. Clicking it ticks the box too."],
+    ["hint", "ReactNode", "", "A line of help under the label."],
+    ["error", "ReactNode", "", "For a single box that must be ticked."],
+    ["className", "string", "", "Spacing around it."],
+  ]}
+/>
+
+CheckboxGroup takes `legend`, `hint`, `error`, `optional`, `children` and `className`.
+
+## Accessibility
+
+- It's the browser's own checkbox, drawn to match, so Space ticks it and screen readers say "checked" or "not checked".
+- A group is a fieldset, so screen readers read the question ("Topics") before each option.
+- The tick is drawn in, not just a colour change, and the box's border is dark enough to see (3:1).
+
+## Do and don't
+
+- **Do** write labels that say what's on when it's ticked: "Email me updates", not "No emails".
+- **Do** use a [Switch](/docs/components/switch) for a setting that takes effect straight away.
+- **Don't** use checkboxes when only one answer is allowed. That's a [Radio group](/docs/components/radio).

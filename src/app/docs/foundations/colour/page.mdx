@@ -4,7 +4,7 @@ export const metadata = { title: "Colour" };
 
 # Colour
 
-Msingi core has no brand colour. It is black, white and greys, so a product's own colours are the only colours people see. Every colour is named by what it does, not by its hue, so a theme can swap in new values without touching a component.
+Msingi core has no brand colour. It is black, white and greys, plus red and amber for errors and warnings, so a product's own colours are the only colours people see. Every colour is named by what it does, not by its hue, so a theme can swap in new values without touching a component.
 
 Each colour has a light and a dark value. The swatches below are read straight from the site's stylesheet, so they always match what you see.
 
@@ -46,6 +46,27 @@ Hover and pressed are solid colours, mixed from the text and page colours. They 
   ]}
 />
 
+## Errors and warnings
+
+The only colours core has. Red means something went wrong and needs fixing; amber means something might go wrong, or needs a look. They are used in [Alert](/docs/components/alert) and in every form field. Each always comes with an icon or words, so the meaning never relies on colour alone.
+
+<ColourSwatches
+  rows={[
+    { token: "error", use: "Error text, icons and the border of a field with a problem." },
+    { token: "error-subtle", use: "Behind an error Alert: 8% error on the page." },
+    { token: "warning", use: "Warning icons and edges." },
+    { token: "warning-subtle", use: "Behind a warning Alert: 8% warning on the page." },
+  ]}
+/>
+
+## Form fields
+
+<ColourSwatches
+  rows={[
+    { token: "control-border", use: "The outline of text inputs, selects, checkboxes, radios and switches. Darker than border, so the field can be found (3:1)." },
+  ]}
+/>
+
 ## Showing
 
 The light purple. It is not part of any component's normal look. It only appears when the site needs to show you something: where keyboard focus is, or which page you are on in the sidebar. Products can keep it or swap in their own.
@@ -68,6 +89,10 @@ Every text colour is checked against the backgrounds it sits on, in both modes. 
     { text: "muted-foreground", on: "background", use: "Secondary text", needs: 4.5 },
     { text: "muted-foreground", on: "muted", use: "Initials and text on quiet surfaces", needs: 4.5 },
     { text: "accent-contrast", on: "accent", use: "Text on filled buttons", needs: 4.5 },
+    { text: "error", on: "background", use: "Error messages", needs: 4.5 },
+    { text: "error", on: "error-subtle", use: "Error icon in an Alert", needs: 3 },
+    { text: "warning", on: "warning-subtle", use: "Warning icon in an Alert", needs: 3 },
+    { text: "control-border", on: "background", use: "Form field outlines", needs: 3 },
     { text: "highlight-foreground", on: "highlight", use: "Text on a highlight", needs: 4.5 },
     { text: "focus", on: "background", use: "The focus ring against the page", needs: 3 },
   ]}

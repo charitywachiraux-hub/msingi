@@ -1,0 +1,105 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { Select } from "@/msingi/select";
+
+export const metadata = { title: "Select" };
+
+# Select
+
+Pick one option from a list that's too long for radios, like a country or a category.
+
+<ComponentPreview code={`<Select
+  label="Category"
+  placeholder="Choose a category"
+  options={["Reports", "Meetings", "Budgets", "Projects"]}
+/>
+<Select
+  label="Country"
+  hint="Where the item is based."
+  defaultValue="ke"
+  options={[
+    { value: "ke", label: "Kenya" },
+    { value: "tz", label: "Tanzania" },
+    { value: "ug", label: "Uganda" },
+  ]}
+/>`}>
+  <div className="w-full max-w-sm space-y-4">
+    <Select label="Category" placeholder="Choose a category" options={["Reports", "Meetings", "Budgets", "Projects"]} />
+    <Select
+      label="Country"
+      hint="Where the item is based."
+      defaultValue="ke"
+      options={[
+        { value: "ke", label: "Kenya" },
+        { value: "tz", label: "Tanzania" },
+        { value: "ug", label: "Uganda" },
+      ]}
+    />
+  </div>
+</ComponentPreview>
+
+## Installation
+
+Copy `select.tsx` and `field.tsx` into your project, for example into `components/msingi/`, with `icons.tsx` next to them. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="select" />
+
+## States
+
+<ComponentPreview code={`<Select label="With an error" placeholder="Choose a category" options={["Reports", "Meetings"]} error="Choose a category" />
+<Select label="Disabled" options={["Reports"]} disabled />`}>
+  <div className="w-full max-w-sm space-y-4">
+    <Select label="With an error" placeholder="Choose a category" options={["Reports", "Meetings"]} error="Choose a category" />
+    <Select label="Disabled" options={["Reports"]} disabled />
+  </div>
+</ComponentPreview>
+
+## Why the browser's own select
+
+Msingi styles the closed box, and leaves the open list to the browser. That's on purpose: the browser already gets the keyboard, screen readers and phones right (on a phone it opens the phone's own picker), which a hand-made list rarely does. When you need search or more than one choice, that's a different component, coming later.
+
+## Usage
+
+<CodeBlock
+  title="tsx"
+  code={`import { Select } from "@/components/msingi/select";
+
+<Select
+  label="Category"
+  name="category"
+  placeholder="Choose a category"
+  required
+  options={["Reports", "Meetings", "Budgets"]}
+/>`}
+/>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["label", "ReactNode", "", "What the choice is, like \"Category\"."],
+    ["options", "(SelectOption | string)[]", "", "Strings, or { value, label, disabled }."],
+    ["placeholder", "string", "", "A first, empty choice like \"Choose a category\"."],
+    ["hint", "ReactNode", "", "Help under the label."],
+    ["error", "ReactNode", "", "What's wrong. Turns the box red."],
+    ["optional", "boolean", "false", "Adds \"(optional)\" after the label."],
+    ["size", '"sm" | "md"', '"md"', "28px or 32px tall."],
+    ["className", "string", "", "Classes on the whole field, label included."],
+  ]}
+/>
+
+Any other prop goes to the `<select>`: `name`, `value`, `onChange`, `required` and so on.
+
+## Accessibility
+
+- The label, help and error are tied to the select, like [Text input](/docs/components/text-input).
+- The keyboard works as in any select: arrows move through options, typing a letter jumps to it.
+- The arrow is decoration and hidden from screen readers.
+
+## Do and don't
+
+- **Do** use a [Radio group](/docs/components/radio) for up to about six options, so people see them all at once.
+- **Do** put the options in an order people expect: A to Z, or most used first.
+- **Don't** use a select for yes or no. That's a [Checkbox](/docs/components/checkbox).

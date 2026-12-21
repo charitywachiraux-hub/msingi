@@ -49,7 +49,22 @@ export function tokenValue(name: string): string {
   return readScopes().light[name] ?? "";
 }
 
-// Contrast, from WCAG 2.2. Only for plain hex colours.
+/** Turns "color-mix(in srgb, #aaaaaa 8%, #ffffff)" into the hex it makes, so mixes can be checked too. */
+function toHex(value: string): string {
+  const m = value.match(/^color-mix\(in srgb,\s*(#[0-9a-f]{6})\s+([\d.]+)%,\s*(#[0-9a-f]{6})\)$/i);
+  if (!m) return value;
+  const [, a, pct, b] = m;
+  const p = Number(pct) / 100;
+  const ch = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
+  return (
+    "#" +
+    [1, 3, 5]
+      .map((i) => Math.round(ch(a, i) * p + ch(b, i) * (1 - p)).toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
+// Contrast, from WCAG 2.2. For hex colours, and srgb mixes of two hex colours.
 function luminance(hex: string): number {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   const [r, g, b] = c.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -57,6 +72,8 @@ function luminance(hex: string): number {
 }
 
 export function contrast(a: string, b: string): number | null {
+  a = toHex(a);
+  b = toHex(b);
   if (!/^#[0-9a-f]{6}$/i.test(a) || !/^#[0-9a-f]{6}$/i.test(b)) return null;
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);

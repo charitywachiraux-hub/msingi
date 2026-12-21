@@ -1,0 +1,109 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { RadioGroup } from "@/msingi/radio";
+
+export const metadata = { title: "Radio group" };
+
+# Radio group
+
+Pick exactly one from a few options that are worth seeing at once.
+
+<ComponentPreview code={`<RadioGroup
+  legend="Billing"
+  defaultValue="monthly"
+  options={[
+    { value: "monthly", label: "Monthly" },
+    { value: "yearly", label: "Yearly", hint: "Two months free." },
+    { value: "lifetime", label: "Lifetime", disabled: true },
+  ]}
+/>`}>
+  <div className="w-full max-w-sm">
+  <RadioGroup
+    legend="Billing"
+    defaultValue="monthly"
+    options={[
+      { value: "monthly", label: "Monthly" },
+      { value: "yearly", label: "Yearly", hint: "Two months free." },
+      { value: "lifetime", label: "Lifetime", disabled: true },
+    ]}
+  />
+  </div>
+</ComponentPreview>
+
+## Installation
+
+Copy `radio.tsx` into your project, for example into `components/msingi/radio.tsx`, with `checkbox.tsx`, `field.tsx` and `icons.tsx` next to it. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="radio" />
+
+## Errors
+
+<ComponentPreview code={`<RadioGroup
+  legend="Delivery"
+  error="Choose how you'd like it delivered"
+  options={[
+    { value: "pickup", label: "Pick up" },
+    { value: "courier", label: "Courier" },
+  ]}
+/>`}>
+  <div className="w-full max-w-sm">
+  <RadioGroup
+    legend="Delivery"
+    error="Choose how you'd like it delivered"
+    options={[
+      { value: "pickup", label: "Pick up" },
+      { value: "courier", label: "Courier" },
+    ]}
+  />
+  </div>
+</ComponentPreview>
+
+## Usage
+
+<CodeBlock
+  title="tsx"
+  code={`import { RadioGroup } from "@/components/msingi/radio";
+
+const [plan, setPlan] = useState("monthly");
+
+<RadioGroup
+  legend="Billing"
+  name="plan"
+  value={plan}
+  onValueChange={setPlan}
+  options={[
+    { value: "monthly", label: "Monthly" },
+    { value: "yearly", label: "Yearly" },
+  ]}
+/>`}
+/>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["legend", "ReactNode", "", "The question, like \"Billing\"."],
+    ["options", "RadioOption[]", "", "Each has value, label, and optional hint and disabled."],
+    ["value", "string", "", "The chosen value, when you keep it in state."],
+    ["defaultValue", "string", "", "The first choice, when you don't."],
+    ["onValueChange", "(value: string) => void", "", "Called when the choice changes."],
+    ["name", "string", "made for you", "The form field name."],
+    ["hint", "ReactNode", "", "Help under the question."],
+    ["error", "ReactNode", "", "What's wrong with the choice."],
+    ["optional / required / disabled", "boolean", "false", "For the whole group."],
+  ]}
+/>
+
+## Accessibility
+
+- It's the browser's own radio buttons, so Tab moves into the group and the arrow keys move between options and choose them.
+- The group is a fieldset, so screen readers read the question before each option, and say "1 of 3".
+- The chosen option has a dot drawn in, not just a colour change.
+
+## Do and don't
+
+- **Do** choose a sensible default when there is one, so people can skip the question.
+- **Do** use a [Select](/docs/components/select) for more than about six options.
+- **Don't** use a radio group for on or off. That's a [Checkbox](/docs/components/checkbox) or a [Switch](/docs/components/switch).

@@ -1,0 +1,126 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { TextInput, Textarea } from "@/msingi/text-input";
+import { EmailDemo } from "@/components/docs/examples/form-demos";
+
+export const metadata = { title: "Text input" };
+
+# Text input
+
+A labelled box to type into. Text input is one line, for short answers like a name or an email. Textarea is several lines, for notes.
+
+<ComponentPreview code={`<TextInput label="Full name" autoComplete="name" />
+<TextInput label="Phone" hint="Include the country code, like +254." type="tel" optional />
+<Textarea label="Notes" optional />`}>
+  <div className="w-full max-w-sm space-y-4">
+    <TextInput label="Full name" autoComplete="name" />
+    <TextInput label="Phone" hint="Include the country code, like +254." type="tel" optional />
+    <Textarea label="Notes" optional />
+  </div>
+</ComponentPreview>
+
+## Installation
+
+Copy these files into your project, for example into `components/msingi/`: `text-input.tsx`, and `field.tsx`, which every form field shares. Field uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` too. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="text-input" />
+
+<ComponentSource name="field" />
+
+## States
+
+<ComponentPreview code={`<TextInput label="Default" />
+<TextInput label="With help" hint="Help stays under the label." />
+<TextInput label="With an error" defaultValue="amina@" error="Enter a full email address, like name@example.com" />
+<TextInput label="Disabled" defaultValue="Can't change this" disabled />`}>
+  <div className="w-full max-w-sm space-y-4">
+    <TextInput label="Default" />
+    <TextInput label="With help" hint="Help stays under the label." />
+    <TextInput label="With an error" defaultValue="amina@" error="Enter a full email address, like name@example.com" />
+    <TextInput label="Disabled" defaultValue="Can't change this" disabled />
+  </div>
+</ComponentPreview>
+
+Hover darkens the border, and the keyboard focus ring shows around the box. The error has a red border, an icon and words, so it doesn't rely on colour alone.
+
+## Checking what people type
+
+Type part of an email and leave the field, or press the button with it empty.
+
+<ComponentPreview code={`<TextInput
+  label="Email"
+  hint="We'll send the receipt here."
+  type="email"
+  autoComplete="email"
+  value={email}
+  error={error}
+  onChange={(e) => {
+    setEmail(e.target.value);
+    if (error) setError(check(e.target.value));
+  }}
+  onBlur={() => email && setError(check(email))}
+/>`}>
+  <EmailDemo />
+</ComponentPreview>
+
+- **Check when people leave the field**, not while they're typing. Nobody wants "invalid email" after the first letter.
+- **Once there's an error, clear it as soon as it's fixed**, while they type.
+- **When the form is sent**, check everything, and move focus to the first field with a problem.
+- **Say how to fix it**, not just that it's wrong: "Enter a full email address, like name@example.com", not "Invalid input".
+
+## Usage
+
+Everything an `<input>` takes still works: `type`, `name`, `value`, `onChange`, `required`, `autoComplete` and so on.
+
+<CodeBlock
+  title="tsx"
+  code={`import { TextInput, Textarea } from "@/components/msingi/text-input";
+
+<TextInput label="Email" type="email" autoComplete="email" name="email" />
+<Textarea label="Notes" rows={6} name="notes" optional />`}
+/>
+
+### Your own field
+
+Field gives any control the same label, help and error. It passes the props to tie them together; spread them on your control.
+
+<CodeBlock
+  title="tsx"
+  code={`import { Field, controlClasses } from "@/components/msingi/field";
+
+<Field label="Amount" hint="In Kenyan shillings." error={error}>
+  {(control) => <input {...control} inputMode="decimal" className={controlClasses()} />}
+</Field>`}
+/>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["label", "ReactNode", "", "What the field is, like \"Email\". Always shown."],
+    ["hint", "ReactNode", "", "Help under the label, like the format to use."],
+    ["error", "ReactNode", "", "What's wrong and how to fix it. Turns the field red."],
+    ["optional", "boolean", "false", "Adds \"(optional)\" after the label."],
+    ["size", '"sm" | "md"', '"md"', "28px or 32px tall. Text input only."],
+    ["rows", "number", "4", "Lines that show before it scrolls. Textarea only."],
+    ["className", "string", "", "Classes on the whole field, label included."],
+  ]}
+/>
+
+Any other prop goes to the `<input>` or `<textarea>`.
+
+## Accessibility
+
+- The label is always shown and tied to the box, so clicking it puts the cursor in the box, and screen readers read it.
+- Help and error are tied to the box too, so screen readers read them after the label. An error also marks the box as invalid.
+- On phones the text is 16px, so iPhones don't zoom in when the box is tapped.
+- Borders are dark enough to see against the page (3:1), as WCAG asks for anything people need to find to use.
+
+## Do and don't
+
+- **Do** use `type` and `autoComplete` (email, tel, name), so phones show the right keyboard and browsers can fill it in.
+- **Do** mark the few optional fields, not the many required ones.
+- **Don't** use placeholder text instead of a label. It disappears as soon as people type.
+- **Don't** disable the submit button until the form is right. People can't tell what's missing; let them press it and show the errors.

@@ -1,0 +1,94 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { Alert } from "@/msingi/alert";
+import { AlertRetryDemo } from "@/components/docs/examples/form-demos";
+
+export const metadata = { title: "Alert" };
+
+# Alert
+
+A message in the page that people need to notice. It stays until the problem is fixed or the person moves on.
+
+<ComponentPreview code={`<Alert title="This item is shared with everyone">
+  Anyone in the workspace can see it. Change who can see it in Settings.
+</Alert>
+<Alert tone="warning" title="Your session ends in 5 minutes">
+  Save your work, or it will be lost.
+</Alert>
+<Alert tone="error" title="Changes not saved">
+  The connection dropped. Try again in a moment.
+</Alert>`}>
+  <div className="w-full max-w-md space-y-3">
+    <Alert title="This item is shared with everyone">Anyone in the workspace can see it. Change who can see it in Settings.</Alert>
+    <Alert tone="warning" title="Your session ends in 5 minutes">Save your work, or it will be lost.</Alert>
+    <Alert tone="error" title="Changes not saved">The connection dropped. Try again in a moment.</Alert>
+  </div>
+</ComponentPreview>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/alert.tsx`. It uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+It needs the error and warning colours from the [Colour](/docs/foundations/colour) page in your styles.
+
+<ComponentSource name="alert" />
+
+## Tones
+
+- **info** (grey): something worth knowing.
+- **warning** (amber): something might go wrong, or needs a look.
+- **error** (red): something went wrong and needs fixing.
+
+The colour is in the edge and the icon. The words stay in the normal text colour, so they're easy to read in every tone.
+
+## With an action
+
+Give people a way out. Press Save to see the error appear.
+
+<ComponentPreview code={`<Alert
+  tone="error"
+  title="Changes not saved"
+  action={<Button size="sm" onClick={retry}>Try again</Button>}
+>
+  The connection dropped. Your changes are still here; try again in a moment.
+</Alert>`}>
+  <AlertRetryDemo />
+</ComponentPreview>
+
+## Usage
+
+<CodeBlock
+  title="tsx"
+  code={`import { Alert } from "@/components/msingi/alert";
+
+<Alert tone="warning" title="Your session ends in 5 minutes">
+  Save your work, or it will be lost.
+</Alert>`}
+/>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["tone", '"info" | "warning" | "error"', '"info"', "What kind of message it is."],
+    ["title", "ReactNode", "", "A short summary, like \"Changes not saved\"."],
+    ["children", "ReactNode", "", "More detail, and what to do next."],
+    ["action", "ReactNode", "", "Buttons or links, like \"Try again\"."],
+    ["className", "string", "", "Spacing around it."],
+  ]}
+/>
+
+## Accessibility
+
+- An error is an alert: screen readers read it out as soon as it appears. Info and warning are a status, read at the next pause.
+- Screen readers announce an alert that appears after the page has loaded. One that's there from the start is read with the rest of the page, like any text.
+- Each tone has its own icon, so the meaning doesn't rely on colour alone.
+
+## Do and don't
+
+- **Do** say what happened and what to do next, in plain words.
+- **Do** put it close to what it's about, like at the top of the form.
+- **Don't** use an error for something that isn't wrong. Too many red boxes and people stop reading them.
+- **Don't** use an Alert for a quick "Saved" message; that's a toast, coming later.

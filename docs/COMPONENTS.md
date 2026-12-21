@@ -1,11 +1,12 @@
 # Msingi components: what's built and what's left
 
-Last updated 21 Dec 2026, after 1 to 7. Pick by number, for example "do 1 to 5".
+Last updated 21 Dec 2026, after 1 to 7 and 13 to 19. Pick by number, for example "do 1 to 5".
 
-## Built (15)
+## Built (22)
 
 - Avatar, Chip, Empty state, Pagination, Toggle group, Tooltip and InfoTip: no known issues from the checks done when each was built.
 - Theme toggle, Tabs, Search, Sidebar nav (with the phone menu), Text link, Breadcrumbs, Skeleton: built 21 Dec 2026, from 1 to 7 below.
+- Alert, Text input, Textarea, Checkbox, Radio group, Switch, Select (and Field, which they share): built 21 Dec 2026, from 13 to 19 below, after Charity chose clear red and amber for errors and warnings.
 - Button: no loading state, and no ready-made link version (links can only borrow its look through `buttonClasses`).
 - All of them: not yet seen in the Bunge Hub theme.
 
@@ -29,17 +30,17 @@ Last updated 21 Dec 2026, after 1 to 7. Pick by number, for example "do 1 to 5".
 11. Card / tile: your "quiet View with a sliding →" rule from Bunge Hub's home page.
 12. Prose (long text): from Bunge Hub's MarkdownContent. Waits on your font decision.
 
-**Need colours Msingi core doesn't have yet (your decision on error and warning colours)**
+**Form fields (colours decided 21 Dec 2026: red #b91c1c and amber #b45309)**
 
-13. Alert / banner
-14. Text input
-15. Textarea
-16. Checkbox
-17. Radio
-18. Switch
-19. Select
+13. ~~Alert~~ (21 Dec 2026)
+14. ~~Text input~~ (21 Dec 2026)
+15. ~~Textarea~~, on the Text input page (21 Dec 2026)
+16. ~~Checkbox~~ (21 Dec 2026)
+17. ~~Radio~~, called Radio group (21 Dec 2026)
+18. ~~Switch~~ (21 Dec 2026)
+19. ~~Select~~ (21 Dec 2026)
 
-13 to 19 share one issue: error and warning states. Once the colours are decided, 14 to 19 also share the same label, help text and error pattern, so they're best built together.
+13 to 19 shared one issue, error and warning states; they were built together on one shared Field, so 21 and 22 can now use them.
 
 **Most work**
 
