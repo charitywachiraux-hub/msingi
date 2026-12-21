@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -9,6 +12,8 @@ export const metadata = { title: "Tabs" };
 # Tabs
 
 Two to six views of the same thing, one shown at a time. The Preview and Code switch on every page of this site is Msingi Tabs.
+
+<Status value="Stable" changed="21 Dec 2026" />
 
 <ComponentPreview align="start" code={`<Tabs
   label="Item details"
@@ -32,6 +37,73 @@ Two to six views of the same thing, one shown at a time. The Preview and Code sw
 
 Click a tab, or Tab to the row and use the arrow keys. The open tab is underlined in the text colour.
 
+## When to use it
+
+- **Use it** to swap one area of the page between two to six views, like Overview and Settings.
+- **Use a [Toggle group](/docs/components/toggle-group) instead** to filter one list, like "All · Draft · Published", or when each view needs its own address people can share.
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { part: "container", name: "Container", required: true, size: "a row, 1px line underneath", prop: "label", rule: "Scrolls sideways on narrow screens; never wraps." },
+    { part: "indicator", name: "Indicator", required: true, size: "2px underline", prop: "value, defaultValue", rule: "The open tab, underlined in the text colour.", marker: "above" },
+    { part: "label", name: "Label", required: true, size: "text-sm 14px, medium · 36px tall", prop: "items[].label", rule: "One or two words.", marker: "above" },
+    { part: "panel", name: "Panel", required: true, size: "fills the width", prop: "items[].content", rule: "Only the open tab's panel is drawn.", marker: "left" },
+  ]}
+>
+  <Tabs
+    label="Item"
+    items={[
+      { value: "overview", label: "Overview", content: <p className="pt-3 text-sm text-muted-foreground">The item at a glance.</p> },
+      { value: "activity", label: "Activity", content: <p className="pt-3 text-sm text-muted-foreground">What changed.</p> },
+    ]}
+  />
+</Anatomy>
+
+**Not included:** icons or counts in the tabs, and a close (×) button. These may come later.
+
+**Changing it**
+
+- **With props:** the tabs, their content, and which one opens first.
+- **With the theme:** the text and line colours.
+- **Never:** use tabs for steps people must go through in order. That's a stepper.
+
+## Content
+
+- **Name what's in the panel:** "Activity", not "Tab 2".
+- **Same kind of word** for every tab, and keep the order the same everywhere.
+
+## On phones
+
+On a narrow screen the row scrolls sideways rather than wrapping, so the underline stays in one line. Keep labels to one or two words so it rarely has to.
+
+## Accessibility
+
+- It follows the WAI-ARIA tabs pattern: a tab list named by `label`, tabs that say which one is selected, and a panel named by its tab.
+- Only the open tab is a Tab stop. The Left and Right arrows move between tabs and open each one; Home and End jump to the first and last. Tab then moves on into the panel.
+- The open tab is underlined, not just a different colour, so it doesn't rely on colour alone.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves to the open tab, then into its panel."],
+    ["← →","Move between tabs and open each one."],
+    ["Home / End","Jump to the first or last tab."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Tabs","list of labels","items"],
+    ["Selected","which tab","value"],
+  ]}
+/>
+
 ## Installation
 
 Copy this file into your project, for example into `components/msingi/tabs.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
@@ -51,17 +123,6 @@ Give each tab a `value`, a `label` and its `content`. The first tab opens first,
 
 To know which tab is open, for example to load its data only when it opens, hold it yourself with `value` and `onValueChange`.
 
-## Tabs or a Toggle group?
-
-Both show one choice out of a few. The difference is what changes.
-
-- **Tabs** swap a whole area of the page for another one, like Overview and Settings. Nothing is filtered.
-- **[Toggle group](/docs/components/toggle-group)** filters one list, like "All · Draft · Published". Each choice can have its own address, so people can share it.
-
-## When there isn't room
-
-On a narrow screen the row scrolls sideways rather than wrapping, so the underline stays in one line. Keep labels to one or two words so it rarely has to.
-
 ## Props
 
 <PropsTable
@@ -76,15 +137,13 @@ On a narrow screen the row scrolls sideways rather than wrapping, so the underli
   ]}
 />
 
-## Accessibility
-
-- It follows the WAI-ARIA tabs pattern: a tab list named by `label`, tabs that say which one is selected, and a panel named by its tab.
-- Only the open tab is a Tab stop. The Left and Right arrows move between tabs and open each one; Home and End jump to the first and last. Tab then moves on into the panel.
-- The open tab is underlined, not just a different colour, so it doesn't rely on colour alone.
-
 ## Do and don't
 
 - **Do** keep it to two to six tabs with short labels.
 - **Do** use tabs for views of the same thing. Separate pages belong in the navigation.
 - **Don't** hide something people must see, like an error or a required field, in a closed tab.
 - **Don't** put tabs inside tabs.
+
+## Related
+
+- [Toggle group](/docs/components/toggle-group): to filter one list.

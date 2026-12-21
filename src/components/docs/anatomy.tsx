@@ -61,15 +61,18 @@ export function Anatomy({
         return { left: r.left - box.left, top: r.top - box.top, width: r.width, height: r.height };
       });
       // Numbers on the right share one column, just past the widest of those parts.
-      const rightColumn =
-        Math.max(0, ...found.map((r, i) => (r && parts[i].marker === "right" ? r.left + r.width : 0))) + 36;
+      // On a narrow screen it may have to move in, so the numbers stay inside the frame.
+      const rightColumn = Math.min(
+        Math.max(0, ...found.map((r, i) => (r && parts[i].marker === "right" ? r.left + r.width : 0))) + 36,
+        box.width - 14,
+      );
       // The container is numbered from the left, so it doesn't sit on the parts inside it.
       const sides = parts.map(
         (p) => p.marker ?? (p.part === "container" || layout === "left" ? "left" : flip++ % 2 === 0 ? "above" : "below"),
       );
       // Numbers on the left share one column too, just before the leftmost of those parts.
       const lefts = found.flatMap((r, i) => (r && sides[i] === "left" ? [r.left] : []));
-      const leftColumn = (lefts.length ? Math.min(...lefts) : 0) - 36;
+      const leftColumn = Math.max((lefts.length ? Math.min(...lefts) : 0) - 36, 14);
       parts.forEach((p, i) => {
         const r = found[i];
         if (!r) return;
@@ -95,12 +98,12 @@ export function Anatomy({
     <div className="not-prose my-6">
       <div
         ref={figure}
-        className="relative flex min-h-56 items-center justify-center overflow-hidden rounded-control border border-border px-16 py-20"
+        className="relative flex min-h-56 items-center justify-center overflow-hidden rounded-control border border-border px-12 py-20 sm:px-16"
         role="img"
         aria-label={`Anatomy: ${parts.map((p, i) => `${i + 1} ${p.name}`).join(", ")}`}
       >
-        {/* Enlarged so small parts can be pointed at. Hidden from screen readers; the table says it all. */}
-        <div aria-hidden="true" inert className="[zoom:2]">
+        {/* Enlarged so small parts can be pointed at; less on phones, so it fits. Hidden from screen readers; the table says it all. */}
+        <div aria-hidden="true" inert className="[zoom:1.25] sm:[zoom:2]">
           {children}
         </div>
         <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible">

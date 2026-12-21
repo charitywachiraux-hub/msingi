@@ -4,7 +4,7 @@ Last updated 21 Dec 2026, after 1 to 7 and 13 to 19. Pick by number, for example
 
 ## The Anatomy rule (21 Dec 2026)
 
-Every component page follows the order and Anatomy section on /docs/components. Done so far: **Button, Chip**. Still to do: every other built component, one at a time, then every new one. Search's `emptyHint` prop still needs renaming when Search gets its Anatomy.
+Every component page follows the order and Anatomy section on /docs/components. **All 20 built components are done** (21 Dec 2026). Every new one follows it from the start. Search's `emptyHint` is now `emptyHelperText`.
 
 ## Built (22)
 

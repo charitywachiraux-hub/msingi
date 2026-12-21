@@ -1,3 +1,7 @@
+import { SearchButtonDemo } from "@/components/docs/examples/search-dialog-demo";
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -9,6 +13,8 @@ export const metadata = { title: "Search" };
 # Search
 
 A search box over the page that lists results as you type. It's the search at the top of this site: press ⌘K, Ctrl K or / to try it.
+
+<Status value="Stable" changed="21 Dec 2026" />
 
 <ComponentPreview code={`const [open, setOpen] = useState(false);
 const [query, setQuery] = useState("");
@@ -29,6 +35,76 @@ const results = items.filter((i) => i.title.toLowerCase().includes(query.trim().
 </ComponentPreview>
 
 Click the button, then type "re" or "plan". Use ↑ ↓ and Enter, or click a result. Type something that isn't there to see the empty state.
+
+## When to use it
+
+- **Use it** to let people find a page or an item by typing, from anywhere in the product.
+- **Use a [Text input](/docs/components/text-input) instead** to filter a list that's already on the page.
+
+## Anatomy
+
+This is the button that opens search. The search box itself opens in a dialog above the page.
+
+<Anatomy
+  parts={[
+    { part: "container", name: "Container", required: true, size: "h-8 32px · 32px wide on phones, 224px above", prop: "className", rule: "Looks like a box to type in, so people know what it does." },
+    { part: "icon-start", name: "Icon (start)", required: true, size: "16px", prop: "always shown", rule: "The magnifier. Alone on phones." },
+    { part: "label", name: "Label", required: true, size: "text-sm 14px", prop: "label", rule: "Hidden on phones; still read by screen readers." },
+    { part: "shortcut", name: "Shortcut", required: false, size: "text-xs 12px", prop: "shortcut", rule: "⌘K on a Mac, Ctrl K elsewhere. Hidden on phones." },
+  ]}
+>
+  <SearchButtonDemo />
+</Anatomy>
+
+**Inside the dialog:** a search box, a list of results (each with a title and, if you pass them, a description, a snippet and an icon), an [Empty state](/docs/components/empty-state) when nothing matches, and a line of keyboard hints.
+
+**Changing it**
+
+- **With props:** the label, placeholder, results, the empty message (emptyHelperText) and the shortcut.
+- **With the theme:** the border, text and highlight colours.
+- **Never:** search as people type without showing what's loading. Pass loading while results are on their way.
+
+## Shortcuts
+
+⌘K on a Mac or Ctrl K elsewhere opens and closes it from anywhere, and / opens it when you aren't typing in a field. The button shows the right one for the device. Turn them off with `shortcut={false}`, for example when there are two searches on a page, as in the example above.
+
+## Content
+
+- **Placeholder** says what can be found: "Search items", not just "Search".
+- **When nothing matches,** say what to try next: "Try a shorter word".
+
+## On phones
+
+- The button shrinks to the magnifier alone. The dialog fills the width, less 16px each side.
+
+## Accessibility
+
+- It's a modal dialog, so the page behind can't be reached until it closes. Esc closes it, and focus goes back to where it was.
+- The box is a combobox over a list of options. The arrow keys move the highlight while typing carries on, and screen readers read each highlighted result.
+- After each change, screen readers hear how many results there are.
+- The highlighted result is a solid shade, not just a colour change. The focus colour shows as the line under the box.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["⌘K / Ctrl K","Opens or closes search from anywhere."],
+    ["/","Opens it when you aren't typing in a field."],
+    ["↑ ↓","Move through the results."],
+    ["Enter","Opens the highlighted result."],
+    ["Esc","Closes it."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["State","Closed, Open, Empty","open, results"],
+    ["Shortcut","on or off","shortcut"],
+  ]}
+/>
 
 ## Installation
 
@@ -67,10 +143,6 @@ const [query, setQuery] = useState("");
 
 Each result has a `title`, and can have a `description` (like the section it's in), a `snippet` (the words around a match in the text) and a small `icon`.
 
-## Shortcuts
-
-⌘K on a Mac or Ctrl K elsewhere opens and closes it from anywhere, and / opens it when you aren't typing in a field. The button shows the right one for the device. Turn them off with `shortcut={false}`, for example when there are two searches on a page, as in the example above.
-
 ## Props
 
 <PropsTable
@@ -84,19 +156,12 @@ Each result has a `title`, and can have a `description` (like the section it's i
     ["label", "string", '"Search"', "Names the dialog and the box for screen readers."],
     ["placeholder", "string", '"Search"', "The hint in the empty box."],
     ["loading", "boolean", "false", "Shows \"Loading…\" instead of results."],
-    ["emptyHint", "string", "a hint to try fewer words", "The line under \"Nothing matches\"."],
+    ["emptyHelperText", "string", "a hint to try fewer words", "The line under \"Nothing matches\"."],
     ["shortcut", "boolean", "true", "Turns on ⌘K / Ctrl K and /."],
   ]}
 />
 
 SearchButton takes `onClick`, `onPrepare`, `label` and `className`.
-
-## Accessibility
-
-- It's a modal dialog, so the page behind can't be reached until it closes. Esc closes it, and focus goes back to where it was.
-- The box is a combobox over a list of options. The arrow keys move the highlight while typing carries on, and screen readers read each highlighted result.
-- After each change, screen readers hear how many results there are.
-- The highlighted result is a solid shade, not just a colour change. The focus colour shows as the line under the box.
 
 ## Do and don't
 
@@ -104,3 +169,8 @@ SearchButton takes `onClick`, `onPrepare`, `label` and `className`.
 - **Do** show the shortcut on the button, so people learn it.
 - **Don't** make people press Enter to search. Results should follow the typing.
 - **Don't** put actions like "Delete" in the results. Search finds things; it doesn't change them.
+
+## Related
+
+- [Empty state](/docs/components/empty-state): what shows when nothing matches.
+- [Sidebar nav](/docs/components/sidebar-nav): browsing instead of searching.

@@ -15,6 +15,12 @@
  * Use it uncontrolled (defaultValue) or controlled (value + onValueChange).
  * If each view should have its own address, use links and a Toggle group instead.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Container (container): the row of tabs. label.
+ * 2. Indicator (indicator): the open tab, underlined. value or defaultValue.
+ * 3. Label (label): each tab's name. items[].label.
+ * 4. Panel (panel): the open tab's content. items[].content.
+ *
  * Plain React, no framework imports.
  */
 
@@ -74,7 +80,7 @@ export function Tabs({ items, label, defaultValue, value, onValueChange, panelCl
 
   return (
     <div className={className}>
-      <div ref={listRef} role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-border)]">
+      <div ref={listRef} role="tablist" aria-label={label} data-part="container" onKeyDown={onKeyDown} className="flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--color-border)]">
         {items.map((t) => {
           const selected = t.value === open?.value;
           return (
@@ -87,6 +93,7 @@ export function Tabs({ items, label, defaultValue, value, onValueChange, panelCl
               aria-controls={`${id}-${t.value}`}
               // Only the open tab is a Tab stop; the arrows reach the rest.
               tabIndex={selected ? 0 : -1}
+              data-part={selected ? "indicator" : "label"}
               onClick={() => choose(t.value)}
               className={[
                 // The row can scroll, which would cut off a ring drawn outside, so the focus ring sits just inside the tab.
@@ -104,6 +111,7 @@ export function Tabs({ items, label, defaultValue, value, onValueChange, panelCl
       {open && (
         <div
           role="tabpanel"
+          data-part="panel"
           id={`${id}-${open.value}`}
           aria-labelledby={`${id}-${open.value}-tab`}
           tabIndex={0}

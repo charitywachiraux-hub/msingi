@@ -47,3 +47,8 @@ export function SearchDemo() {
     </div>
   );
 }
+
+/** The Anatomy picture: the button alone, with its shortcut. */
+export function SearchButtonDemo() {
+  return <SearchButton onClick={() => {}} />;
+}

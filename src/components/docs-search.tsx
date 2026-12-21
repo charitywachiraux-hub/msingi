@@ -118,7 +118,7 @@ export default function DocsSearch() {
         loading={!pages}
         label="Search docs"
         placeholder="Search pages and sections"
-        emptyHint="Try a shorter word, or the name of a component, like Button."
+        emptyHelperText="Try a shorter word, or the name of a component, like Button."
       />
     </>
   );

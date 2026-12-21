@@ -1,3 +1,7 @@
+import { SidebarNav } from "@/msingi/sidebar-nav";
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -9,6 +13,8 @@ export const metadata = { title: "Sidebar nav" };
 # Sidebar nav
 
 A list of pages in named sections, with the page you're on marked. On a phone, the same list opens from a Menu button. This site's sidebar and phone menu are both Msingi Sidebar nav.
+
+<Status value="Stable" changed="21 Dec 2026" />
 
 <ComponentPreview align="start" code={`<SidebarNav
   label="My items"
@@ -36,13 +42,42 @@ A list of pages in named sections, with the page you're on marked. On a phone, t
 
 Click a page. The marked link moves, as it would when the page changes.
 
-## Installation
+## When to use it
 
-Copy this file into your project, for example into `components/msingi/sidebar-nav.tsx`. It uses the Msingi Button styles and [icons](/docs/foundations/icons), so copy `button.tsx` and `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+- **Use it** for the main list of pages in a product with more than a handful of them.
+- **Use [Tabs](/docs/components/tabs) instead** to switch views inside one page.
 
-<ComponentSource name="sidebar-nav" />
+## Anatomy
 
-## On a phone
+<Anatomy
+  parts={[
+    { part: "heading", name: "Heading", required: false, size: "text-sm 14px, medium", prop: "sections[].title", rule: "Names a group of pages.", marker: "right" },
+    { part: "label", name: "Label", required: true, size: "text-sm 14px · 32px tall", prop: "sections[].items", rule: "Each page, as a link. Its title, word for word.", marker: "right" },
+    { part: "indicator", name: "Indicator", required: true, size: "highlight colour fill", prop: "currentHref", rule: "The page you're on. Only one.", marker: "right" },
+  ]}
+>
+  <SidebarNav
+    label="My items"
+    currentHref="/items/saved"
+    className="w-48"
+    sections={[{ title: "Items", items: [{ title: "All items", href: "/items" }, { title: "Saved", href: "/items/saved" }] }]}
+  />
+</Anatomy>
+
+**Not included:** icons, counts and nested lists. One level keeps it easy to scan.
+
+**Changing it**
+
+- **With props:** the sections, pages and current page.
+- **With the theme:** the highlight colour of the current page.
+- **Never:** mark more than one page as current.
+
+## Content
+
+- **Page titles,** the same words as the page's heading.
+- **Short section names:** one or two words.
+
+## On phones
 
 There's no room for a side column on a phone, so `SidebarMenu` puts the same list behind a Menu button. It opens in a panel from the left. Choosing a page, Esc, or tapping outside closes it.
 
@@ -63,6 +98,39 @@ Show one or the other by screen width. On this site, the sidebar shows from 768p
   …
 </header>`}
 />
+
+## Accessibility
+
+- It's a nav landmark named by `label`, so screen reader users can jump straight to it.
+- The current page is marked with `aria-current="page"`, and shown with a tinted background and bolder text, not colour alone.
+- The phone panel is a modal dialog. Focus moves into it when it opens, stays inside while it's open, and goes back to the Menu button when it closes.
+- The Menu button says whether the panel is open with `aria-expanded`.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves along the links."],
+    ["Enter","Goes to that page."],
+    ["Esc","Closes the phone menu."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Sections","list","sections"],
+    ["Current page","which link","currentHref"],
+  ]}
+/>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/sidebar-nav.tsx`. It uses the Msingi Button styles and [icons](/docs/foundations/icons), so copy `button.tsx` and `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="sidebar-nav" />
 
 ## Usage
 
@@ -96,16 +164,14 @@ import { SidebarNav } from "@/components/msingi/sidebar-nav";
 
 SidebarMenu takes the same props, plus `title`: the words at the top of the open panel.
 
-## Accessibility
-
-- It's a nav landmark named by `label`, so screen reader users can jump straight to it.
-- The current page is marked with `aria-current="page"`, and shown with a tinted background and bolder text, not colour alone.
-- The phone panel is a modal dialog. Focus moves into it when it opens, stays inside while it's open, and goes back to the Menu button when it closes.
-- The Menu button says whether the panel is open with `aria-expanded`.
-
 ## Do and don't
 
 - **Do** keep section titles short, and the same on every page.
 - **Do** keep the order of pages the same everywhere, so people learn where things are.
 - **Don't** nest sections inside sections. If the list gets that long, split the product's navigation instead.
 - **Don't** hide the nav on wide screens behind a Menu button. Show it.
+
+## Related
+
+- [Breadcrumbs](/docs/components/breadcrumbs): where you are, on deeper pages.
+- [Search](/docs/components/search): finding a page by name.

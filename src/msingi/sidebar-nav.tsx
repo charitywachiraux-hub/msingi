@@ -11,6 +11,11 @@
  * Pass renderLink to use your framework's own Link (Next.js or React Router),
  * so moving between pages stays fast. Without it, plain <a> links are used.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Heading (heading): each section's name. sections[].title.
+ * 2. Label (label): each page, as a link. sections[].items.
+ * 3. Indicator (indicator): the page you're on. currentHref.
+ *
  * Plain React, no framework imports. Needs button.tsx and icons.tsx next to it.
  */
 
@@ -54,12 +59,12 @@ export function SidebarNav({ sections, currentHref, label, renderLink = plainLin
     <nav aria-label={label} className={`space-y-6 text-sm ${className}`}>
       {sections.map((section) => (
         <div key={section.title}>
-          <p className="mb-2 px-2 font-medium">{section.title}</p>
+          <p data-part="heading" className="mb-2 px-2 font-medium">{section.title}</p>
           <ul className="space-y-0.5">
             {section.items.map((item) => {
               const current = item.href === currentHref;
               return (
-                <li key={item.href}>
+                <li key={item.href} data-part={current ? "indicator" : "label"}>
                   {renderLink({
                     href: item.href,
                     "aria-current": current ? "page" : undefined,

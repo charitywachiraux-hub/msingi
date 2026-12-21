@@ -19,6 +19,7 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [x] Components 1 to 4 from docs/COMPONENTS.md: Theme toggle, Tabs, Search, Sidebar nav (21 Dec 2026)
 - [x] Components 5 to 7: Text link, Breadcrumbs, Skeleton (21 Dec 2026)
 - [x] Components 13 to 19: error and warning colours, Alert and the form fields (21 Dec 2026)
+- [x] The Anatomy rule: every component page in one order, with its parts numbered on the live component (21 Dec 2026)
 - [x] 5. Phone menu: a Menu button in the header opens every docs page, built as part of Sidebar nav (21 Dec 2026)
 
 ## Next, in order

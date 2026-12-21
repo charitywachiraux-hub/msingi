@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -10,11 +13,80 @@ export const metadata = { title: "Theme toggle" };
 
 One icon button that switches between light and dark. It's the same button as in the top corner of this site.
 
+<Status value="Stable" changed="21 Dec 2026" />
+
 <ComponentPreview code={`<ThemeToggle />`}>
   <ThemeToggle />
 </ComponentPreview>
 
 Click it: the whole site switches, and the button in the header switches with it. A moon means "go dark"; a sun means "go light".
+
+## When to use it
+
+- **Use it** in the header, so people can switch between light and dark.
+- **Leave it out** if your product has only one theme.
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { part: "container", name: "Container", required: true, size: "h-7 28px (sm) · h-8 32px (md), square", prop: "size", rule: "An icon-only Button, text variant." },
+    { part: "icon", name: "Icon", required: true, size: "16px (sm) · 20px (md)", prop: "always shown", rule: "A moon while light, a sun while dark: shows where it takes you." },
+  ]}
+>
+  <ThemeToggle />
+</Anatomy>
+
+**Not included:** a "match my device" choice. Until someone picks, it already follows the device.
+
+**Changing it**
+
+- **With props:** the size.
+- **With the theme:** the colours of both themes.
+- **Never:** leave out themeScript. Without it, dark-mode visitors see a white flash.
+
+## Variants
+
+**md** (32px) is the default. Use **sm** (28px) in a dense toolbar.
+
+<ComponentPreview code={`<ThemeToggle size="sm" />
+<ThemeToggle />`}>
+  <ThemeToggle size="sm" />
+  <ThemeToggle />
+</ComponentPreview>
+
+## Content
+
+- **No visible words.** Screen readers hear "Dark mode, on" or "off".
+
+## On phones
+
+- Same size on phones. Keep it in the header, next to the menu.
+
+## Accessibility
+
+- It's a toggle button named "Dark mode", with `aria-pressed` saying whether it's on. Screen readers say "Dark mode, toggle button, pressed" or "not pressed".
+- The name stays the same while the icon changes, so the button doesn't seem to turn into a different button after a click.
+- Tab reaches it, and Enter or Space switches it, like any button.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves to it."],
+    ["Enter or Space","Switches the theme."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Size","sm, md","size"],
+    ["Theme","Light, Dark","the page's theme"],
+  ]}
+/>
 
 ## Installation
 
@@ -50,16 +122,6 @@ import { ThemeToggle } from "@/components/msingi/theme-toggle";
 - **Until someone chooses,** the site follows their device setting. Once they click, their choice is saved and wins on every visit.
 - **How it works:** dark mode is a `dark` class on `<html>`. That's what switches the Msingi colour tokens, so nothing else needs to know about it.
 
-## Sizes
-
-**md** (32px) is the default. Use **sm** (28px) in a dense toolbar.
-
-<ComponentPreview code={`<ThemeToggle size="sm" />
-<ThemeToggle />`}>
-  <ThemeToggle size="sm" />
-  <ThemeToggle />
-</ComponentPreview>
-
 ## Props
 
 <PropsTable
@@ -69,14 +131,13 @@ import { ThemeToggle } from "@/components/msingi/theme-toggle";
   ]}
 />
 
-## Accessibility
-
-- It's a toggle button named "Dark mode", with `aria-pressed` saying whether it's on. Screen readers say "Dark mode, toggle button, pressed" or "not pressed".
-- The name stays the same while the icon changes, so the button doesn't seem to turn into a different button after a click.
-- Tab reaches it, and Enter or Space switches it, like any button.
-
 ## Do and don't
 
 - **Do** put it in the same place on every page, usually the top right.
 - **Do** add the script, or dark-mode visitors see a flash of white on every page.
 - **Don't** add a third "System" choice unless people ask for it. Following the device until someone clicks covers most needs.
+
+## Related
+
+- [Button](/docs/components/button): it's an icon-only text button.
+- [Themes](/docs/themes): what changes between light and dark.

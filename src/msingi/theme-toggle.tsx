@@ -10,6 +10,10 @@
  * Put themeScript (from theme-script.ts) in the <head> too. It sets the class
  * before the page paints, so a dark-mode visitor never sees a white flash.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Container (container): an icon-only Button, text variant. size.
+ * 2. Icon (icon): a moon while light, a sun while dark. Always shown.
+ *
  * Plain React, no framework imports. Needs button.tsx and theme-script.ts next to it.
  */
 
@@ -52,16 +56,17 @@ export function ThemeToggle({ size = "md", className }: ThemeToggleProps) {
       onClick={toggle}
       aria-label="Dark mode"
       aria-pressed={dark}
+      data-part="container"
       className={buttonClasses({ variant: "text", size, iconOnly: true, className })}
     >
       {/* A moon while light, a sun while dark: the button shows where it takes you. */}
       {dark ? (
-        <svg width={iconSize} height={iconSize} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+        <svg data-part="icon" width={iconSize} height={iconSize} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
           <circle cx="10" cy="10" r="3.25" />
           <path d="M10 2.5v1.5M10 16v1.5M4.7 4.7l1.06 1.06M14.24 14.24l1.06 1.06M2.5 10H4M16 10h1.5M4.7 15.3l1.06-1.06M14.24 5.76l1.06-1.06" />
         </svg>
       ) : (
-        <svg width={iconSize} height={iconSize} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+        <svg data-part="icon" width={iconSize} height={iconSize} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
           <path d="M16.5 11.2A6.75 6.75 0 1 1 8.8 3.5a5.25 5.25 0 0 0 7.7 7.7Z" />
         </svg>
       )}

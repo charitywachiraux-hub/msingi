@@ -196,4 +196,9 @@ Charity's rule, agreed in conversation: every component names its parts the way 
 - **`hint` renamed to `helperText`** in all the form fields before they go live.
 - **Button:** new `iconStart` and `iconEnd`; icons are sized by the button (16px sm, 20px md), so callers don't pass sizes. Labels never wrap; cut off with "…".
 - **Chip:** new `iconStart` (14px).
+- **Every other component** now follows it too: the form fields, Alert, Text link, Breadcrumbs, Skeleton, Avatar, Empty state, Pagination, Toggle group, Tooltip, Tabs, Search, Sidebar nav and Theme toggle. Each .tsx lists its parts at the top.
+- **New part names:** Placeholder (Skeleton), Heading (Sidebar nav sections), Panel (Tabs).
+- **Search:** `emptyHint` renamed to `emptyHelperText`.
+- **The picture's numbers:** each part can say where its number goes (above, below, left, right), and numbers on one side line up in a column, so they never sit on another part. On phones the picture is enlarged less (1.25× not 2×), so it fits.
+- **Wording:** Toggle group and Tooltip examples used Bunge Hub words (Houses, members, sittings). Now general: All, Active, Archived; "On-time rate".
 - **Landing pages** for Foundations, Components, Patterns, Themes, kept short (Charity: no long text nobody reads). Each sidebar group starts with Overview.

@@ -14,6 +14,14 @@
  * Keyboard: ↑ ↓ move through results (and wrap round), Enter opens one,
  * Esc closes. Focus goes back to where it was.
  *
+ * Anatomy of SearchButton (each part carries data-part, in this order)
+ * 1. Container (container): 32px tall. 32px wide on phones, 224px above.
+ * 2. Icon (icon-start): the magnifier. Always shown.
+ * 3. Label (label): hidden on phones. label.
+ * 4. Shortcut (shortcut): ⌘K or Ctrl K. Hidden on phones.
+ * The dialog: a search box, a list of results (title, description, snippet,
+ * icon), an Empty state (emptyHelperText), and a line of keyboard hints.
+ *
  * Plain React, no framework imports. Needs empty-state.tsx and icons.tsx next to it.
  */
 
@@ -63,11 +71,12 @@ export function SearchButton({ onClick, onPrepare, label = "Search", className =
       onFocus={onPrepare}
       aria-label={label}
       aria-keyshortcuts="Meta+K Control+K /"
+      data-part="container"
       className={`flex h-8 w-8 items-center justify-center gap-2 rounded-control border border-border text-sm text-muted-foreground transition-colors hover:bg-hover hover:text-foreground sm:w-56 sm:justify-start sm:px-2 ${className}`}
     >
-      <SearchIcon size={16} className="shrink-0" />
-      <span className="hidden sm:inline">{label}</span>
-      <kbd className="ml-auto hidden rounded-control border border-border px-1.5 font-sans text-xs sm:inline">{shortcut}</kbd>
+      <SearchIcon data-part="icon-start" size={16} className="shrink-0" />
+      <span data-part="label" className="hidden sm:inline">{label}</span>
+      <kbd data-part="shortcut" className="ml-auto hidden rounded-control border border-border px-1.5 font-sans text-xs sm:inline">{shortcut}</kbd>
     </button>
   );
 }
@@ -87,7 +96,7 @@ export interface SearchDialogProps {
   /** Show "Loading…" instead of results. */
   loading?: boolean;
   /** The line under "Nothing matches". Default: a hint to try fewer words. */
-  emptyHint?: string;
+  emptyHelperText?: string;
   /** Open with ⌘K / Ctrl K, and "/" when not typing. Default true. */
   shortcut?: boolean;
 }
@@ -102,7 +111,7 @@ export function SearchDialog({
   label = "Search",
   placeholder = "Search",
   loading = false,
-  emptyHint = "Try a shorter word, or fewer words.",
+  emptyHelperText = "Try a shorter word, or fewer words.",
   shortcut = true,
 }: SearchDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -239,7 +248,7 @@ export function SearchDialog({
           ))}
         </ul>
       ) : (
-        <EmptyState size="sm" title={query.trim() ? `Nothing matches "${query.trim()}"` : "Nothing to show yet"} description={emptyHint} />
+        <EmptyState size="sm" title={query.trim() ? `Nothing matches "${query.trim()}"` : "Nothing to show yet"} description={emptyHelperText} />
       )}
 
       <p className="sr-only" aria-live="polite">
