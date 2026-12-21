@@ -15,6 +15,11 @@
  *
  * No colour: initials sit on the muted grey, so the core stays neutral.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Media (media): the photo. Optional. src.
+ * 2. Container (container): the circle or square. size, shape.
+ * 3. Label (label): the initials, when there's no photo. name.
+ *
  * Plain React, no framework imports.
  */
 
@@ -79,6 +84,7 @@ export function Avatar({ name, src, size = "md", shape = "circle", decorative = 
         alt={decorative ? "" : name}
         loading="lazy"
         decoding="async"
+        data-part="media"
         className={[box, "object-cover"].join(" ")}
         onError={() => setFailedSrc(src)}
         // A photo can fail before the page is interactive, when onError has
@@ -95,9 +101,10 @@ export function Avatar({ name, src, size = "md", shape = "circle", decorative = 
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : name}
       aria-hidden={decorative || undefined}
+      data-part="container"
       className={[box, "bg-muted font-medium text-muted-foreground"].join(" ")}
     >
-      {initials(name)}
+      <span data-part="label">{initials(name)}</span>
     </span>
   );
 }

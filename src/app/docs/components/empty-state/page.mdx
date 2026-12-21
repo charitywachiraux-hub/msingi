@@ -1,3 +1,9 @@
+import { EmptyState } from "@/msingi/empty-state";
+import { DocIcon } from "@/msingi/icons";
+import { Button } from "@/msingi/button";
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -11,6 +17,8 @@ What to show where a list, table or panel has nothing in it. A good empty state 
 
 The examples say "items" so they fit any product. In yours, use the real name of the thing: "No invoices yet", "No contacts match".
 
+<Status value="Stable" changed="21 Dec 2026" />
+
 <ComponentPreview code={`<EmptyState
   icon={<FilterIcon />}
   title="No items match these filters"
@@ -20,13 +28,39 @@ The examples say "items" so they fit any product. In yours, use the real name of
   <IntroDemo />
 </ComponentPreview>
 
-## Installation
+## When to use it
 
-Copy this file into your project, for example into `components/msingi/empty-state.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app. The examples use the Msingi Button for the action, but any button or link works.
+- **Use it** when a list, table or search has nothing to show, so people know why and what to do next.
+- **Use a [Skeleton](/docs/components/skeleton) instead** while content is still loading.
 
-<ComponentSource name="empty-state" />
+## Anatomy
 
-## Three kinds of empty
+<Anatomy
+  markers="left"
+  parts={[
+    { part: "icon", name: "Icon", required: false, size: "40px circle (sm) · 48px (md)", prop: "icon", rule: "A quiet picture of what's missing." },
+    { part: "label", name: "Label", required: true, size: "text-sm 14px (sm) · text-base 16px (md), medium", prop: "title", rule: "What's empty, in a few words." },
+    { part: "helper-text", name: "Helper text", required: false, size: "text-xs 12px (sm) · text-sm 14px (md)", prop: "description", rule: "Why, and what to do." },
+    { part: "action", name: "Action", required: false, size: "a Button", prop: "action", rule: "The one thing that fills it, like \"Clear filters\"." },
+  ]}
+>
+  <EmptyState
+    icon={<DocIcon />}
+    title="No items yet"
+    description="Items you add show up here."
+    action={<Button size="sm">Add item</Button>}
+  />
+</Anatomy>
+
+**Not included:** an illustration. A small icon is enough, and it works in every theme.
+
+**Changing it**
+
+- **With props:** icon, title, description, action and size.
+- **With the theme:** the grey of the icon circle.
+- **Never:** leave people with a blank space. Always say why it's empty.
+
+## Variants
 
 Each kind needs different words. Work out which one you have before writing the message.
 
@@ -146,12 +180,43 @@ const found = items.filter((item) => item.toLowerCase().includes(query.trim().to
   <SearchDemo />
 </ComponentPreview>
 
-## Writing the words
+## Content
 
 - **Title**: say what is empty, in the words of the page: "No saved items yet", not "No data".
 - **Description**: say why, or what to try. One or two short sentences.
 - **Action**: one clear way forward, named for what it does: "Clear filters", "Show all items". Leave it out when there is nothing useful to do.
 - Don't blame the person ("You entered an invalid search") and don't joke ("Oops!"). Keep it calm and plain.
+
+## On phones
+
+- It stays centred, and the description wraps. Keep the title short so it fits on one line.
+
+## Accessibility
+
+- The empty state has `role="status"`. When filtering or searching empties a list, a screen reader reads the message out without moving focus away from the filter or the search box.
+- The icon is hidden from screen readers. The title carries the meaning on its own.
+- The title is a paragraph, not a heading, so it doesn't add an extra step to the page outline. Put a heading around it, like "Saved items" above, when the section needs one.
+- When the action makes the empty state go away, its button goes too, and keyboard focus would be lost. Move focus somewhere sensible. Here, "Show all items" moves focus to the first status option, "All".
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Size","sm, md","size"],
+    ["Icon","on or off, and which icon","icon"],
+    ["Title","text","title"],
+    ["Description","on or off, and text","description"],
+    ["Action","on or off","action"],
+  ]}
+/>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/empty-state.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app. The examples use the Msingi Button for the action, but any button or link works.
+
+<ComponentSource name="empty-state" />
 
 ## Props
 
@@ -166,16 +231,14 @@ const found = items.filter((item) => item.toLowerCase().includes(query.trim().to
   ]}
 />
 
-## Accessibility
-
-- The empty state has `role="status"`. When filtering or searching empties a list, a screen reader reads the message out without moving focus away from the filter or the search box.
-- The icon is hidden from screen readers. The title carries the meaning on its own.
-- The title is a paragraph, not a heading, so it doesn't add an extra step to the page outline. Put a heading around it, like "Saved items" above, when the section needs one.
-- When the action makes the empty state go away, its button goes too, and keyboard focus would be lost. Move focus somewhere sensible. Here, "Show all items" moves focus to the first status option, "All".
-
 ## Do and don't
 
 - **Do** keep the filters or search box on screen, so people can change them.
 - **Do** match the empty state's size to the space: sm in a panel, md for a whole page.
 - **Don't** show an empty state while the list is still loading. Show a loading state first, then the empty state if nothing came back.
 - **Don't** use an empty state for errors. "We couldn't load items" is a different message, with a "Try again" action.
+
+## Related
+
+- [Skeleton](/docs/components/skeleton): while loading.
+- [Alert](/docs/components/alert): when something went wrong.

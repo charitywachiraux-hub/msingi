@@ -17,6 +17,12 @@
  * It has role="status", so when filtering or searching empties a list,
  * screen readers announce the message without moving focus.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Icon (icon): optional. icon.
+ * 2. Label (label): required. title.
+ * 3. Helper text (helper-text): optional. description.
+ * 4. Action (action): optional. action.
+ *
  * Plain React, no framework imports.
  */
 
@@ -58,19 +64,21 @@ export function EmptyState({ title, description, icon, action, size = "md", clas
   return (
     <div
       role="status"
+      data-part="container"
       className={["flex flex-col items-center text-center", s.box, className].filter(Boolean).join(" ")}
     >
       {icon && (
         <span
           aria-hidden="true"
+          data-part="icon"
           className={["flex items-center justify-center rounded-full bg-muted text-muted-foreground", s.icon].join(" ")}
         >
           {icon}
         </span>
       )}
-      <p className={["font-medium text-foreground", s.title].join(" ")}>{title}</p>
-      {description && <p className={["max-w-sm text-muted-foreground", s.text].join(" ")}>{description}</p>}
-      {action && <div className={size === "sm" ? "mt-2" : "mt-3"}>{action}</div>}
+      <p data-part="label" className={["font-medium text-foreground", s.title].join(" ")}>{title}</p>
+      {description && <p data-part="helper-text" className={["max-w-sm text-muted-foreground", s.text].join(" ")}>{description}</p>}
+      {action && <div data-part="action" className={size === "sm" ? "mt-2" : "mt-3"}>{action}</div>}
     </div>
   );
 }

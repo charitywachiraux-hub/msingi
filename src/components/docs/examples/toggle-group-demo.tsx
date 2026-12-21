@@ -5,26 +5,26 @@ import type { ButtonSize } from "@/msingi/button";
 import { ToggleGroup, type ToggleOption } from "@/msingi/toggle-group";
 import { Chip } from "@/msingi/chip";
 
-const houses: ToggleOption[] = [
+const views: ToggleOption[] = [
   { value: "", label: "All" },
-  { value: "national-assembly", label: "National Assembly" },
-  { value: "senate", label: "Senate" },
+  { value: "active", label: "Active" },
+  { value: "archived", label: "Archived" },
 ];
 
 const shown: Record<string, string> = {
-  "": "all members",
-  "national-assembly": "National Assembly members",
-  senate: "senators",
+  "": "all items",
+  active: "active items",
+  archived: "archived items",
 };
 
-/** The House example: matches the code shown next to it, plus a line saying what's showing. */
-export function HouseDemo({ size, start = "" }: { size?: ButtonSize; start?: string }) {
-  const [house, setHouse] = useState(start);
+/** The view example: matches the code shown next to it, plus a line saying what's showing. */
+export function ViewDemo({ size, start = "" }: { size?: ButtonSize; start?: string }) {
+  const [view, setView] = useState(start);
   return (
     <div className="flex flex-col items-center gap-3">
-      <ToggleGroup label="House" options={houses} value={house} onValueChange={setHouse} size={size} />
+      <ToggleGroup label="View" options={views} value={view} onValueChange={setView} size={size} />
       <p className="text-sm text-muted-foreground" aria-live="polite">
-        Showing {shown[house]}
+        Showing {shown[view]}
       </p>
     </div>
   );
@@ -36,8 +36,8 @@ export function WrapDemo() {
   return (
     <div className="w-64 rounded-control border border-dashed border-border p-2">
       <ToggleGroup
-        label="Bill status"
-        options={["All", "First reading", "Second reading", "Committee", "Passed"]}
+        label="Stage"
+        options={["All", "Draft", "In review", "Approved", "Published"]}
         value={status}
         onValueChange={setStatus}
         size="sm"
@@ -48,13 +48,13 @@ export function WrapDemo() {
 
 /** Side by side: one-of (Toggle group) against any-of (filter chips). */
 export function CompareDemo() {
-  const [house, setHouse] = useState("senate");
+  const [view, setView] = useState("active");
   const [topics, setTopics] = useState(["Health", "Education"]);
   const toggle = (t: string) =>
     setTopics((list) => (list.includes(t) ? list.filter((x) => x !== t) : [...list, t]));
   return (
     <div className="flex flex-col items-center gap-4">
-      <ToggleGroup label="House" options={houses} value={house} onValueChange={setHouse} />
+      <ToggleGroup label="View" options={views} value={view} onValueChange={setView} />
       <div className="flex gap-2">
         {["Health", "Education", "Finance"].map((t) => (
           <Chip key={t} selected={topics.includes(t)} onClick={() => toggle(t)}>
@@ -64,4 +64,10 @@ export function CompareDemo() {
       </div>
     </div>
   );
+}
+
+/** The Anatomy picture: the group alone, so the numbers point at its parts. */
+export function AnatomyDemo() {
+  const [view, setView] = useState("All");
+  return <ToggleGroup label="View" options={["All", "Active", "Archived"]} value={view} onValueChange={setView} />;
 }

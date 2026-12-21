@@ -14,6 +14,11 @@
  * Placement: above by default. If there isn't room, it shows below instead,
  * and it shifts sideways to stay inside the window.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Icon (icon): the ? button. InfoTip only.
+ * 2. Container (container): the dark box. side.
+ * 3. Label (label): the words. content.
+ *
  * Plain React, no framework imports, so it works in Next.js, React Router or
  * any React app.
  */
@@ -169,6 +174,7 @@ function Bubble({
       ref={tipRef}
       id={id}
       role="tooltip"
+      data-part="container"
       style={{ translate: `calc(-50% + ${placed.shift}px) 0` }}
       className={[
         "absolute left-1/2 z-50 w-max rounded-control bg-foreground px-2 py-1 text-left text-xs leading-relaxed text-background shadow-md",
@@ -181,7 +187,7 @@ function Bubble({
         .filter(Boolean)
         .join(" ")}
     >
-      {children}
+      <span data-part="label">{children}</span>
     </span>
   );
 }
@@ -266,6 +272,7 @@ export function InfoTip({ content, label = "More information", side = "top", ope
         aria-label={label}
         aria-describedby={id}
         aria-expanded={open}
+        data-part="icon"
         onFocus={() => show(0)}
         onBlur={() => hide(0)}
         onClick={() => {

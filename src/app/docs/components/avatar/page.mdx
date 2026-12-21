@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -8,6 +11,8 @@ export const metadata = { title: "Avatar" };
 # Avatar
 
 A small picture of a person, or of a team. When there is no photo, or the photo doesn't load, it shows initials instead, so there is never a broken image.
+
+<Status value="Stable" changed="21 Dec 2026" />
 
 <ComponentPreview code={`<Avatar name="Amina Hassan" src="/demo/person-1.svg" />
 <Avatar name="Brian Otieno" src="/demo/person-2.svg" />
@@ -23,13 +28,35 @@ A small picture of a person, or of a team. When there is no photo, or the photo 
 
 The first three have photos. John Mutua has none, so the avatar shows initials instead. The photos here are simple drawings, not real people.
 
-## Installation
+## When to use it
 
-Copy this file into your project, for example into `components/msingi/avatar.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+- **Use it** to show who someone is, or which team: next to a name, in a list, on a comment.
+- **Don't use it** on its own when the name matters. Put the name beside it.
 
-<ComponentSource name="avatar" />
+## Anatomy
 
-## Initials
+<Anatomy
+  parts={[
+    { part: "media", name: "Media", required: false, size: "24px (sm) · 32px (md) · 40px (lg)", prop: "src", rule: "A photo, cropped to fill the circle.", marker: "above" },
+    { part: "container", name: "Container", required: true, size: "same sizes; circle, or square for teams", prop: "size, shape", rule: "Shows initials when there's no photo or it fails.", marker: "right" },
+    { part: "label", name: "Label", required: true, size: "text-xs 12px (sm, md) · text-sm 14px (lg)", prop: "name", rule: "Two initials, worked out from the name.", marker: "below" },
+  ]}
+>
+  <div className="flex items-center gap-3">
+    <Avatar name="Amina Hassan" src="/demo/person-1.svg" />
+    <Avatar name="John Mutua" />
+  </div>
+</Anatomy>
+
+**Not included:** a status dot (online, away) and stacked groups of avatars. Both may come later.
+
+**Changing it**
+
+- **With props:** the photo, the name, size and shape.
+- **With the theme:** the grey behind the initials.
+- **Never:** leave out the name. It's the alt text for the photo and the source of the initials.
+
+## Variants
 
 Initials come from the first and last words of the name: "Grace Wanjiru" is GW. A one-word name gives one letter. The initials sit on the same grey as other quiet surfaces, with no colour, so a page full of people stays calm.
 
@@ -123,6 +150,40 @@ Most of the time the name is written right beside the avatar. Pass `decorative` 
   </ul>
 </ComponentPreview>
 
+## Content
+
+- **Pass the full name,** "Amina Hassan", not "AH". Msingi works out the initials.
+
+## On phones
+
+- Avatars keep their size. In tight lists, use sm (24px).
+
+## Accessibility
+
+- On its own, the avatar is read as the person's name. A photo gets the name as its `alt` text, and initials are read as the full name, not as letters ("Grace Wanjiru", not "G W").
+- With `decorative`, screen readers skip it. Use this whenever the name is written next to it.
+- The initials and their grey background meet the contrast needed for small text, in light and dark mode.
+- An avatar on its own is not a button. If clicking it opens a profile, wrap it in a link whose text or label says whose profile it opens.
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Size","sm, md, lg","size"],
+    ["Shape","Circle, Square","shape"],
+    ["Photo","on or off, and image","src"],
+    ["Name","text","name"],
+  ]}
+/>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/avatar.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="avatar" />
+
 ## Props
 
 <PropsTable
@@ -136,16 +197,13 @@ Most of the time the name is written right beside the avatar. Pass `decorative` 
   ]}
 />
 
-## Accessibility
-
-- On its own, the avatar is read as the person's name. A photo gets the name as its `alt` text, and initials are read as the full name, not as letters ("Grace Wanjiru", not "G W").
-- With `decorative`, screen readers skip it. Use this whenever the name is written next to it.
-- The initials and their grey background meet the contrast needed for small text, in light and dark mode.
-- An avatar on its own is not a button. If clicking it opens a profile, wrap it in a link whose text or label says whose profile it opens.
-
 ## Do and don't
 
 - **Do** use the person's real name, so the initials and the screen reader text are right.
 - **Do** use squares for teams and organisations, circles for people.
 - **Don't** give initials a random colour per person. Msingi keeps the core neutral; colour is for meaning, not decoration.
 - **Don't** use an avatar as the only way to tell who someone is. Show the name too, or at least on hover with a Tooltip.
+
+## Related
+
+- [Chip](/docs/components/chip): to tag a person or a topic.

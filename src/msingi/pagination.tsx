@@ -14,6 +14,12 @@
  *
  * On small screens the numbers fold into "Page 3 of 12".
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Action (action): Previous and Next. Always shown.
+ * 2. Label (label): the page numbers, with a gap (gap) for skipped ones.
+ * 3. Indicator (indicator): the page you're on. page.
+ * On phones the numbers become Helper text (helper-text): "Page 2 of 3".
+ *
  * Plain React, no framework imports. Needs button.tsx next to it.
  */
 
@@ -157,12 +163,16 @@ export function Pagination({
   return (
     <nav aria-label={label} className={className}>
       <ul className="flex flex-wrap items-center gap-1">
-        <li>{step("previous")}</li>
+        <li data-part="action">{step("previous")}</li>
 
         {totalPages ? (
           <>
             {paginationRange(current, totalPages, siblings).map((item, i) => (
-              <li key={item === "ellipsis" ? `gap-${i}` : item} className="hidden sm:block">
+              <li
+                key={item === "ellipsis" ? `gap-${i}` : item}
+                data-part={item === current ? "indicator" : item === "ellipsis" ? "gap" : "label"}
+                className="hidden sm:block"
+              >
                 {item === "ellipsis" ? (
                   <span aria-hidden="true" className={`inline-flex min-w-8 justify-center ${statusClasses}`}>
                     …
@@ -172,7 +182,7 @@ export function Pagination({
                 )}
               </li>
             ))}
-            <li className={`sm:hidden ${statusClasses}`}>{status}</li>
+            <li data-part="helper-text" className={`sm:hidden ${statusClasses}`}>{status}</li>
           </>
         ) : (
           <li className={statusClasses}>{status}</li>

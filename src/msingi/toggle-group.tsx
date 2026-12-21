@@ -14,6 +14,11 @@
  * The chosen option is filled, the others outlined, using the Msingi Button
  * styles. It wraps onto a new line when there isn't room.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Container (container): the row. label.
+ * 2. Indicator (indicator): the option that's on. value.
+ * 3. Label (label): each option. options.
+ *
  * Plain React, no framework imports. Needs button.tsx next to it.
  */
 
@@ -67,7 +72,7 @@ export function ToggleGroup({
   className,
 }: ToggleGroupProps) {
   return (
-    <div role="group" aria-label={label} className={["flex flex-wrap gap-1", className].filter(Boolean).join(" ")}>
+    <div role="group" aria-label={label} data-part="container" className={["flex flex-wrap gap-1", className].filter(Boolean).join(" ")}>
       {options.map(toOption).map((option) => {
         const on = option.value === value;
         const classes = buttonClasses({ variant: on ? "filled" : "outlined", size });
@@ -90,6 +95,7 @@ export function ToggleGroup({
             key={option.value}
             type="button"
             aria-pressed={on}
+            data-part={on ? "indicator" : "label"}
             className={classes}
             onClick={() => {
               if (!on) onValueChange?.(option.value);

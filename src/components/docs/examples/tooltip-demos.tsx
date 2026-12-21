@@ -57,10 +57,10 @@ export function ToolbarDemo() {
 export function InfoTipDemo() {
   return (
     <p className="flex items-center gap-1 text-sm">
-      Attendance rate
+      On-time rate
       <InfoTip
-        label="About attendance rate"
-        content="Sittings the member attended, out of all sittings since they were sworn in."
+        label="About on-time rate"
+        content="Items finished by their due date, out of all items due this month."
         open
       />
     </p>
@@ -70,10 +70,10 @@ export function InfoTipDemo() {
 export function InfoTipTryDemo() {
   return (
     <p className="flex items-center gap-1 text-sm">
-      Attendance rate
+      On-time rate
       <InfoTip
-        label="About attendance rate"
-        content="Sittings the member attended, out of all sittings since they were sworn in."
+        label="About on-time rate"
+        content="Items finished by their due date, out of all items due this month."
       />
     </p>
   );

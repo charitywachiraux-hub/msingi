@@ -1,58 +1,126 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
 import { CodeBlock } from "@/components/docs/code-block";
-import { HouseDemo, WrapDemo, CompareDemo } from "@/components/docs/examples/toggle-group-demo";
+import { ViewDemo, WrapDemo, CompareDemo, AnatomyDemo } from "@/components/docs/examples/toggle-group-demo";
 
 export const metadata = { title: "Toggle group" };
 
 # Toggle group
 
-A row of options where exactly one is on. Picking one turns the others off. Use it to switch between a few views of the same list, like all members, or only one House.
+A row of options where exactly one is on. Picking one turns the others off. Use it to switch between a few views of the same list, like all items, or only the active ones.
 
-<ComponentPreview code={`const houses = [
+<Status value="Stable" changed="21 Dec 2026" />
+
+<ComponentPreview code={`const views = [
   { value: "", label: "All" },
-  { value: "national-assembly", label: "National Assembly" },
-  { value: "senate", label: "Senate" },
+  { value: "active", label: "Active" },
+  { value: "archived", label: "Archived" },
 ];
-const shown = { "": "all members", "national-assembly": "National Assembly members", senate: "senators" };
+const shown = { "": "all items", active: "active items", archived: "archived items" };
 
-const [house, setHouse] = useState("");
+const [view, setView] = useState("");
 
-<ToggleGroup label="House" options={houses} value={house} onValueChange={setHouse} />
-<p>Showing {shown[house]}</p>`}>
-  <HouseDemo />
+<ToggleGroup label="View" options={views} value={view} onValueChange={setView} />
+<p>Showing {shown[view]}</p>`}>
+  <ViewDemo />
 </ComponentPreview>
 
 Click an option. The filled one is on; the line underneath shows what the list would now hold.
+
+## When to use it
+
+- **Use it** to switch between a few views of the same thing, when exactly one is on: All, Active, Archived.
+- **Use filter [Chips](/docs/components/chip) instead** when any number can be on, or none.
+- **Use a [Select](/docs/components/select) instead** when it would wrap onto three lines.
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { part: "container", name: "Container", required: true, size: "a row, 4px gaps", prop: "label", rule: "Named for screen readers by label." },
+    { part: "indicator", name: "Indicator", required: true, size: "a filled button, 28px (sm) · 32px (md)", prop: "value", rule: "The option that's on is filled. Exactly one." },
+    { part: "label", name: "Label", required: true, size: "text-xs 12px (sm) · text-sm 14px (md)", prop: "options", rule: "One or two words each." },
+  ]}
+>
+  <AnatomyDemo />
+</Anatomy>
+
+**Not included:** icons in the options, and turning every option off. One is always on.
+
+**Changing it**
+
+- **With props:** the options, which is on, size, and links or buttons.
+- **With the theme:** the button colours.
+- **Never:** allow none, or more than one. That's what filter chips are for.
+
+## Sizes
+
+**md** (32px) is the default. Use **sm** (28px) in dense toolbars.
+
+<ComponentPreview code={`<ToggleGroup size="sm" label="View" options={views} value={view} onValueChange={setView} />
+<p>Showing {shown[view]}</p>`}>
+  <ViewDemo size="sm" />
+</ComponentPreview>
+
+## Content
+
+- **Start with "All"** when it filters a list.
+- **Short labels,** the same kind of word: "Week, Month, Year".
+
+## On phones
+
+Options wrap onto a new line rather than squeezing or scrolling. The dashed box here is 256px wide, about the width of a narrow side panel.
+
+<ComponentPreview code={`<div className="w-64 rounded-control border border-dashed border-border p-2">
+  <ToggleGroup
+    size="sm"
+    label="Stage"
+    options={["All", "Draft", "In review", "Approved", "Published"]}
+    value={status}
+    onValueChange={setStatus}
+  />
+</div>`}>
+  <WrapDemo />
+</ComponentPreview>
+
+If a group wraps onto three lines, it has too many options. Use a select menu instead.
+
+## Accessibility
+
+- The options sit in a group named by `label`, so a screen reader says "View, group" before reading them.
+- As buttons, each option says whether it is on with `aria-pressed`. As links, the one that is on is marked with `aria-current`.
+- The option that is on is filled, not just a different colour, so it doesn't rely on colour alone.
+- Tab moves through the options, and Enter or Space picks one.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves along the options."],
+    ["Enter or Space","Turns that option on."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Size","sm, md","size"],
+    ["Options","list of labels","options"],
+    ["Selected","which option","value"],
+  ]}
+/>
 
 ## Installation
 
 Copy this file into your project, for example into `components/msingi/toggle-group.tsx`. It uses the Msingi Button styles, so copy `button.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
 
 <ComponentSource name="toggle-group" />
-
-## Toggle group or filter chips?
-
-Both turn options on and off. The difference is how many can be on.
-
-- **Toggle group**: exactly one is on, like a House or a time range. It usually starts with "All".
-- **Filter chips**: any number can be on, or none, like topics. See [Chip](/docs/components/chip).
-
-<ComponentPreview code={`const [house, setHouse] = useState("senate");
-const [topics, setTopics] = useState(["Health", "Education"]);
-
-<ToggleGroup label="House" options={houses} value={house} onValueChange={setHouse} />
-
-{["Health", "Education", "Finance"].map((t) => (
-  <Chip key={t} selected={topics.includes(t)} onClick={() => toggle(t)}>
-    {t}
-  </Chip>
-))}`}>
-  <CompareDemo />
-</ComponentPreview>
-
-Try both. In the top row, picking one turns the others off. In the chips, each one turns on and off by itself. Toggle group options are squarer, like buttons; chips are fully rounded, like tags.
 
 ## Usage
 
@@ -64,10 +132,10 @@ Give each option its own address with `getHref`. People can then share the filte
 import { ToggleGroup } from "@/components/msingi/toggle-group";
 
 <ToggleGroup
-  label="House"
-  options={houses}
-  value={house}
-  getHref={(v) => (v ? \`?house=\${v}\` : "?")}
+  label="View"
+  options={views}
+  value={view}
+  getHref={(v) => (v ? \`?view=\${v}\` : "?")}
   renderLink={({ href, ...props }) => <Link href={href} {...props} />}
 />`}
 />
@@ -76,40 +144,13 @@ When the choice lives only inside the page, pass `onValueChange` instead, as in 
 
 Options can be plain strings when the label and the value are the same: `options={["Week", "Month", "Year"]}`.
 
-## Sizes
-
-**md** (32px) is the default. Use **sm** (28px) in dense toolbars.
-
-<ComponentPreview code={`<ToggleGroup size="sm" label="House" options={houses} value={house} onValueChange={setHouse} />
-<p>Showing {shown[house]}</p>`}>
-  <HouseDemo size="sm" />
-</ComponentPreview>
-
-## When there isn't room
-
-Options wrap onto a new line rather than squeezing or scrolling. The dashed box here is 256px wide, about the width of a narrow side panel.
-
-<ComponentPreview code={`<div className="w-64 rounded-control border border-dashed border-border p-2">
-  <ToggleGroup
-    size="sm"
-    label="Bill status"
-    options={["All", "First reading", "Second reading", "Committee", "Passed"]}
-    value={status}
-    onValueChange={setStatus}
-  />
-</div>`}>
-  <WrapDemo />
-</ComponentPreview>
-
-If a group wraps onto three lines, it has too many options. Use a select menu instead.
-
 ## Props
 
 <PropsTable
   rows={[
     ["options", "(ToggleOption | string)[]", "", "The options, in order. ToggleOption is { value, label }."],
     ["value", "string", "", "The value of the option that is on."],
-    ["label", "string", "", "Names the group for screen readers, like \"House\"."],
+    ["label", "string", "", "Names the group for screen readers, like \"View\"."],
     ["getHref", "(value: string) => string", "", "The address for an option. Makes each option a link."],
     ["renderLink", "(props) => ReactNode", "a plain <a>", "Draws links with your framework's Link."],
     ["onValueChange", "(value: string) => void", "", "Called with the new value, when options are buttons."],
@@ -118,16 +159,14 @@ If a group wraps onto three lines, it has too many options. Use a select menu in
   ]}
 />
 
-## Accessibility
-
-- The options sit in a group named by `label`, so a screen reader says "House, group" before reading them.
-- As buttons, each option says whether it is on with `aria-pressed`. As links, the one that is on is marked with `aria-current`.
-- The option that is on is filled, not just a different colour, so it doesn't rely on colour alone.
-- Tab moves through the options, and Enter or Space picks one.
-
 ## Do and don't
 
 - **Do** start with "All" when the group filters a list, so people can undo the filter.
 - **Do** keep it to two to five short options.
 - **Don't** use a Toggle group when several options can be on at once. Use filter Chips.
 - **Don't** use it to submit or save something. It only changes what is shown.
+
+## Related
+
+- [Chip](/docs/components/chip): any number on.
+- [Tabs](/docs/components/tabs): switch between panels of different content.
