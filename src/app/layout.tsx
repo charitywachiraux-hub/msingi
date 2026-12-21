@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import SiteHeader from "@/components/site-header";
+import { themeScript } from "@/msingi/theme-script";
 import "./globals.css";
 
 // Placeholder fonts until Msingi core's own type is decided.
@@ -13,8 +14,7 @@ export const metadata: Metadata = {
     "Msingi is a design system with no brand of its own. Products bring their colours and fonts. Msingi brings the components, tokens and rules.",
 };
 
-// Sets the theme before the page paints, so there is no flash.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+// themeScript sets the theme before the page paints, so there is no flash.
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

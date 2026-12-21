@@ -1,0 +1,111 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { NavDemo, MenuDemo } from "@/components/docs/examples/sidebar-nav-demo";
+
+export const metadata = { title: "Sidebar nav" };
+
+# Sidebar nav
+
+A list of pages in named sections, with the page you're on marked. On a phone, the same list opens from a Menu button. This site's sidebar and phone menu are both Msingi Sidebar nav.
+
+<ComponentPreview align="start" code={`<SidebarNav
+  label="My items"
+  currentHref={pathname}
+  sections={[
+    {
+      title: "Items",
+      items: [
+        { title: "All items", href: "/items" },
+        { title: "Saved", href: "/items/saved" },
+        { title: "Shared with me", href: "/items/shared" },
+      ],
+    },
+    {
+      title: "Account",
+      items: [
+        { title: "Profile", href: "/profile" },
+        { title: "Settings", href: "/settings" },
+      ],
+    },
+  ]}
+/>`}>
+  <NavDemo />
+</ComponentPreview>
+
+Click a page. The marked link moves, as it would when the page changes.
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/sidebar-nav.tsx`. It uses the Msingi Button styles and [icons](/docs/foundations/icons), so copy `button.tsx` and `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="sidebar-nav" />
+
+## On a phone
+
+There's no room for a side column on a phone, so `SidebarMenu` puts the same list behind a Menu button. It opens in a panel from the left. Choosing a page, Esc, or tapping outside closes it.
+
+<ComponentPreview code={`<SidebarMenu label="My items" title="My items" currentHref={pathname} sections={sections} />`}>
+  <MenuDemo />
+</ComponentPreview>
+
+Show one or the other by screen width. On this site, the sidebar shows from 768px wide, and the Menu button below that:
+
+<CodeBlock
+  title="tsx"
+  code={`<aside className="hidden md:block">
+  <SidebarNav label="Docs" currentHref={pathname} sections={sections} />
+</aside>
+
+<header>
+  <SidebarMenu label="Docs" currentHref={pathname} sections={sections} className="md:hidden" />
+  …
+</header>`}
+/>
+
+## Usage
+
+Pass the address of the current page as `currentHref`, and `renderLink` to use your framework's own Link, so moving between pages stays fast.
+
+<CodeBlock
+  title="tsx"
+  code={`import Link from "next/link"; // or: import { Link } from "react-router";
+import { usePathname } from "next/navigation";
+import { SidebarNav } from "@/components/msingi/sidebar-nav";
+
+<SidebarNav
+  label="Docs"
+  sections={sections}
+  currentHref={usePathname()}
+  renderLink={({ href, ...props }) => <Link href={href} {...props} />}
+/>`}
+/>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["sections", "NavSection[]", "", "The sections, in order. NavSection is { title, items: { title, href }[] }."],
+    ["currentHref", "string", "", "The address of the page you're on. Its link is marked."],
+    ["label", "string", "", "Names the nav for screen readers, like \"Docs\"."],
+    ["renderLink", "(props) => ReactNode", "a plain <a>", "Draws links with your framework's Link."],
+    ["className", "string", "", "Extra classes on the nav, or on the Menu button for SidebarMenu."],
+  ]}
+/>
+
+SidebarMenu takes the same props, plus `title`: the words at the top of the open panel.
+
+## Accessibility
+
+- It's a nav landmark named by `label`, so screen reader users can jump straight to it.
+- The current page is marked with `aria-current="page"`, and shown with a tinted background and bolder text, not colour alone.
+- The phone panel is a modal dialog. Focus moves into it when it opens, stays inside while it's open, and goes back to the Menu button when it closes.
+- The Menu button says whether the panel is open with `aria-expanded`.
+
+## Do and don't
+
+- **Do** keep section titles short, and the same on every page.
+- **Do** keep the order of pages the same everywhere, so people learn where things are.
+- **Don't** nest sections inside sections. If the list gets that long, split the product's navigation instead.
+- **Don't** hide the nav on wide screens behind a Menu button. Show it.

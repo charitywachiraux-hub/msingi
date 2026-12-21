@@ -3,37 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { docsNav } from "@/lib/nav";
+import { SidebarMenu, SidebarNav, type NavLinkProps } from "@/msingi/sidebar-nav";
 
+const nextLink = ({ href, ...props }: NavLinkProps) => <Link href={href} {...props} />;
+
+/** The docs sidebar on wide screens. Built on Msingi Sidebar nav. */
 export default function DocsSidebar() {
-  const pathname = usePathname();
+  return <SidebarNav sections={docsNav} currentHref={usePathname()} label="Docs" renderLink={nextLink} />;
+}
 
+/** The same pages on phones, behind a Menu button in the header. */
+export function DocsPhoneMenu() {
   return (
-    <nav aria-label="Docs" className="space-y-6 text-sm">
-      {docsNav.map((group) => (
-        <div key={group.title}>
-          <p className="mb-2 px-2 font-medium">{group.title}</p>
-          <ul className="space-y-0.5">
-            {group.items.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`block rounded-control px-2 py-1 ${
-                      active
-                        ? "bg-highlight font-medium text-highlight-foreground"
-                        : "text-muted-foreground hover:bg-hover hover:text-foreground"
-                    }`}
-                  >
-                    {item.title}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
-    </nav>
+    <SidebarMenu
+      sections={docsNav}
+      currentHref={usePathname()}
+      label="Docs"
+      title="Msingi docs"
+      renderLink={nextLink}
+      className="-ml-2 md:hidden"
+    />
   );
 }

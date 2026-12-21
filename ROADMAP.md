@@ -16,11 +16,12 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [x] 10. Avatar: live page with photo or initials, three sizes, square for teams, and a quiet mode for when the name is next to it (15 Dec 2026)
 - [x] 11. Search: ⌘K, Ctrl K or / opens a search across every page and section, built from the docs with the site (15 Dec 2026)
 - [x] 12. Foundations made visual: colour swatches read from the stylesheet with contrast checks, type styles, spacing scale and corner shapes (16 Dec 2026)
+- [x] Components 1 to 4 from docs/COMPONENTS.md: Theme toggle, Tabs, Search, Sidebar nav (21 Dec 2026)
+- [x] 5. Phone menu: a Menu button in the header opens every docs page, built as part of Sidebar nav (21 Dec 2026)
 
 ## Next, in order
 
 - [ ] 13. Themes: switch the whole docs site between Msingi and the Bunge Hub theme (next)
-- [ ] 5. Phone menu: a simple way to move between docs pages on a phone. Moved later (14 Dec 2026): the docs site is web first. Do it before step 15, because people opening the portfolio link on a phone need to get around.
 - [ ] 15. Portfolio: link the site and write the case study
 
 ## Decisions only Charity can make

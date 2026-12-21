@@ -159,3 +159,14 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - Replaced the hand-drawn demo icons across the docs (Button, Tooltip, Empty state, search box) with hers, and deleted the demo file.
 - Fixed before release: the Icons page gave four repeated names the same React key (warnings in the dev overlay). They now show as "Compliance 2", "Activity 2", "Edit 2", "Cancel 2", matching their code names.
 - Checked: all 81 draw inside their 20px box; icons follow the text colour, including on a filled button; sizes on the Button, Tooltip and Empty state pages; type check, lint and build (23 pages).
+
+## 21 Dec 2026: History cleaned; components 1 to 4
+
+- Charity asked for every AI co-author line to go. Rewrote all 17 commit messages on `main` without them (files unchanged), force-pushed, and checked GitHub: no co-author lines, and she is the only contributor. Deleted the old local branches. From now on, no AI attribution in commits or PRs.
+- Made `docs/COMPONENTS.md`: the components built, and 25 still to build, ranked from fewest issues to most, so work can be picked by number.
+- Built 1 to 4, the four that already worked on the docs site, as general Msingi components with their own pages. The site now uses them:
+  - **Theme toggle** (`theme-toggle.tsx` + `theme-script.ts`): a toggle button named "Dark mode" with `aria-pressed`, instead of the old fixed "Switch between light and dark mode" label. Every toggle on a page stays in step by watching the class on `<html>`. The no-flash script is its own file because a server layout can't read a plain string exported from a "use client" file.
+  - **Tabs** (`tabs.tsx`): the WAI-ARIA tabs pattern, now with arrow keys, Home and End, and one Tab stop (the old Preview / Code switch had none of these). The open tab is underlined in the text colour, not the purple, because purple is only for showing things on the docs site. The Preview / Code box on every page is built on it.
+  - **Search** (`search-dialog.tsx`): SearchButton and SearchDialog. The dialog draws the box, list, keyboard and empty state; the product passes the results and what happens on a choice. The docs search now keeps only its own index, scoring and jump-to-heading.
+  - **Sidebar nav** (`sidebar-nav.tsx`): SidebarNav for wide screens, SidebarMenu for phones: a Menu button opening a panel from the left (a native modal dialog, so focus stays inside and returns to the button). Closes on a link, Esc, a backdrop tap or a page change. This is roadmap step 5, the phone menu.
+- The source viewer now shows `.ts` files too, for `theme-script.ts`.

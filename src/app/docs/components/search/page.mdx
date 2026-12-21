@@ -1,0 +1,106 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { SearchDemo } from "@/components/docs/examples/search-dialog-demo";
+
+export const metadata = { title: "Search" };
+
+# Search
+
+A search box over the page that lists results as you type. It's the search at the top of this site: press ⌘K, Ctrl K or / to try it.
+
+<ComponentPreview code={`const [open, setOpen] = useState(false);
+const [query, setQuery] = useState("");
+const results = items.filter((i) => i.title.toLowerCase().includes(query.trim().toLowerCase()));
+
+<SearchButton label="Search items" onClick={() => setOpen(true)} />
+<SearchDialog
+  open={open}
+  onOpenChange={setOpen}
+  query={query}
+  onQueryChange={setQuery}
+  results={results}
+  onSelect={(r) => router.push(\`/items/\${r.id}\`)}
+  label="Search items"
+  placeholder="Search items"
+/>`}>
+  <SearchDemo />
+</ComponentPreview>
+
+Click the button, then type "re" or "plan". Use ↑ ↓ and Enter, or click a result. Type something that isn't there to see the empty state.
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/search-dialog.tsx`. It uses the Msingi [Empty state](/docs/components/empty-state) and [icons](/docs/foundations/icons), so copy `empty-state.tsx` and `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="search-dialog" />
+
+## Usage
+
+The dialog draws the box, the list and the keyboard. Your product decides what to search:
+
+- **results:** the results for the current query, best first. Filter a list in the page, or ask your server.
+- **onSelect:** what happens when one is chosen, usually going to its page. The dialog closes itself.
+- **loading:** set it while results are on their way, and the list shows "Loading…".
+
+<CodeBlock
+  title="tsx"
+  code={`import { SearchButton, SearchDialog } from "@/components/msingi/search-dialog";
+
+const [open, setOpen] = useState(false);
+const [query, setQuery] = useState("");
+
+<SearchButton onClick={() => setOpen(true)} onPrepare={loadIndex} />
+<SearchDialog
+  open={open}
+  onOpenChange={setOpen}
+  query={query}
+  onQueryChange={setQuery}
+  results={search(index, query)}
+  loading={!index}
+  onSelect={(r) => router.push(r.id)}
+/>`}
+/>
+
+`onPrepare` runs when someone points at or focuses the button, which is a good moment to start loading. On this site, that's when the search index downloads.
+
+Each result has a `title`, and can have a `description` (like the section it's in), a `snippet` (the words around a match in the text) and a small `icon`.
+
+## Shortcuts
+
+⌘K on a Mac or Ctrl K elsewhere opens and closes it from anywhere, and / opens it when you aren't typing in a field. The button shows the right one for the device. Turn them off with `shortcut={false}`, for example when there are two searches on a page, as in the example above.
+
+## Props
+
+<PropsTable
+  rows={[
+    ["open", "boolean", "", "Whether the dialog is open."],
+    ["onOpenChange", "(open: boolean) => void", "", "Called to open or close it: shortcuts, Esc, a backdrop tap, a choice."],
+    ["query", "string", "", "What's typed in the box."],
+    ["onQueryChange", "(query: string) => void", "", "Called as people type."],
+    ["results", "SearchResult[]", "", "The results for the query. SearchResult is { id, title, description?, snippet?, icon? }."],
+    ["onSelect", "(result) => void", "", "Called when a result is chosen."],
+    ["label", "string", '"Search"', "Names the dialog and the box for screen readers."],
+    ["placeholder", "string", '"Search"', "The hint in the empty box."],
+    ["loading", "boolean", "false", "Shows \"Loading…\" instead of results."],
+    ["emptyHint", "string", "a hint to try fewer words", "The line under \"Nothing matches\"."],
+    ["shortcut", "boolean", "true", "Turns on ⌘K / Ctrl K and /."],
+  ]}
+/>
+
+SearchButton takes `onClick`, `onPrepare`, `label` and `className`.
+
+## Accessibility
+
+- It's a modal dialog, so the page behind can't be reached until it closes. Esc closes it, and focus goes back to where it was.
+- The box is a combobox over a list of options. The arrow keys move the highlight while typing carries on, and screen readers read each highlighted result.
+- After each change, screen readers hear how many results there are.
+- The highlighted result is a solid shade, not just a colour change. The focus colour shows as the line under the box.
+
+## Do and don't
+
+- **Do** search titles first, then the text, and show the words around a match in the text.
+- **Do** show the shortcut on the button, so people learn it.
+- **Don't** make people press Enter to search. Results should follow the typing.
+- **Don't** put actions like "Delete" in the results. Search finds things; it doesn't change them.

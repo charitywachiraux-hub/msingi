@@ -1,0 +1,90 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { Tabs } from "@/msingi/tabs";
+
+export const metadata = { title: "Tabs" };
+
+# Tabs
+
+Two to six views of the same thing, one shown at a time. The Preview and Code switch on every page of this site is Msingi Tabs.
+
+<ComponentPreview align="start" code={`<Tabs
+  label="Item details"
+  items={[
+    { value: "overview", label: "Overview", content: <p>Annual report, last edited today.</p> },
+    { value: "activity", label: "Activity", content: <p>3 people edited this item this week.</p> },
+    { value: "sharing", label: "Sharing", content: <p>Shared with 4 people. Anyone with the link can view.</p> },
+  ]}
+/>`}>
+  <Tabs
+    label="Item details"
+    className="w-full"
+    panelClassName="pt-4 text-sm"
+    items={[
+      { value: "overview", label: "Overview", content: <p>Annual report, last edited today.</p> },
+      { value: "activity", label: "Activity", content: <p>3 people edited this item this week.</p> },
+      { value: "sharing", label: "Sharing", content: <p>Shared with 4 people. Anyone with the link can view.</p> },
+    ]}
+  />
+</ComponentPreview>
+
+Click a tab, or Tab to the row and use the arrow keys. The open tab is underlined in the text colour.
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/tabs.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="tabs" />
+
+## Usage
+
+Give each tab a `value`, a `label` and its `content`. The first tab opens first, or pass `defaultValue`.
+
+<CodeBlock
+  title="tsx"
+  code={`import { Tabs } from "@/components/msingi/tabs";
+
+<Tabs label="Item details" defaultValue="activity" items={items} />`}
+/>
+
+To know which tab is open, for example to load its data only when it opens, hold it yourself with `value` and `onValueChange`.
+
+## Tabs or a Toggle group?
+
+Both show one choice out of a few. The difference is what changes.
+
+- **Tabs** swap a whole area of the page for another one, like Overview and Settings. Nothing is filtered.
+- **[Toggle group](/docs/components/toggle-group)** filters one list, like "All · Draft · Published". Each choice can have its own address, so people can share it.
+
+## When there isn't room
+
+On a narrow screen the row scrolls sideways rather than wrapping, so the underline stays in one line. Keep labels to one or two words so it rarely has to.
+
+## Props
+
+<PropsTable
+  rows={[
+    ["items", "TabItem[]", "", "The tabs, in order. TabItem is { value, label, content }."],
+    ["label", "string", "", "Names the row of tabs for screen readers."],
+    ["defaultValue", "string", "the first tab", "The tab open at first, when you don't control it."],
+    ["value", "string", "", "The open tab, when you control it."],
+    ["onValueChange", "(value: string) => void", "", "Called with a tab's value when it is chosen."],
+    ["panelClassName", "string", "", "Extra classes on the open panel, for spacing."],
+    ["className", "string", "", "Extra classes around the tabs and panel."],
+  ]}
+/>
+
+## Accessibility
+
+- It follows the WAI-ARIA tabs pattern: a tab list named by `label`, tabs that say which one is selected, and a panel named by its tab.
+- Only the open tab is a Tab stop. The Left and Right arrows move between tabs and open each one; Home and End jump to the first and last. Tab then moves on into the panel.
+- The open tab is underlined, not just a different colour, so it doesn't rely on colour alone.
+
+## Do and don't
+
+- **Do** keep it to two to six tabs with short labels.
+- **Do** use tabs for views of the same thing. Separate pages belong in the navigation.
+- **Don't** hide something people must see, like an error or a required field, in a closed tab.
+- **Don't** put tabs inside tabs.

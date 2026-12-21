@@ -1,0 +1,82 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { ThemeToggle } from "@/msingi/theme-toggle";
+
+export const metadata = { title: "Theme toggle" };
+
+# Theme toggle
+
+One icon button that switches between light and dark. It's the same button as in the top corner of this site.
+
+<ComponentPreview code={`<ThemeToggle />`}>
+  <ThemeToggle />
+</ComponentPreview>
+
+Click it: the whole site switches, and the button in the header switches with it. A moon means "go dark"; a sun means "go light".
+
+## Installation
+
+Copy two files into your project, for example into `components/msingi/`. The toggle uses the Msingi Button styles, so copy `button.tsx` next to them too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="theme-toggle" />
+
+<ComponentSource name="theme-script" />
+
+## Usage
+
+Put the script in your page's `<head>`, and the toggle wherever it belongs, usually the header.
+
+<CodeBlock
+  title="tsx"
+  code={`import { themeScript } from "@/components/msingi/theme-script";
+import { ThemeToggle } from "@/components/msingi/theme-toggle";
+
+<html suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+  </head>
+  <body>
+    <header>
+      …
+      <ThemeToggle />
+    </header>
+  </body>
+</html>`}
+/>
+
+- **The script** sets dark mode before anything shows, so a dark-mode visitor never sees a white flash. `suppressHydrationWarning` tells React that the script changed `<html>` on purpose.
+- **Until someone chooses,** the site follows their device setting. Once they click, their choice is saved and wins on every visit.
+- **How it works:** dark mode is a `dark` class on `<html>`. That's what switches the Msingi colour tokens, so nothing else needs to know about it.
+
+## Sizes
+
+**md** (32px) is the default. Use **sm** (28px) in a dense toolbar.
+
+<ComponentPreview code={`<ThemeToggle size="sm" />
+<ThemeToggle />`}>
+  <ThemeToggle size="sm" />
+  <ThemeToggle />
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["size", '"sm" | "md"', '"md"', "28px or 32px square."],
+    ["className", "string", "", "Extra classes on the button."],
+  ]}
+/>
+
+## Accessibility
+
+- It's a toggle button named "Dark mode", with `aria-pressed` saying whether it's on. Screen readers say "Dark mode, toggle button, pressed" or "not pressed".
+- The name stays the same while the icon changes, so the button doesn't seem to turn into a different button after a click.
+- Tab reaches it, and Enter or Space switches it, like any button.
+
+## Do and don't
+
+- **Do** put it in the same place on every page, usually the top right.
+- **Do** add the script, or dark-mode visitors see a flash of white on every page.
+- **Don't** add a third "System" choice unless people ask for it. Following the device until someone clicks covers most needs.
