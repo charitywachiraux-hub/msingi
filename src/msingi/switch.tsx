@@ -17,7 +17,7 @@ import { FieldMessage } from "./field";
 export interface SwitchProps {
   label: ReactNode;
   /** A line of help under the label, like what turning it on does. */
-  hint?: ReactNode;
+  helperText?: ReactNode;
   /** On or off, when you keep it in state. */
   checked?: boolean;
   /** Starting state, when you don't. Default off. */
@@ -31,7 +31,7 @@ export interface SwitchProps {
 
 export function Switch({
   label,
-  hint,
+  helperText,
   checked,
   defaultChecked = false,
   onCheckedChange,
@@ -49,7 +49,7 @@ export function Switch({
       role="switch"
       id={id}
       aria-checked={on}
-      aria-describedby={hint ? `${id}-hint` : undefined}
+      aria-describedby={helperText ? `${id}-helper` : undefined}
       disabled={disabled}
       onClick={() => {
         setOwn(!on);
@@ -81,7 +81,7 @@ export function Switch({
         >
           {label}
         </label>
-        {hint && <FieldMessage id={`${id}-hint`}>{hint}</FieldMessage>}
+        {helperText && <FieldMessage id={`${id}-helper`}>{helperText}</FieldMessage>}
       </div>
       {labelFirst && toggle}
     </div>

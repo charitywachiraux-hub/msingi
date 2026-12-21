@@ -1,6 +1,13 @@
 /**
  * Msingi Button: the one way to render an action.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Container (container): the box. Always shown. variant, size, fullWidth.
+ * 2. Icon start (icon-start): optional. iconStart. 16px (sm), 20px (md).
+ * 3. Label (label): the words. Required, except on iconOnly. children.
+ * 4. Icon end (icon-end): optional. iconEnd. Only for "opens a menu" or "goes on".
+ * iconOnly: the icon is the only part (icon); give it an aria-label.
+ *
  * Variants
  * - filled:   the main action in a group. Use one per group.
  * - outlined: secondary actions, like filters, pagination or "load more".
@@ -18,7 +25,7 @@
  * to your framework's own Link.
  */
 
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 export type ButtonVariant = "filled" | "outlined" | "text";
 export type ButtonSize = "sm" | "md";
@@ -36,7 +43,12 @@ export interface ButtonStyleOptions {
   className?: string;
 }
 
-export type ButtonProps = ButtonStyleOptions & ComponentPropsWithoutRef<"button">;
+export interface ButtonProps extends ButtonStyleOptions, ComponentPropsWithoutRef<"button"> {
+  /** An icon before the label. Sized for you: 16px (sm), 20px (md). */
+  iconStart?: ReactNode;
+  /** An icon after the label, like a chevron for "opens a menu". */
+  iconEnd?: ReactNode;
+}
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-control border font-medium " +
@@ -75,6 +87,52 @@ export function buttonClasses({
   return [base, variants[variant], iconOnly ? iconSizes[size] : sizes[size], fullWidth && "w-full", className].filter(Boolean).join(" ");
 }
 
-export function Button({ variant, size, fullWidth, iconOnly, className, type = "button", ...props }: ButtonProps) {
-  return <button type={type} className={buttonClasses({ variant, size, fullWidth, iconOnly, className })} {...props} />;
+// Icons are sized by the button, so any icon set fits without a size prop.
+const iconBox: Record<ButtonSize, string> = {
+  sm: "inline-flex shrink-0 [&>svg]:size-4",
+  md: "inline-flex shrink-0 [&>svg]:size-5",
+};
+
+export function Button({
+  variant,
+  size = "md",
+  fullWidth,
+  iconOnly,
+  iconStart,
+  iconEnd,
+  className,
+  type = "button",
+  children,
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      data-part="container"
+      className={buttonClasses({ variant, size, fullWidth, iconOnly, className })}
+      {...props}
+    >
+      {iconOnly ? (
+        <span data-part="icon" className={iconBox[size]}>
+          {children}
+        </span>
+      ) : (
+        <>
+          {iconStart && (
+            <span data-part="icon-start" aria-hidden="true" className={iconBox[size]}>
+              {iconStart}
+            </span>
+          )}
+          <span data-part="label" className="min-w-0 truncate">
+            {children}
+          </span>
+          {iconEnd && (
+            <span data-part="icon-end" aria-hidden="true" className={iconBox[size]}>
+              {iconEnd}
+            </span>
+          )}
+        </>
+      )}
+    </button>
+  );
 }

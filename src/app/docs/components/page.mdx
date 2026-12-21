@@ -1,8 +1,61 @@
+import SpecTable from "@/components/docs/spec-table";
+
 export const metadata = { title: "Components" };
 
 # Components
 
-Every component is real code, shown live with its variants, sizes, states and accessibility notes.
+Real React code, shown live. Copy a file into your project; there's nothing to install.
+
+## What's on every page
+
+In this order, design first and code last:
+
+1. **When to use it**, and what to use instead.
+2. **Anatomy:** its parts, numbered on the live component.
+3. **Variants**, then **States**: default, hover, focus, pressed, disabled, and error or selected where they apply.
+4. **Content:** how to write the label, and what happens to long text.
+5. **On phones:** what changes on a small screen.
+6. **Accessibility** and a **Keyboard** table.
+7. **Code:** Installation, Usage, Props.
+8. **Do and don't**, and **Related** components.
+
+Each page also says its **status**: Stable, New or Changing.
+
+## Anatomy
+
+The parts a component is made of, like the properties of a Figma component. It's the contract between design and code.
+
+- **Every optional part is a prop.** Nothing is hidden, and nothing can only be removed by editing the code.
+- **The table** gives each part: whether it's required, its size (token and pixels), the prop that controls it, and one rule.
+- **Not included** names the parts you might look for that aren't there, and what to use instead.
+- **Changing it** says what to change with props, what with the theme, and what never to change, and why.
+
+### Part names
+
+The same names in every component:
+
+<SpecTable
+  columns={["Part", "What it is"]}
+  rows={[
+    ["Container", "The outer shape: box, pill, frame."],
+    ["Label", "The main text."],
+    ["Helper text", "The smaller second line: a hint, a date, a count."],
+    ["Error message", "What's wrong and how to fix it."],
+    ["Icon", "Before (start) or after (end) the label."],
+    ["Indicator", "Shows state: a tick, a dot, a switch knob, an underline."],
+    ["Action", "A button inside the component, like \"Try again\" or close."],
+    ["Media", "An avatar or image inside the component."],
+    ["Connector", "A line or arrow joining items."],
+  ]}
+/>
+
+A new name is added here only when none of these fit.
+
+### Prop names
+
+The same names in every component: `label`, `helperText`, `iconStart`, `iconEnd`, `size`, `variant`, `tone`.
+
+## All components
 
 - [Alert](/docs/components/alert)
 - [Avatar](/docs/components/avatar)
@@ -24,5 +77,3 @@ Every component is real code, shown live with its variants, sizes, states and ac
 - [Theme toggle](/docs/components/theme-toggle)
 - [Toggle group](/docs/components/toggle-group)
 - [Tooltip](/docs/components/tooltip)
-
-More components are on the way.

@@ -19,7 +19,7 @@ import { FieldMessage } from "./field";
 export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<"input">, "type" | "className"> {
   label: ReactNode;
   /** A line of help under the label. */
-  hint?: ReactNode;
+  helperText?: ReactNode;
   /** Red border and message, for a single box that must be ticked, like accepting terms. */
   error?: ReactNode;
   className?: string;
@@ -31,10 +31,10 @@ export const choiceBase =
   "transition-colors hover:border-foreground aria-invalid:border-error " +
   "checked:border-accent checked:bg-accent disabled:cursor-not-allowed disabled:border-border disabled:bg-muted";
 
-export function Checkbox({ label, hint, error, id, className = "", ...props }: CheckboxProps) {
+export function Checkbox({ label, helperText, error, id, className = "", ...props }: CheckboxProps) {
   const made = useId();
   const boxId = id ?? made;
-  const describedBy = [hint && `${boxId}-hint`, error && `${boxId}-error`].filter(Boolean).join(" ") || undefined;
+  const describedBy = [helperText && `${boxId}-helper`, error && `${boxId}-error`].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className={className}>
@@ -64,7 +64,7 @@ export function Checkbox({ label, hint, error, id, className = "", ...props }: C
           >
             {label}
           </label>
-          {hint && <FieldMessage id={`${boxId}-hint`}>{hint}</FieldMessage>}
+          {helperText && <FieldMessage id={`${boxId}-helper`}>{helperText}</FieldMessage>}
         </div>
       </div>
       {error && (
@@ -81,7 +81,7 @@ export function Checkbox({ label, hint, error, id, className = "", ...props }: C
 export interface ChoiceGroupProps {
   /** The question, like "Topics". Read out before the options. */
   legend: ReactNode;
-  hint?: ReactNode;
+  helperText?: ReactNode;
   /** What's wrong with the choice, like "Choose at least one topic". */
   error?: ReactNode;
   optional?: boolean;
@@ -90,18 +90,18 @@ export interface ChoiceGroupProps {
 }
 
 /** A question with several checkboxes. Put Checkbox items inside. */
-export function CheckboxGroup({ legend, hint, error, optional, children, className = "" }: ChoiceGroupProps) {
+export function CheckboxGroup({ legend, helperText, error, optional, children, className = "" }: ChoiceGroupProps) {
   const id = useId();
   return (
     <fieldset
-      aria-describedby={[hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined}
+      aria-describedby={[helperText && `${id}-helper`, error && `${id}-error`].filter(Boolean).join(" ") || undefined}
       className={`space-y-1.5 ${className}`}
     >
       <legend className="text-sm font-medium">
         {legend}
         {optional && <span className="font-normal text-muted-foreground"> (optional)</span>}
       </legend>
-      {hint && <FieldMessage id={`${id}-hint`}>{hint}</FieldMessage>}
+      {helperText && <FieldMessage id={`${id}-helper`}>{helperText}</FieldMessage>}
       <div className={`space-y-2 pt-1 ${error ? "border-l-2 border-error pl-3" : ""}`}>{children}</div>
       {error && (
         <FieldMessage id={`${id}-error`} tone="error">

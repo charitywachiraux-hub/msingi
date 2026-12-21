@@ -21,7 +21,7 @@ export interface RadioOption {
   value: string;
   label: ReactNode;
   /** A line of help under this option. */
-  hint?: ReactNode;
+  helperText?: ReactNode;
   disabled?: boolean;
 }
 
@@ -40,7 +40,7 @@ export interface RadioGroupProps extends Omit<ChoiceGroupProps, "children"> {
 
 export function RadioGroup({
   legend,
-  hint,
+  helperText,
   error,
   optional,
   name,
@@ -54,7 +54,7 @@ export function RadioGroup({
 }: RadioGroupProps) {
   const id = useId();
   const groupName = name ?? id;
-  const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
+  const describedBy = [helperText && `${id}-helper`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
 
   return (
     <fieldset aria-describedby={describedBy} disabled={disabled} className={`space-y-1.5 ${className}`}>
@@ -62,7 +62,7 @@ export function RadioGroup({
         {legend}
         {optional && <span className="font-normal text-muted-foreground"> (optional)</span>}
       </legend>
-      {hint && <FieldMessage id={`${id}-hint`}>{hint}</FieldMessage>}
+      {helperText && <FieldMessage id={`${id}-helper`}>{helperText}</FieldMessage>}
       <div className={`space-y-2 pt-1 ${error ? "border-l-2 border-error pl-3" : ""}`}>
         {options.map((o) => {
           const optionId = `${id}-${o.value}`;
@@ -77,7 +77,7 @@ export function RadioGroup({
                   value={o.value}
                   required={required}
                   disabled={o.disabled}
-                  aria-describedby={o.hint ? `${optionId}-hint` : undefined}
+                  aria-describedby={o.helperText ? `${optionId}-helper` : undefined}
                   {...(value !== undefined
                     ? { checked: value === o.value, onChange: () => onValueChange?.(o.value) }
                     : { defaultChecked: defaultValue === o.value, onChange: () => onValueChange?.(o.value) })}
@@ -96,7 +96,7 @@ export function RadioGroup({
                 >
                   {o.label}
                 </label>
-                {o.hint && <FieldMessage id={`${optionId}-hint`}>{o.hint}</FieldMessage>}
+                {o.helperText && <FieldMessage id={`${optionId}-helper`}>{o.helperText}</FieldMessage>}
               </div>
             </div>
           );

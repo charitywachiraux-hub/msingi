@@ -24,7 +24,7 @@ export interface SelectOption {
 
 export interface SelectProps extends Omit<ComponentPropsWithoutRef<"select">, "size" | "className" | "children"> {
   label: ReactNode;
-  hint?: ReactNode;
+  helperText?: ReactNode;
   error?: ReactNode;
   optional?: boolean;
   /** The options. Plain strings work when the label and value are the same. */
@@ -36,9 +36,9 @@ export interface SelectProps extends Omit<ComponentPropsWithoutRef<"select">, "s
   className?: string;
 }
 
-export function Select({ label, hint, error, optional, options, placeholder, size = "md", className, id, ...props }: SelectProps) {
+export function Select({ label, helperText, error, optional, options, placeholder, size = "md", className, id, ...props }: SelectProps) {
   return (
-    <Field label={label} hint={hint} error={error} optional={optional} id={id} className={className}>
+    <Field label={label} helperText={helperText} error={error} optional={optional} id={id} className={className}>
       {(control) => (
         <div className="relative">
           <select {...control} {...props} className={controlClasses(size, "cursor-pointer appearance-none pr-8")}>

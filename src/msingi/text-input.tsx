@@ -16,7 +16,7 @@ import { controlClasses, Field, type ControlSize } from "./field";
 
 interface FieldParts {
   label: ReactNode;
-  hint?: ReactNode;
+  helperText?: ReactNode;
   error?: ReactNode;
   optional?: boolean;
   /** Classes on the whole field, label included. */
@@ -28,9 +28,9 @@ export interface TextInputProps extends FieldParts, Omit<ComponentPropsWithoutRe
   size?: ControlSize;
 }
 
-export function TextInput({ label, hint, error, optional, className, size = "md", id, type = "text", ...props }: TextInputProps) {
+export function TextInput({ label, helperText, error, optional, className, size = "md", id, type = "text", ...props }: TextInputProps) {
   return (
-    <Field label={label} hint={hint} error={error} optional={optional} id={id} className={className}>
+    <Field label={label} helperText={helperText} error={error} optional={optional} id={id} className={className}>
       {(control) => <input type={type} {...control} {...props} className={controlClasses(size)} />}
     </Field>
   );
@@ -41,9 +41,9 @@ export interface TextareaProps extends FieldParts, Omit<ComponentPropsWithoutRef
   rows?: number;
 }
 
-export function Textarea({ label, hint, error, optional, className, id, rows = 4, ...props }: TextareaProps) {
+export function Textarea({ label, helperText, error, optional, className, id, rows = 4, ...props }: TextareaProps) {
   return (
-    <Field label={label} hint={hint} error={error} optional={optional} id={id} className={className}>
+    <Field label={label} helperText={helperText} error={error} optional={optional} id={id} className={className}>
       {(control) => (
         <textarea
           rows={rows}

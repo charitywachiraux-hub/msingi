@@ -186,3 +186,14 @@ What was decided, when and why, each pull request, and where AI did the work. Th
 - **Checkbox, Radio group, Switch:** Checkbox and Radio are the browser's own, drawn over, so keyboard and screen readers work as usual. Switch is a button with the switch role, for settings that apply at once. Groups are fieldsets with a legend.
 - **Select:** the browser's own select, styled closed. The open list stays the browser's, which phones and screen readers already get right.
 - **Alert:** info, warning, error. Errors are announced at once (`role="alert"`), the others politely.
+
+## 21 Dec 2026: The Anatomy rule
+
+Charity's rule, agreed in conversation: every component names its parts the way Figma component properties do, and that is the contract between design and code.
+
+- **The rule** lives on /docs/components: page order (design first, code last), the Anatomy section (live picture, parts table, Not included, Changing it), the shared part names and prop names. Added to her list: Error message, Indicator, Action, Media; plus States, Content, On phones, Keyboard, Figma, Status and Related on every page.
+- **How the picture works:** each component puts `data-part` on its parts in the HTML. The docs' Anatomy block finds them and numbers them on the live component, so the picture can't drift from the code.
+- **`hint` renamed to `helperText`** in all the form fields before they go live.
+- **Button:** new `iconStart` and `iconEnd`; icons are sized by the button (16px sm, 20px md), so callers don't pass sizes. Labels never wrap; cut off with "…".
+- **Chip:** new `iconStart` (14px).
+- **Landing pages** for Foundations, Components, Patterns, Themes, kept short (Charity: no long text nobody reads). Each sidebar group starts with Overview.

@@ -2,6 +2,10 @@
 
 Last updated 21 Dec 2026, after 1 to 7 and 13 to 19. Pick by number, for example "do 1 to 5".
 
+## The Anatomy rule (21 Dec 2026)
+
+Every component page follows the order and Anatomy section on /docs/components. Done so far: **Button, Chip**. Still to do: every other built component, one at a time, then every new one. Search's `emptyHint` prop still needs renaming when Search gets its Anatomy.
+
 ## Built (22)
 
 - Avatar, Chip, Empty state, Pagination, Toggle group, Tooltip and InfoTip: no known issues from the checks done when each was built.

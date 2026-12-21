@@ -35,7 +35,7 @@ export function EmailDemo() {
       <TextInput
         id="demo-email"
         label="Email"
-        hint="We'll send the receipt here."
+        helperText="We'll send the receipt here."
         type="email"
         autoComplete="email"
         value={email}
@@ -91,7 +91,7 @@ export function SwitchDemo() {
     <div className="w-full max-w-sm space-y-3">
       <Switch
         label="Email notifications"
-        hint="Get an email when someone shares an item with you."
+        helperText="Get an email when someone shares an item with you."
         checked={on}
         onCheckedChange={setOn}
       />

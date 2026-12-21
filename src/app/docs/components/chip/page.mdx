@@ -1,17 +1,23 @@
 import { Chip } from "@/msingi/chip";
 import { ChipGroup } from "@/msingi/chip-group";
 import ChipKindsDemo from "@/components/docs/examples/chip-kinds-demo";
+import ChipFilterDemo from "@/components/docs/examples/chip-filter-demo";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
+import SpecTable from "@/components/docs/spec-table";
+import Status from "@/components/docs/status";
+import { Anatomy } from "@/components/docs/anatomy";
 import { CodeBlock } from "@/components/docs/code-block";
-import ChipFilterDemo from "@/components/docs/examples/chip-filter-demo";
+import { ChartIcon, DocIcon, GroupIcon } from "@/msingi/icons";
 
 export const metadata = { title: "Chip" };
 
 # Chip
 
 A small, fully rounded label for a tag, a topic or a filter.
+
+<Status value="Stable" changed="21 Dec 2026" />
 
 <ComponentPreview code={`<Chip>Health</Chip>
 <Chip>Education</Chip>
@@ -20,6 +26,154 @@ A small, fully rounded label for a tag, a topic or a filter.
   <Chip>Education</Chip>
   <Chip>Finance</Chip>
 </ComponentPreview>
+
+## When to use it
+
+- **Use it** to tag an item, or as a filter that turns on and off.
+- **Use a [Button](/docs/components/button) instead** for an action.
+- **Use a [Toggle group](/docs/components/toggle-group) instead** when exactly one option must be on.
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { part: "container", name: "Container", required: true, size: "px-2.5, about 22px tall", prop: "selected, onClick", rule: "Fully rounded, so it never looks like a button." },
+    { part: "icon-start", name: "Icon (start)", required: false, size: "14px", prop: "iconStart", rule: "Only when every chip in the row has one." },
+    { part: "label", name: "Label", required: true, size: "text-xs 12px, medium", prop: "children", rule: "One or two words. Cut off with \"…\" if too long." },
+  ]}
+>
+  <Chip iconStart={<ChartIcon />}>Reports</Chip>
+</Anatomy>
+
+**Not included:** a remove (×) button. That comes with the Filter panel.
+
+**Changing it**
+
+- **With props:** the icon, and whether it's static, clickable or a filter.
+- **With the theme:** the accent colour of a selected chip.
+- **Never:** make a static chip look clickable, or take the fill off a selected chip. The fill is how people see it's on.
+
+## Variants
+
+A chip is **static** when it only shows a label. It's **interactive** with `onClick`, and a **filter** with `selected`. A selected chip uses the filled accent, like a filled button.
+
+<ComponentPreview
+  code={`<Chip>Static</Chip>
+<Chip onClick={() => {}}>Interactive</Chip>
+<Chip selected>Selected</Chip>
+<Chip selected={false}>Not selected</Chip>`}
+>
+  <ChipKindsDemo />
+</ComponentPreview>
+
+### With icons
+
+<ComponentPreview
+  code={`<Chip iconStart={<DocIcon />}>Reports</Chip>
+<Chip iconStart={<GroupIcon />}>Teams</Chip>
+<Chip iconStart={<ChartIcon />}>Charts</Chip>`}
+>
+  <Chip iconStart={<DocIcon />}>Reports</Chip>
+  <Chip iconStart={<GroupIcon />}>Teams</Chip>
+  <Chip iconStart={<ChartIcon />}>Charts</Chip>
+</ComponentPreview>
+
+### Chip group
+
+A labelled row of chips. It shows five, then "+N more" reveals five more at a time.
+
+<ComponentPreview
+  align="start"
+  code={`<ChipGroup
+  label="Topics"
+  items={["Health", "Education", "Finance", "Agriculture", "Housing",
+          "Roads", "Water", "Security", "Trade", "Energy", "Land", "Youth"]}
+/>`}
+>
+  <ChipGroup
+    label="Topics"
+    items={["Health", "Education", "Finance", "Agriculture", "Housing", "Roads", "Water", "Security", "Trade", "Energy", "Land", "Youth"]}
+  />
+</ComponentPreview>
+
+## States
+
+Click the chips to turn them on and off.
+
+<ComponentPreview
+  code={`const [on, setOn] = useState(["Health"]);
+const toggle = (o) =>
+  setOn((list) => (list.includes(o) ? list.filter((x) => x !== o) : [...list, o]));
+
+{options.map((o) => (
+  <Chip key={o} selected={on.includes(o)} onClick={() => toggle(o)}>
+    {o}
+  </Chip>
+))}`}
+>
+  <ChipFilterDemo />
+</ComponentPreview>
+
+<SpecTable
+  columns={["State", "Interactive", "Selected"]}
+  rows={[
+    ["Default", "page background, border", "accent background"],
+    ["Hover", "hover background, darker border", "accent-hover"],
+    ["Pressed", "pressed background", "accent-pressed"],
+    ["Focus", "focus ring, 2px", "focus ring, 2px"],
+  ]}
+/>
+
+A static chip has one state: muted background, no hover.
+
+## Content
+
+- **One or two words**, in sentence case: "Health", "Public works".
+- **Long labels** are cut off with "…". Give the chip a `title` with the full text.
+
+<ComponentPreview code={`<div className="w-48">
+  <Chip title="The Public Finance Management (Amendment) Bill">
+    The Public Finance Management (Amendment) Bill
+  </Chip>
+</div>`}>
+  <div className="w-48">
+    <Chip title="The Public Finance Management (Amendment) Bill">The Public Finance Management (Amendment) Bill</Chip>
+  </div>
+</ComponentPreview>
+
+## On phones
+
+- Chips wrap onto new lines. Use a chip group so a long list stays short.
+- Filter chips are about 22px tall, so give them 8px of space between, to keep taps apart.
+
+## Accessibility
+
+- A filter chip is a real `<button>` with `aria-pressed`, so screen readers say whether it's on.
+- A static chip is plain text, so it isn't announced as something to click.
+- Icons are hidden from screen readers; the label says it all.
+- Text and background pairs pass WCAG AA in light and dark mode.
+
+<SpecTable
+  columns={["Key", "What it does"]}
+  rows={[
+    ["Tab", "Moves to the next interactive chip. Static chips are skipped."],
+    ["Enter or Space", "Turns a filter chip on or off."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property", "Values", "Prop"]}
+  mono={[2]}
+  rows={[
+    ["Kind", "Static, Interactive, Filter", "onClick, selected"],
+    ["Selected", "true, false", "selected"],
+    ["Icon start", "on or off, and which icon", "iconStart"],
+    ["Label", "text", "children"],
+    ["State", "Default, Hover, Pressed, Focus", "built in"],
+  ]}
+/>
 
 ## Installation
 
@@ -37,77 +191,13 @@ For the chip group, also copy `chip-group.tsx`.
   title="tsx"
   code={`import { Chip } from "@/components/msingi/chip";
 
-export default function Example() {
-  return <Chip>Health</Chip>;
-}`}
+<Chip>Health</Chip>
+<Chip selected={on} onClick={() => setOn(!on)}>Health</Chip>`}
 />
 
-## Kinds
+### As a link
 
-A chip is **static** when it only shows a label. It becomes **interactive** when you give it `onClick`, and a **filter** when you give it `selected`. A selected chip uses the filled accent, like a filled button.
-
-<ComponentPreview
-  code={`<Chip>Static</Chip>
-<Chip onClick={() => {}}>Interactive</Chip>
-<Chip selected>Selected</Chip>
-<Chip selected={false}>Not selected</Chip>`}
->
-  <ChipKindsDemo />
-</ComponentPreview>
-
-## As a filter
-
-Click the chips to turn them on and off. Each one is a real button that tells screen readers whether it is on.
-
-<ComponentPreview
-  code={`const [on, setOn] = useState(["Health"]);
-const toggle = (o) =>
-  setOn((list) => (list.includes(o) ? list.filter((x) => x !== o) : [...list, o]));
-
-{options.map((o) => (
-  <Chip key={o} selected={on.includes(o)} onClick={() => toggle(o)}>
-    {o}
-  </Chip>
-))}`}
->
-  <ChipFilterDemo />
-</ComponentPreview>
-
-## Chip group
-
-A labelled row of chips. It shows five, then "+N more" reveals five more at a time, so long lists stay short.
-
-<ComponentPreview
-  align="start"
-  code={`<ChipGroup
-  label="Topics"
-  items={["Health", "Education", "Finance", "Agriculture", "Housing",
-          "Roads", "Water", "Security", "Trade", "Energy", "Land", "Youth"]}
-/>`}
->
-  <ChipGroup
-    label="Topics"
-    items={["Health", "Education", "Finance", "Agriculture", "Housing", "Roads", "Water", "Security", "Trade", "Energy", "Land", "Youth"]}
-  />
-</ComponentPreview>
-
-## Long labels
-
-A chip never grows wider than its container. A long label is cut off with "…", so give the chip a `title` with the full text.
-
-<ComponentPreview code={`<div className="w-48">
-  <Chip title="The Public Finance Management (Amendment) Bill">
-    The Public Finance Management (Amendment) Bill
-  </Chip>
-</div>`}>
-  <div className="w-48">
-    <Chip title="The Public Finance Management (Amendment) Bill">The Public Finance Management (Amendment) Bill</Chip>
-  </div>
-</ComponentPreview>
-
-## As a link
-
-For a chip that goes to another page, give your framework's own link the chip classes with `chipClasses()`.
+To go to another page, give your framework's own link `chipClasses()`.
 
 <CodeBlock
   title="tsx"
@@ -126,6 +216,7 @@ import { chipClasses } from "@/components/msingi/chip";
 <PropsTable
   rows={[
     ["children", "ReactNode", "", "The label."],
+    ["iconStart", "ReactNode", "", "An icon before the label. Sized for you."],
     ["onClick", "(event) => void", "", "Makes the chip a button."],
     ["selected", "boolean", "", "Makes the chip a filter that turns on and off."],
     ["className", "string", "", "Extra classes, added after Msingi's."],
@@ -143,16 +234,14 @@ import { chipClasses } from "@/components/msingi/chip";
   ]}
 />
 
-## Accessibility
-
-- A filter chip is a real `<button>` with `aria-pressed`, so screen readers say whether it is on or off.
-- A static chip is plain text, so it is not announced as something to click.
-- The keyboard focus ring is always visible.
-- Text and background pairs pass WCAG AA in light and dark mode.
-
 ## Do and don't
 
-- **Do** keep labels to one or two words.
 - **Do** use a chip group when there could be more than five chips.
+- **Do** keep icons all-or-nothing in a row.
 - **Don't** use a chip for a main action. Use a [Button](/docs/components/button).
 - **Don't** make a static chip look clickable.
+
+## Related
+
+- [Button](/docs/components/button): for actions.
+- [Toggle group](/docs/components/toggle-group): when exactly one option is on.

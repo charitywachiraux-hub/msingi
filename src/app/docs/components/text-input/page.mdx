@@ -12,11 +12,11 @@ export const metadata = { title: "Text input" };
 A labelled box to type into. Text input is one line, for short answers like a name or an email. Textarea is several lines, for notes.
 
 <ComponentPreview code={`<TextInput label="Full name" autoComplete="name" />
-<TextInput label="Phone" hint="Include the country code, like +254." type="tel" optional />
+<TextInput label="Phone" helperText="Include the country code, like +254." type="tel" optional />
 <Textarea label="Notes" optional />`}>
   <div className="w-full max-w-sm space-y-4">
     <TextInput label="Full name" autoComplete="name" />
-    <TextInput label="Phone" hint="Include the country code, like +254." type="tel" optional />
+    <TextInput label="Phone" helperText="Include the country code, like +254." type="tel" optional />
     <Textarea label="Notes" optional />
   </div>
 </ComponentPreview>
@@ -32,12 +32,12 @@ Copy these files into your project, for example into `components/msingi/`: `text
 ## States
 
 <ComponentPreview code={`<TextInput label="Default" />
-<TextInput label="With help" hint="Help stays under the label." />
+<TextInput label="With help" helperText="Help stays under the label." />
 <TextInput label="With an error" defaultValue="amina@" error="Enter a full email address, like name@example.com" />
 <TextInput label="Disabled" defaultValue="Can't change this" disabled />`}>
   <div className="w-full max-w-sm space-y-4">
     <TextInput label="Default" />
-    <TextInput label="With help" hint="Help stays under the label." />
+    <TextInput label="With help" helperText="Help stays under the label." />
     <TextInput label="With an error" defaultValue="amina@" error="Enter a full email address, like name@example.com" />
     <TextInput label="Disabled" defaultValue="Can't change this" disabled />
   </div>
@@ -51,7 +51,7 @@ Type part of an email and leave the field, or press the button with it empty.
 
 <ComponentPreview code={`<TextInput
   label="Email"
-  hint="We'll send the receipt here."
+  helperText="We'll send the receipt here."
   type="email"
   autoComplete="email"
   value={email}
@@ -90,7 +90,7 @@ Field gives any control the same label, help and error. It passes the props to t
   title="tsx"
   code={`import { Field, controlClasses } from "@/components/msingi/field";
 
-<Field label="Amount" hint="In Kenyan shillings." error={error}>
+<Field label="Amount" helperText="In Kenyan shillings." error={error}>
   {(control) => <input {...control} inputMode="decimal" className={controlClasses()} />}
 </Field>`}
 />
@@ -100,7 +100,7 @@ Field gives any control the same label, help and error. It passes the props to t
 <PropsTable
   rows={[
     ["label", "ReactNode", "", "What the field is, like \"Email\". Always shown."],
-    ["hint", "ReactNode", "", "Help under the label, like the format to use."],
+    ["helperText", "ReactNode", "", "Help under the label, like the format to use."],
     ["error", "ReactNode", "", "What's wrong and how to fix it. Turns the field red."],
     ["optional", "boolean", "false", "Adds \"(optional)\" after the label."],
     ["size", '"sm" | "md"', '"md"', "28px or 32px tall. Text input only."],

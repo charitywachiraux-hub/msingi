@@ -40,17 +40,17 @@ Each icon's name is its Figma name. In code, add `Icon` to the end: **Bin** is `
 
 ## Using an icon
 
-Icons take the colour of the text around them, so they match without any extra work. They are 20px by default, the grid they were drawn on. Use 16px inside small buttons and dense rows.
+Icons take the colour of the text around them, so they match without any extra work. They are 20px by default, the grid they were drawn on. Use 16px in dense rows. Inside a [Button](/docs/components/button), pass the icon to `iconStart` and the button sizes it.
 
-<ComponentPreview code={`<Button><DownloadIcon /> Download</Button>
-<Button variant="filled"><DownloadIcon /> Download</Button>
+<ComponentPreview code={`<Button iconStart={<DownloadIcon />}>Download</Button>
+<Button variant="filled" iconStart={<DownloadIcon />}>Download</Button>
 <Button variant="text" iconOnly aria-label="Delete"><BinIcon /></Button>
-<Button size="sm"><DownloadIcon size={16} /> Download</Button>`}>
+<Button size="sm" iconStart={<DownloadIcon />}>Download</Button>`}>
   <div className="flex flex-wrap items-center gap-3">
-    <Button><DownloadIcon /> Download</Button>
-    <Button variant="filled"><DownloadIcon /> Download</Button>
+    <Button iconStart={<DownloadIcon />}>Download</Button>
+    <Button variant="filled" iconStart={<DownloadIcon />}>Download</Button>
     <Button variant="text" iconOnly aria-label="Delete"><BinIcon /></Button>
-    <Button size="sm"><DownloadIcon size={16} /> Download</Button>
+    <Button size="sm" iconStart={<DownloadIcon />}>Download</Button>
   </div>
 </ComponentPreview>
 

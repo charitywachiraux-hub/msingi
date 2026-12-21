@@ -17,7 +17,7 @@ Pick one option from a list that's too long for radios, like a country or a cate
 />
 <Select
   label="Country"
-  hint="Where the item is based."
+  helperText="Where the item is based."
   defaultValue="ke"
   options={[
     { value: "ke", label: "Kenya" },
@@ -29,7 +29,7 @@ Pick one option from a list that's too long for radios, like a country or a cate
     <Select label="Category" placeholder="Choose a category" options={["Reports", "Meetings", "Budgets", "Projects"]} />
     <Select
       label="Country"
-      hint="Where the item is based."
+      helperText="Where the item is based."
       defaultValue="ke"
       options={[
         { value: "ke", label: "Kenya" },
@@ -82,7 +82,7 @@ Msingi styles the closed box, and leaves the open list to the browser. That's on
     ["label", "ReactNode", "", "What the choice is, like \"Category\"."],
     ["options", "(SelectOption | string)[]", "", "Strings, or { value, label, disabled }."],
     ["placeholder", "string", "", "A first, empty choice like \"Choose a category\"."],
-    ["hint", "ReactNode", "", "Help under the label."],
+    ["helperText", "ReactNode", "", "Help under the label."],
     ["error", "ReactNode", "", "What's wrong. Turns the box red."],
     ["optional", "boolean", "false", "Adds \"(optional)\" after the label."],
     ["size", '"sm" | "md"', '"md"', "28px or 32px tall."],

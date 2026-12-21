@@ -15,7 +15,7 @@ Pick exactly one from a few options that are worth seeing at once.
   defaultValue="monthly"
   options={[
     { value: "monthly", label: "Monthly" },
-    { value: "yearly", label: "Yearly", hint: "Two months free." },
+    { value: "yearly", label: "Yearly", helperText: "Two months free." },
     { value: "lifetime", label: "Lifetime", disabled: true },
   ]}
 />`}>
@@ -25,7 +25,7 @@ Pick exactly one from a few options that are worth seeing at once.
     defaultValue="monthly"
     options={[
       { value: "monthly", label: "Monthly" },
-      { value: "yearly", label: "Yearly", hint: "Two months free." },
+      { value: "yearly", label: "Yearly", helperText: "Two months free." },
       { value: "lifetime", label: "Lifetime", disabled: true },
     ]}
   />
@@ -85,12 +85,12 @@ const [plan, setPlan] = useState("monthly");
 <PropsTable
   rows={[
     ["legend", "ReactNode", "", "The question, like \"Billing\"."],
-    ["options", "RadioOption[]", "", "Each has value, label, and optional hint and disabled."],
+    ["options", "RadioOption[]", "", "Each has value, label, and optional helperText and disabled."],
     ["value", "string", "", "The chosen value, when you keep it in state."],
     ["defaultValue", "string", "", "The first choice, when you don't."],
     ["onValueChange", "(value: string) => void", "", "Called when the choice changes."],
     ["name", "string", "made for you", "The form field name."],
-    ["hint", "ReactNode", "", "Help under the question."],
+    ["helperText", "ReactNode", "", "Help under the question."],
     ["error", "ReactNode", "", "What's wrong with the choice."],
     ["optional / required / disabled", "boolean", "false", "For the whole group."],
   ]}

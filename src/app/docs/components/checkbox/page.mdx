@@ -11,17 +11,17 @@ export const metadata = { title: "Checkbox" };
 
 Tick one thing on or off, or pick any number from a short list.
 
-<ComponentPreview code={`<CheckboxGroup legend="Topics" hint="Choose as many as you like.">
+<ComponentPreview code={`<CheckboxGroup legend="Topics" helperText="Choose as many as you like.">
   <Checkbox label="Design" defaultChecked />
   <Checkbox label="Research" />
-  <Checkbox label="Writing" hint="Guides, release notes and help pages." />
+  <Checkbox label="Writing" helperText="Guides, release notes and help pages." />
   <Checkbox label="Archived topics" disabled />
 </CheckboxGroup>`}>
   <div className="w-full max-w-sm">
-  <CheckboxGroup legend="Topics" hint="Choose as many as you like.">
+  <CheckboxGroup legend="Topics" helperText="Choose as many as you like.">
     <Checkbox label="Design" defaultChecked />
     <Checkbox label="Research" />
-    <Checkbox label="Writing" hint="Guides, release notes and help pages." />
+    <Checkbox label="Writing" helperText="Guides, release notes and help pages." />
     <Checkbox label="Archived topics" disabled />
   </CheckboxGroup>
   </div>
@@ -81,13 +81,13 @@ Everything an `<input type="checkbox">` takes still works: `name`, `value`, `che
 <PropsTable
   rows={[
     ["label", "ReactNode", "", "What ticking it means. Clicking it ticks the box too."],
-    ["hint", "ReactNode", "", "A line of help under the label."],
+    ["helperText", "ReactNode", "", "A line of help under the label."],
     ["error", "ReactNode", "", "For a single box that must be ticked."],
     ["className", "string", "", "Spacing around it."],
   ]}
 />
 
-CheckboxGroup takes `legend`, `hint`, `error`, `optional`, `children` and `className`.
+CheckboxGroup takes `legend`, `helperText`, `error`, `optional`, `children` and `className`.
 
 ## Accessibility
 

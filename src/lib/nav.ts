@@ -20,6 +20,7 @@ export const docsNav: NavGroup[] = [
   {
     title: "Foundations",
     items: [
+      { title: "Overview", href: "/docs/foundations" },
       { title: "Colour", href: "/docs/foundations/colour" },
       { title: "Typography", href: "/docs/foundations/typography" },
       { title: "Spacing", href: "/docs/foundations/spacing" },
@@ -30,6 +31,7 @@ export const docsNav: NavGroup[] = [
   {
     title: "Components",
     items: [
+      { title: "Overview", href: "/docs/components" },
       { title: "Alert", href: "/docs/components/alert" },
       { title: "Avatar", href: "/docs/components/avatar" },
       { title: "Breadcrumbs", href: "/docs/components/breadcrumbs" },
@@ -54,11 +56,17 @@ export const docsNav: NavGroup[] = [
   },
   {
     title: "Patterns",
-    items: [{ title: "Layout", href: "/docs/patterns/layout" }],
+    items: [
+      { title: "Overview", href: "/docs/patterns" },
+      { title: "Layout", href: "/docs/patterns/layout" },
+    ],
   },
   {
     title: "Themes",
-    items: [{ title: "Bunge Hub", href: "/docs/themes/bunge-hub" }],
+    items: [
+      { title: "Overview", href: "/docs/themes" },
+      { title: "Bunge Hub", href: "/docs/themes/bunge-hub" },
+    ],
   },
   {
     title: "More",
@@ -69,5 +77,5 @@ export const docsNav: NavGroup[] = [
 export const headerNav: NavItem[] = [
   { title: "Docs", href: "/docs" },
   { title: "Components", href: "/docs/components" },
-  { title: "Themes", href: "/docs/themes/bunge-hub" },
+  { title: "Themes", href: "/docs/themes" },
 ];

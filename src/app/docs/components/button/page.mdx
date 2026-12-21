@@ -2,8 +2,11 @@ import { Button } from "@/msingi/button";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
+import SpecTable from "@/components/docs/spec-table";
+import Status from "@/components/docs/status";
+import { Anatomy } from "@/components/docs/anatomy";
 import { CodeBlock } from "@/components/docs/code-block";
-import { CopyIcon, DownloadIcon, BinIcon } from "@/msingi/icons";
+import { BinIcon, ChevronDownIcon, CopyIcon, DownloadIcon, PlusIcon } from "@/msingi/icons";
 
 export const metadata = { title: "Button" };
 
@@ -11,30 +14,44 @@ export const metadata = { title: "Button" };
 
 Starts an action, like saving, searching or opening a filter.
 
-<ComponentPreview code={`<Button variant="filled">Save changes</Button>`}>
-  <Button variant="filled">Save changes</Button>
+<Status value="Stable" changed="21 Dec 2026" />
+
+<ComponentPreview code={`<Button variant="filled" iconStart={<PlusIcon />}>Add item</Button>`}>
+  <Button variant="filled" iconStart={<PlusIcon />}>Add item</Button>
 </ComponentPreview>
 
-## Installation
+## When to use it
 
-Msingi is not a package to install. Copy this file into your project, for example into `components/msingi/button.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app, and your editor will suggest the right props as you type.
+- **Use it** to do something: save, send, delete, open a filter.
+- **Use a [Text link](/docs/components/text-link) instead** to go to another page.
+- **Use a [Toggle group](/docs/components/toggle-group) instead** to pick one of a few views.
 
-<ComponentSource name="button" />
+## Anatomy
 
-## Usage
+<Anatomy
+  parts={[
+    { part: "container", name: "Container", required: true, size: "h-7 28px (sm) · h-8 32px (md)", prop: "variant, size", rule: "One filled button per group." },
+    { part: "icon-start", name: "Icon (start)", required: false, size: "16px (sm) · 20px (md)", prop: "iconStart", rule: "Only when the icon makes the action quicker to find." },
+    { part: "label", name: "Label", required: true, size: "text-xs 12px (sm) · text-sm 14px (md)", prop: "children", rule: "A verb, in sentence case. Never wraps." },
+    { part: "icon-end", name: "Icon (end)", required: false, size: "16px (sm) · 20px (md)", prop: "iconEnd", rule: "Only for \"opens a menu\" (chevron) or \"goes on\" (arrow)." },
+  ]}
+>
+  <Button variant="outlined" iconStart={<DownloadIcon />} iconEnd={<ChevronDownIcon />}>Export</Button>
+</Anatomy>
 
-<CodeBlock
-  title="tsx"
-  code={`import { Button } from "@/components/msingi/button";
+**Icon only:** the icon is the whole button, square, with no label. Turn it on with `iconOnly`, and give it an `aria-label`.
 
-export default function Example() {
-  return <Button variant="filled">Save changes</Button>;
-}`}
-/>
+**Not included:** helper text (put any explanation next to the button) and a loading spinner (coming later).
+
+**Changing it**
+
+- **With props:** variant, size, icons, full width.
+- **With the theme:** the accent colour and the corner radius, for every button at once.
+- **Never:** remove the focus ring, or make a button shorter than 28px. People need to see and hit it.
 
 ## Variants
 
-**Filled** is the main action in a group. Use only one per group. **Outlined** is for secondary actions. **Text** is for quiet actions inside content.
+**Filled** is the main action in a group; use one per group. **Outlined** is for secondary actions. **Text** is for quiet actions inside content.
 
 <ComponentPreview
   code={`<Button variant="filled">Filled</Button>
@@ -46,43 +63,35 @@ export default function Example() {
   <Button variant="text">Text</Button>
 </ComponentPreview>
 
-## Sizes
+### Sizes
 
-**sm** is 28px tall, for dense rows. **md** is 32px tall, for toolbars and forms. Both sit on Msingi's 8px grid and use the 4px control radius.
-
-<ComponentPreview
-  code={`<Button size="sm">Small</Button>
-<Button size="md">Medium</Button>`}
->
-  <Button size="sm">Small</Button>
-  <Button size="md">Medium</Button>
-</ComponentPreview>
-
-## States
-
-Hover over these buttons, click and hold them, or press Tab to move the keyboard focus onto them. Every state uses a solid colour, never transparency.
+**sm** is 28px tall, for dense rows. **md** is 32px, for toolbars and forms.
 
 <ComponentPreview
-  code={`<Button variant="filled">Hover, press or Tab to me</Button>
-<Button variant="outlined">Hover, press or Tab to me</Button>`}
+  code={`<Button size="sm" iconStart={<DownloadIcon />}>Small</Button>
+<Button size="md" iconStart={<DownloadIcon />}>Medium</Button>`}
 >
-  <Button variant="filled">Hover, press or Tab to me</Button>
-  <Button variant="outlined">Hover, press or Tab to me</Button>
+  <Button size="sm" iconStart={<DownloadIcon />}>Small</Button>
+  <Button size="md" iconStart={<DownloadIcon />}>Medium</Button>
 </ComponentPreview>
 
-## Disabled
+### Icons
 
 <ComponentPreview
-  code={`<Button variant="filled" disabled>Filled</Button>
-<Button variant="outlined" disabled>Outlined</Button>
-<Button variant="text" disabled>Text</Button>`}
+  code={`<Button iconStart={<DownloadIcon />}>Download</Button>
+<Button iconEnd={<ChevronDownIcon />}>More</Button>
+<Button variant="outlined" iconOnly aria-label="Copy link"><CopyIcon /></Button>
+<Button variant="text" iconOnly aria-label="Delete"><BinIcon /></Button>`}
 >
-  <Button variant="filled" disabled>Filled</Button>
-  <Button variant="outlined" disabled>Outlined</Button>
-  <Button variant="text" disabled>Text</Button>
+  <Button iconStart={<DownloadIcon />}>Download</Button>
+  <Button iconEnd={<ChevronDownIcon />}>More</Button>
+  <Button variant="outlined" iconOnly aria-label="Copy link"><CopyIcon /></Button>
+  <Button variant="text" iconOnly aria-label="Delete"><BinIcon /></Button>
 </ComponentPreview>
 
-## Full width
+Icons are sized by the button, so any icon set fits. An icon-only button needs a [Tooltip](/docs/components/tooltip) so sighted people can see its name.
+
+### Full width
 
 <ComponentPreview code={`<Button variant="filled" fullWidth>Continue</Button>`}>
   <div className="w-full max-w-xs">
@@ -90,27 +99,94 @@ Hover over these buttons, click and hold them, or press Tab to move the keyboard
   </div>
 </ComponentPreview>
 
-## Icon only
+## States
 
-For a button that holds only an icon, pass `iconOnly`. It becomes square: 32px, or 28px with `size="sm"`. It has no visible words, so always give it an `aria-label`, and add a [Tooltip](/docs/components/tooltip) so sighted people can see the name too.
+Hover, press and hold, or press Tab to try them.
 
-<ComponentPreview code={`<Button variant="outlined" iconOnly aria-label="Copy link">
-  <CopyIcon />
-</Button>
-<Button variant="text" iconOnly aria-label="Delete">
-  <BinIcon />
-</Button>
-<Button variant="text" size="sm" iconOnly aria-label="Download PDF">
-  <DownloadIcon size={16} />
-</Button>`}>
-  <Button variant="outlined" iconOnly aria-label="Copy link"><CopyIcon /></Button>
-  <Button variant="text" iconOnly aria-label="Delete"><BinIcon /></Button>
-  <Button variant="text" size="sm" iconOnly aria-label="Download PDF"><DownloadIcon size={16} /></Button>
+<ComponentPreview
+  code={`<Button variant="filled">Filled</Button>
+<Button variant="outlined">Outlined</Button>
+<Button variant="filled" disabled>Disabled</Button>`}
+>
+  <Button variant="filled">Filled</Button>
+  <Button variant="outlined">Outlined</Button>
+  <Button variant="filled" disabled>Disabled</Button>
 </ComponentPreview>
 
-## As a link
+<SpecTable
+  columns={["State", "Filled", "Outlined and text"]}
+  rows={[
+    ["Default", "accent background", "page background, border (outlined)"],
+    ["Hover", "accent-hover", "hover background, darker border"],
+    ["Pressed", "accent-pressed", "pressed background"],
+    ["Focus", "focus ring, 2px", "focus ring, 2px"],
+    ["Disabled", "muted background, grey text", "grey text"],
+  ]}
+/>
 
-For navigation that should look like a button, give your framework's own link the same classes with `buttonClasses()`. That keeps Msingi free of any one framework.
+Every state is a solid colour, never see-through, so it looks the same on any surface.
+
+## Content
+
+- **Start with a verb:** "Save changes", not "OK" or "Changes".
+- **Sentence case:** "Add item", not "Add Item" or "ADD ITEM". Capitals are harder to read.
+- **Keep it short:** one to three words. A label never wraps; if it's too long for the space, it's cut off with "…".
+
+## On phones
+
+- Buttons keep their height. Both sizes pass the WCAG 2.2 minimum target of 24px.
+- Use `fullWidth` for the main action at the bottom of a form, so it's easy to reach with a thumb.
+
+## Accessibility
+
+- It's a real `<button>`, so it works with a keyboard and screen readers.
+- Icons beside a label are hidden from screen readers; the label says it all.
+- An icon-only button needs an `aria-label`.
+- Every text and background pair passes WCAG AA in light and dark mode.
+
+<SpecTable
+  columns={["Key", "What it does"]}
+  rows={[
+    ["Tab", "Moves focus to the button."],
+    ["Enter or Space", "Presses it."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property", "Values", "Prop"]}
+  mono={[2]}
+  rows={[
+    ["Variant", "Filled, Outlined, Text", "variant"],
+    ["Size", "sm, md", "size"],
+    ["Icon start", "on or off, and which icon", "iconStart"],
+    ["Icon end", "on or off, and which icon", "iconEnd"],
+    ["Icon only", "true, false", "iconOnly"],
+    ["Label", "text", "children"],
+    ["State", "Default, Hover, Pressed, Focus, Disabled", "built in; disabled"],
+  ]}
+/>
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/button.tsx`. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="button" />
+
+## Usage
+
+<CodeBlock
+  title="tsx"
+  code={`import { Button } from "@/components/msingi/button";
+import { PlusIcon } from "@/components/msingi/icons";
+
+<Button variant="filled" iconStart={<PlusIcon />}>Add item</Button>`}
+/>
+
+### As a link
+
+To go to another page with the look of a button, give your framework's own link `buttonClasses()`.
 
 <CodeBlock
   title="tsx"
@@ -128,26 +204,27 @@ import { buttonClasses } from "@/components/msingi/button";
   rows={[
     ["variant", '"filled" | "outlined" | "text"', '"outlined"', "How much attention the action gets."],
     ["size", '"sm" | "md"', '"md"', "28px or 32px tall."],
+    ["iconStart", "ReactNode", "", "An icon before the label. Sized for you."],
+    ["iconEnd", "ReactNode", "", "An icon after the label, like a chevron."],
+    ["iconOnly", "boolean", "false", "Square, holding only an icon. Needs an aria-label."],
     ["fullWidth", "boolean", "false", "Stretches to the width of its container."],
-    ["iconOnly", "boolean", "false", "Makes it square, for a button holding only an icon. Needs an aria-label."],
-    ["disabled", "boolean", "false", "Turns the button off and greys it out."],
+    ["disabled", "boolean", "false", "Turns it off and greys it out."],
     ["type", '"button" | "submit" | "reset"', '"button"', "Set to submit inside a form."],
     ["className", "string", "", "Extra classes, added after Msingi's."],
   ]}
 />
 
-All other props, like `onClick`, go straight to the `<button>`.
-
-## Accessibility
-
-- It renders a real `<button>`, so it works with a keyboard and screen readers out of the box.
-- The keyboard focus ring is always visible.
-- Every text and background pair passes WCAG AA, in light and dark mode.
-- If a button only has an icon, give it an `aria-label`.
+Any other prop, like `onClick`, goes to the `<button>`.
 
 ## Do and don't
 
 - **Do** use one filled button per group, for the main action.
-- **Do** write the label as a verb: "Save changes", not "OK".
-- **Don't** use a button to go to another page. Use a link with `buttonClasses()`.
+- **Do** put the main action last in a row, where people finish reading.
 - **Don't** put two filled buttons side by side.
+- **Don't** disable a submit button until the form is right; let people press it and show what's missing.
+
+## Related
+
+- [Text link](/docs/components/text-link): to go somewhere.
+- [Toggle group](/docs/components/toggle-group): to pick one of a few options.
+- [Chip](/docs/components/chip): for filters.

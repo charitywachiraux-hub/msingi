@@ -30,7 +30,7 @@ export interface FieldProps {
   /** What the field is, like "Email". Always shown. */
   label: ReactNode;
   /** Help that stays under the label, like the format to use. */
-  hint?: ReactNode;
+  helperText?: ReactNode;
   /** What's wrong and how to fix it. Shows in place of nothing, under the control. */
   error?: ReactNode;
   /** Adds "(optional)" after the label. Mark the few optional fields, not the many required ones. */
@@ -41,12 +41,12 @@ export interface FieldProps {
   className?: string;
 }
 
-export function Field({ label, hint, error, optional, id, children, className = "" }: FieldProps) {
+export function Field({ label, helperText, error, optional, id, children, className = "" }: FieldProps) {
   const made = useId();
   const controlId = id ?? made;
-  const hintId = `${controlId}-hint`;
+  const helperId = `${controlId}-helper`;
   const errorId = `${controlId}-error`;
-  const describedBy = [hint && hintId, error && errorId].filter(Boolean).join(" ") || undefined;
+  const describedBy = [helperText && helperId, error && errorId].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className={`space-y-1.5 ${className}`}>
@@ -54,7 +54,7 @@ export function Field({ label, hint, error, optional, id, children, className = 
         {label}
         {optional && <span className="font-normal text-muted-foreground"> (optional)</span>}
       </label>
-      {hint && <FieldMessage id={hintId}>{hint}</FieldMessage>}
+      {helperText && <FieldMessage id={helperId}>{helperText}</FieldMessage>}
       {children({ id: controlId, "aria-describedby": describedBy, "aria-invalid": error ? true : undefined })}
       {error && (
         <FieldMessage id={errorId} tone="error">
@@ -67,12 +67,12 @@ export function Field({ label, hint, error, optional, id, children, className = 
 
 export interface FieldMessageProps {
   id?: string;
-  /** "hint" is grey help; "error" is red, with an icon so it doesn't rely on colour. */
-  tone?: "hint" | "error";
+  /** "helper" is grey help; "error" is red, with an icon so it doesn't rely on colour. */
+  tone?: "helper" | "error";
   children: ReactNode;
 }
 
-export function FieldMessage({ id, tone = "hint", children }: FieldMessageProps) {
+export function FieldMessage({ id, tone = "helper", children }: FieldMessageProps) {
   if (tone === "error") {
     return (
       <p id={id} className="flex gap-1.5 text-sm text-error">
