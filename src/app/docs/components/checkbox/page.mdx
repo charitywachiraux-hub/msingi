@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -10,6 +13,8 @@ export const metadata = { title: "Checkbox" };
 # Checkbox
 
 Tick one thing on or off, or pick any number from a short list.
+
+<Status value="New" changed="21 Dec 2026" />
 
 <ComponentPreview code={`<CheckboxGroup legend="Topics" helperText="Choose as many as you like.">
   <Checkbox label="Design" defaultChecked />
@@ -27,11 +32,32 @@ Tick one thing on or off, or pick any number from a short list.
   </div>
 </ComponentPreview>
 
-## Installation
+## When to use it
 
-Copy `checkbox.tsx` and `field.tsx` into your project, for example into `components/msingi/`, with `icons.tsx` next to them. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+- **Use it** to pick any number of options from a short list, or to agree to something.
+- **Use a [Radio group](/docs/components/radio) instead** when only one answer is allowed.
+- **Use a [Switch](/docs/components/switch) instead** for a setting that takes effect straight away.
 
-<ComponentSource name="checkbox" />
+## Anatomy
+
+<Anatomy
+  parts={[
+    { part: "indicator", name: "Indicator", required: true, size: "16px box, 4px corners", prop: "checked, defaultChecked", rule: "The tick is drawn in, not just a colour change.", marker: "left" },
+    { part: "label", name: "Label", required: true, size: "text-sm 14px", prop: "label", rule: "Says what's on when it's ticked.", marker: "right" },
+    { part: "helper-text", name: "Helper text", required: false, size: "text-sm 14px", prop: "helperText", rule: "Only when the label needs more.", marker: "right" },
+    { part: "error-message", name: "Error message", required: false, size: "text-sm 14px, with a 16px icon", prop: "error", rule: "For a box that must be ticked, like terms.", marker: "right" },
+  ]}
+>
+  <Checkbox label="Email me updates" helperText="About once a month." defaultChecked error="Tick the box to continue" />
+</Anatomy>
+
+**Not included:** a "partly ticked" state for a parent of several boxes. It's coming with Table.
+
+**Changing it**
+
+- **With props:** label, help, error, checked, and anything an `<input>` takes.
+- **With the theme:** the accent colour of a ticked box.
+- **Never:** remove the tick, or make only the box clickable. The whole label is clickable for people who find small targets hard to hit.
 
 ## Errors
 
@@ -62,6 +88,50 @@ A single box that must be ticked shows its own error. Press Continue without tic
   <TermsDemo />
 </ComponentPreview>
 
+## Content
+
+- **Labels say what's on:** "Email me updates", not "Don't email me".
+- **In a group,** the legend asks the question ("Topics") and each label answers it.
+
+## On phones
+
+- The whole label is a tap target, not just the 16px box.
+- Leave at least 8px between options, so taps don't land on the wrong one.
+
+## Accessibility
+
+- It's the browser's own checkbox, drawn to match, so Space ticks it and screen readers say "checked" or "not checked".
+- A group is a fieldset, so screen readers read the question ("Topics") before each option.
+- The tick is drawn in, not just a colour change, and the box's border is dark enough to see (3:1).
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves to the next checkbox."],
+    ["Space","Ticks or unticks it."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Checked","true, false","checked"],
+    ["Label","text","label"],
+    ["Helper text","on or off, and text","helperText"],
+    ["Error","on or off, and text","error"],
+    ["State","Default, Hover, Focus, Disabled","built in; disabled"],
+  ]}
+/>
+
+## Installation
+
+Copy `checkbox.tsx` and `field.tsx` into your project, for example into `components/msingi/`, with `icons.tsx` next to them. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="checkbox" />
+
 ## Usage
 
 Everything an `<input type="checkbox">` takes still works: `name`, `value`, `checked`, `onChange`, `required` and so on.
@@ -89,14 +159,13 @@ Everything an `<input type="checkbox">` takes still works: `name`, `value`, `che
 
 CheckboxGroup takes `legend`, `helperText`, `error`, `optional`, `children` and `className`.
 
-## Accessibility
-
-- It's the browser's own checkbox, drawn to match, so Space ticks it and screen readers say "checked" or "not checked".
-- A group is a fieldset, so screen readers read the question ("Topics") before each option.
-- The tick is drawn in, not just a colour change, and the box's border is dark enough to see (3:1).
-
 ## Do and don't
 
 - **Do** write labels that say what's on when it's ticked: "Email me updates", not "No emails".
 - **Do** use a [Switch](/docs/components/switch) for a setting that takes effect straight away.
 - **Don't** use checkboxes when only one answer is allowed. That's a [Radio group](/docs/components/radio).
+
+## Related
+
+- [Radio group](/docs/components/radio): pick exactly one.
+- [Switch](/docs/components/switch): a setting that applies at once.

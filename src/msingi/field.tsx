@@ -11,6 +11,12 @@
  *   and radios, which use a fieldset instead of a label.
  * - controlClasses: the border, size and states of a text-like control.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Label (label): required. label. Add optional for "(optional)".
+ * 2. Helper text (helper-text): optional. helperText. Help that stays.
+ * 3. Container (container): the box itself. Always shown. size.
+ * 4. Error message (error-message): optional. error. Shows only when something is wrong.
+ *
  * Plain React, no framework imports. Needs icons.tsx next to it.
  */
 
@@ -22,6 +28,7 @@ export type ControlSize = "sm" | "md";
 /** The props a control needs to be tied to its label, help and error. */
 export interface ControlProps {
   id: string;
+  "data-part": "container";
   "aria-describedby"?: string;
   "aria-invalid"?: true;
 }
@@ -50,12 +57,12 @@ export function Field({ label, helperText, error, optional, id, children, classN
 
   return (
     <div className={`space-y-1.5 ${className}`}>
-      <label htmlFor={controlId} className="block text-sm font-medium">
+      <label htmlFor={controlId} data-part="label" className="block text-sm font-medium">
         {label}
         {optional && <span className="font-normal text-muted-foreground"> (optional)</span>}
       </label>
       {helperText && <FieldMessage id={helperId}>{helperText}</FieldMessage>}
-      {children({ id: controlId, "aria-describedby": describedBy, "aria-invalid": error ? true : undefined })}
+      {children({ id: controlId, "data-part": "container", "aria-describedby": describedBy, "aria-invalid": error ? true : undefined })}
       {error && (
         <FieldMessage id={errorId} tone="error">
           {error}
@@ -75,14 +82,14 @@ export interface FieldMessageProps {
 export function FieldMessage({ id, tone = "helper", children }: FieldMessageProps) {
   if (tone === "error") {
     return (
-      <p id={id} className="flex gap-1.5 text-sm text-error">
+      <p id={id} data-part="error-message" className="flex gap-1.5 text-sm text-error">
         <RedInfoIcon size={16} className="mt-0.5 shrink-0" />
         <span>{children}</span>
       </p>
     );
   }
   return (
-    <p id={id} className="text-sm text-muted-foreground">
+    <p id={id} data-part="helper-text" className="text-sm text-muted-foreground">
       {children}
     </p>
   );

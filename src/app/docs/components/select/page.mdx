@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -9,6 +12,8 @@ export const metadata = { title: "Select" };
 # Select
 
 Pick one option from a list that's too long for radios, like a country or a category.
+
+<Status value="New" changed="21 Dec 2026" />
 
 <ComponentPreview code={`<Select
   label="Category"
@@ -40,11 +45,34 @@ Pick one option from a list that's too long for radios, like a country or a cate
   </div>
 </ComponentPreview>
 
-## Installation
+## When to use it
 
-Copy `select.tsx` and `field.tsx` into your project, for example into `components/msingi/`, with `icons.tsx` next to them. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+- **Use it** to pick one option from a list of about seven or more, like a country.
+- **Use a [Radio group](/docs/components/radio) instead** for up to six options, so people see them all.
+- **Use a [Checkbox](/docs/components/checkbox) instead** for yes or no.
 
-<ComponentSource name="select" />
+## Anatomy
+
+<Anatomy
+  markers="left"
+  parts={[
+    { part: "label", name: "Label", required: true, size: "text-sm 14px, medium", prop: "label, optional", rule: "Always shown." },
+    { part: "helper-text", name: "Helper text", required: false, size: "text-sm 14px", prop: "helperText", rule: "Only when the choice needs explaining." },
+    { part: "container", name: "Container", required: true, size: "h-7 28px (sm) · h-8 32px (md)", prop: "size, disabled", rule: "Shows the chosen option, or the placeholder." },
+    { part: "icon-end", name: "Icon (end)", required: true, size: "16px", prop: "always shown", rule: "The ▾ says it opens a list. Never remove it.", marker: "right" },
+    { part: "error-message", name: "Error message", required: false, size: "text-sm 14px, with a 16px icon", prop: "error", rule: "Says what to choose." },
+  ]}
+>
+  <Select label="Category" helperText="Where the item is filed." placeholder="Choose a category" options={["Reports"]} error="Choose a category" />
+</Anatomy>
+
+**Not included:** search inside the list, and choosing more than one. That will be a separate component.
+
+**Changing it**
+
+- **With props:** label, help, error, options, placeholder and size.
+- **With the theme:** the border, error colour and radius.
+- **Never:** replace the open list with a hand-made one. The browser's own list already works with phones and screen readers.
 
 ## States
 
@@ -59,6 +87,53 @@ Copy `select.tsx` and `field.tsx` into your project, for example into `component
 ## Why the browser's own select
 
 Msingi styles the closed box, and leaves the open list to the browser. That's on purpose: the browser already gets the keyboard, screen readers and phones right (on a phone it opens the phone's own picker), which a hand-made list rarely does. When you need search or more than one choice, that's a different component, coming later.
+
+## Content
+
+- **Placeholder:** "Choose a …", so it's clear nothing is chosen yet.
+- **Options:** in an order people expect, A to Z or most used first. Short, and in sentence case.
+
+## On phones
+
+- On a phone it opens the phone's own picker, which is easier to use with a thumb.
+- Text is 16px on phones, so iPhones don't zoom in.
+
+## Accessibility
+
+- The label, help and error are tied to the select, like [Text input](/docs/components/text-input).
+- The keyboard works as in any select: arrows move through options, typing a letter jumps to it.
+- The arrow is decoration and hidden from screen readers.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves to the select."],
+    ["Space or Enter","Opens the list."],
+    ["Up and Down arrows","Move through the options."],
+    ["A letter","Jumps to the first option starting with it."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Size","sm, md","size"],
+    ["Label","text","label"],
+    ["Placeholder","on or off, and text","placeholder"],
+    ["Helper text","on or off, and text","helperText"],
+    ["Error","on or off, and text","error"],
+    ["State","Default, Hover, Focus, Error, Disabled","built in; error, disabled"],
+  ]}
+/>
+
+## Installation
+
+Copy `select.tsx` and `field.tsx` into your project, for example into `components/msingi/`, with `icons.tsx` next to them. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="select" />
 
 ## Usage
 
@@ -92,14 +167,13 @@ Msingi styles the closed box, and leaves the open list to the browser. That's on
 
 Any other prop goes to the `<select>`: `name`, `value`, `onChange`, `required` and so on.
 
-## Accessibility
-
-- The label, help and error are tied to the select, like [Text input](/docs/components/text-input).
-- The keyboard works as in any select: arrows move through options, typing a letter jumps to it.
-- The arrow is decoration and hidden from screen readers.
-
 ## Do and don't
 
 - **Do** use a [Radio group](/docs/components/radio) for up to about six options, so people see them all at once.
 - **Do** put the options in an order people expect: A to Z, or most used first.
 - **Don't** use a select for yes or no. That's a [Checkbox](/docs/components/checkbox).
+
+## Related
+
+- [Radio group](/docs/components/radio): for a few options.
+- [Text input](/docs/components/text-input): when the answer isn't from a list.

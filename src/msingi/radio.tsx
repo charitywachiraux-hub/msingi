@@ -10,6 +10,13 @@
  * move between options. The question is a fieldset legend, so screen readers
  * read it before each option.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Label (label): the question, as the legend. Required. legend.
+ * 2. Helper text (helper-text): optional. helperText, for the group or one option.
+ * 3. Indicator (indicator): the circle and its dot. Always shown.
+ * 4. Error message (error-message): optional. error.
+ * Each option also has its own label (option-label).
+ *
  * Plain React, no framework imports. Needs checkbox.tsx, field.tsx and icons.tsx next to it.
  */
 
@@ -58,7 +65,7 @@ export function RadioGroup({
 
   return (
     <fieldset aria-describedby={describedBy} disabled={disabled} className={`space-y-1.5 ${className}`}>
-      <legend className="text-sm font-medium">
+      <legend data-part="label" className="text-sm font-medium">
         {legend}
         {optional && <span className="font-normal text-muted-foreground"> (optional)</span>}
       </legend>
@@ -78,6 +85,7 @@ export function RadioGroup({
                   required={required}
                   disabled={o.disabled}
                   aria-describedby={o.helperText ? `${optionId}-helper` : undefined}
+                  data-part="indicator"
                   {...(value !== undefined
                     ? { checked: value === o.value, onChange: () => onValueChange?.(o.value) }
                     : { defaultChecked: defaultValue === o.value, onChange: () => onValueChange?.(o.value) })}
@@ -92,6 +100,7 @@ export function RadioGroup({
               <div className="min-w-0">
                 <label
                   htmlFor={optionId}
+                  data-part="option-label"
                   className={`text-sm ${off ? "cursor-not-allowed text-muted-foreground" : "cursor-pointer"}`}
                 >
                   {o.label}

@@ -8,6 +8,11 @@
  * It's a button with role="switch", so screen readers say "on" or "off",
  * and Space or Enter flips it. The label sits beside it and can be clicked too.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Indicator (indicator): the track and its knob. Always shown. checked.
+ * 2. Label (label): required. label. Names the setting.
+ * 3. Helper text (helper-text): optional. helperText. What turning it on does.
+ *
  * Plain React, no framework imports. Needs field.tsx and icons.tsx next to it.
  */
 
@@ -48,6 +53,7 @@ export function Switch({
       type="button"
       role="switch"
       id={id}
+      data-part="indicator"
       aria-checked={on}
       aria-describedby={helperText ? `${id}-helper` : undefined}
       disabled={disabled}
@@ -77,6 +83,7 @@ export function Switch({
       <div className="min-w-0">
         <label
           htmlFor={id}
+          data-part="label"
           className={`text-sm ${disabled ? "cursor-not-allowed text-muted-foreground" : "cursor-pointer"}`}
         >
           {label}

@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -11,6 +14,8 @@ export const metadata = { title: "Switch" };
 
 Turn a setting on or off, and it takes effect straight away.
 
+<Status value="New" changed="21 Dec 2026" />
+
 <ComponentPreview code={`<Switch
   label="Email notifications"
   helperText="Get an email when someone shares an item with you."
@@ -20,11 +25,30 @@ Turn a setting on or off, and it takes effect straight away.
   <SwitchDemo />
 </ComponentPreview>
 
-## Installation
+## When to use it
 
-Copy `switch.tsx` into your project, for example into `components/msingi/switch.tsx`, with `field.tsx` and `icons.tsx` next to it. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+- **Use it** for a setting that takes effect the moment it's flipped, like notifications.
+- **Use a [Checkbox](/docs/components/checkbox) instead** in a form that's only saved when it's sent.
 
-<ComponentSource name="switch" />
+## Anatomy
+
+<Anatomy
+  parts={[
+    { part: "indicator", name: "Indicator", required: true, size: "32 × 18px track, 12px knob", prop: "checked, defaultChecked", rule: "On and off differ in knob position and fill, not only colour.", marker: "left" },
+    { part: "label", name: "Label", required: true, size: "text-sm 14px", prop: "label, labelFirst", rule: "Names the setting, not the action.", marker: "right" },
+    { part: "helper-text", name: "Helper text", required: false, size: "text-sm 14px", prop: "helperText", rule: "What turning it on does.", marker: "right" },
+  ]}
+>
+  <Switch label="Email notifications" helperText="When an item is shared." defaultChecked />
+</Anatomy>
+
+**Not included:** "On" and "Off" written inside the track. Screen readers already say it, and the knob shows it.
+
+**Changing it**
+
+- **With props:** label, help, on or off, and which side the label sits.
+- **With the theme:** the accent colour of the track when on.
+- **Never:** use it in a form with a Submit button. A switch promises the change happens now.
 
 ## In a settings list
 
@@ -42,10 +66,49 @@ With `labelFirst`, the label sits on the left and the switch on the right, as ph
   </div>
 </ComponentPreview>
 
-## Switch or checkbox?
+## Content
 
-- **Switch:** the change happens as soon as it's flipped, like a light switch. No Save button.
-- **[Checkbox](/docs/components/checkbox):** the choice only counts once a form is sent.
+- **Name the setting:** "Email notifications", not "Turn on emails".
+- **Helper text** says what changes, in a few words.
+
+## On phones
+
+- With `labelFirst`, the switch sits on the right, as phone settings do.
+- The label is a tap target too.
+
+## Accessibility
+
+- It's a button with the switch role, so screen readers say "on" or "off", and Space or Enter flips it.
+- The label is tied to it, so clicking the label flips it too.
+- On and off differ in where the knob sits and in fill, not just colour. The knob slides, unless people ask their device for less motion.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves to the switch."],
+    ["Space or Enter","Flips it."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["On","true, false","checked"],
+    ["Label","text","label"],
+    ["Label first","true, false","labelFirst"],
+    ["Helper text","on or off, and text","helperText"],
+    ["State","Default, Hover, Focus, Disabled","built in; disabled"],
+  ]}
+/>
+
+## Installation
+
+Copy `switch.tsx` into your project, for example into `components/msingi/switch.tsx`, with `field.tsx` and `icons.tsx` next to it. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="switch" />
 
 ## Usage
 
@@ -73,14 +136,12 @@ const [on, setOn] = useState(true);
   ]}
 />
 
-## Accessibility
-
-- It's a button with the switch role, so screen readers say "on" or "off", and Space or Enter flips it.
-- The label is tied to it, so clicking the label flips it too.
-- On and off differ in where the knob sits and in fill, not just colour. The knob slides, unless people ask their device for less motion.
-
 ## Do and don't
 
 - **Do** name the setting, not the action: "Email notifications", not "Turn on emails".
 - **Do** save the change straight away, and say if it fails.
 - **Don't** put a switch in a form with a Submit button; use a checkbox there.
+
+## Related
+
+- [Checkbox](/docs/components/checkbox): a choice saved with a form.

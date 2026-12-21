@@ -10,6 +10,13 @@
  * (Space to tick) and screen readers work as people expect. The whole label
  * can be clicked, not just the box.
  *
+ * Anatomy (each part carries data-part, in this order)
+ * 1. Indicator (indicator): the box and its tick. Always shown. checked.
+ * 2. Label (label): required. label. Says what ticking it means.
+ * 3. Helper text (helper-text): optional. helperText.
+ * 4. Error message (error-message): optional. error.
+ * In a group, the question is the group's Label (legend).
+ *
  * Plain React, no framework imports. Needs field.tsx and icons.tsx next to it.
  */
 
@@ -45,6 +52,7 @@ export function Checkbox({ label, helperText, error, id, className = "", ...prop
             id={boxId}
             aria-describedby={describedBy}
             aria-invalid={error ? true : undefined}
+            data-part="indicator"
             className={`${choiceBase} rounded-[3px]`}
             {...props}
           />
@@ -60,6 +68,7 @@ export function Checkbox({ label, helperText, error, id, className = "", ...prop
         <div className="min-w-0">
           <label
             htmlFor={boxId}
+            data-part="label"
             className={`text-sm ${props.disabled ? "cursor-not-allowed text-muted-foreground" : "cursor-pointer"}`}
           >
             {label}
@@ -97,7 +106,7 @@ export function CheckboxGroup({ legend, helperText, error, optional, children, c
       aria-describedby={[helperText && `${id}-helper`, error && `${id}-error`].filter(Boolean).join(" ") || undefined}
       className={`space-y-1.5 ${className}`}
     >
-      <legend className="text-sm font-medium">
+      <legend data-part="label" className="text-sm font-medium">
         {legend}
         {optional && <span className="font-normal text-muted-foreground"> (optional)</span>}
       </legend>

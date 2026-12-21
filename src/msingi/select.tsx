@@ -9,6 +9,9 @@
  *
  * Comes with its label, optional help text and an error message (see field.tsx).
  *
+ * Anatomy: Label, Helper text, Container, Icon (icon-end, the ▾), Error message.
+ * See field.tsx for all but the icon.
+ *
  * Plain React, no framework imports. Needs field.tsx and icons.tsx next to it.
  */
 
@@ -52,7 +55,7 @@ export function Select({ label, helperText, error, optional, options, placeholde
               );
             })}
           </select>
-          <ChevronDownIcon size={16} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <ChevronDownIcon data-part="icon-end" size={16} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
         </div>
       )}
     </Field>

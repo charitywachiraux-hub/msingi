@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -11,6 +14,8 @@ export const metadata = { title: "Text input" };
 
 A labelled box to type into. Text input is one line, for short answers like a name or an email. Textarea is several lines, for notes.
 
+<Status value="New" changed="21 Dec 2026" />
+
 <ComponentPreview code={`<TextInput label="Full name" autoComplete="name" />
 <TextInput label="Phone" helperText="Include the country code, like +254." type="tel" optional />
 <Textarea label="Notes" optional />`}>
@@ -21,13 +26,33 @@ A labelled box to type into. Text input is one line, for short answers like a na
   </div>
 </ComponentPreview>
 
-## Installation
+## When to use it
 
-Copy these files into your project, for example into `components/msingi/`: `text-input.tsx`, and `field.tsx`, which every form field shares. Field uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` too. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+- **Use it** for short answers people type: a name, an email, a phone number.
+- **Use Textarea** for anything longer than a line, like notes.
+- **Use a [Select](/docs/components/select) instead** when the answer is one of a known list.
 
-<ComponentSource name="text-input" />
+## Anatomy
 
-<ComponentSource name="field" />
+<Anatomy
+  markers="left"
+  parts={[
+    { part: "label", name: "Label", required: true, size: "text-sm 14px, medium", prop: "label, optional", rule: "Always shown. Never replaced by placeholder text." },
+    { part: "helper-text", name: "Helper text", required: false, size: "text-sm 14px", prop: "helperText", rule: "Only help people need before typing, like the format." },
+    { part: "container", name: "Container", required: true, size: "h-7 28px (sm) · h-8 32px (md)", prop: "size, disabled", rule: "Its width should hint at the answer's length." },
+    { part: "error-message", name: "Error message", required: false, size: "text-sm 14px, with a 16px icon", prop: "error", rule: "Says how to fix it, not just that it's wrong." },
+  ]}
+>
+  <TextInput label="Email" helperText="We'll send the receipt here." defaultValue="amina@" error="Enter a full email address" />
+</Anatomy>
+
+**Not included:** icons inside the box, and a character counter. Both are coming later.
+
+**Changing it**
+
+- **With props:** label, help, error, size, and anything an `<input>` takes.
+- **With the theme:** the border, error colour and radius.
+- **Never:** hide the label, or show an error by colour alone. People who can't see red still need to know.
 
 ## States
 
@@ -70,6 +95,55 @@ Type part of an email and leave the field, or press the button with it empty.
 - **When the form is sent**, check everything, and move focus to the first field with a problem.
 - **Say how to fix it**, not just that it's wrong: "Enter a full email address, like name@example.com", not "Invalid input".
 
+## Content
+
+- **Label:** a noun, in sentence case: "Email", "Phone number". No colon.
+- **Helper text:** one short line, only when it saves a mistake.
+- **Error message:** what to do, in plain words: "Enter a full email address, like name@example.com".
+
+## On phones
+
+- Text is 16px on phones, so iPhones don't zoom in when the box is tapped.
+- Set `type` and `autoComplete`, so phones show the right keyboard and can fill the answer in.
+
+## Accessibility
+
+- The label is always shown and tied to the box, so clicking it puts the cursor in the box, and screen readers read it.
+- Help and error are tied to the box too, so screen readers read them after the label. An error also marks the box as invalid.
+- On phones the text is 16px, so iPhones don't zoom in when the box is tapped.
+- Borders are dark enough to see against the page (3:1), as WCAG asks for anything people need to find to use.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves into the box, then on to the next field."],
+    ["Shift + Tab","Moves back."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Size","sm, md","size"],
+    ["Label","text","label"],
+    ["Optional","true, false","optional"],
+    ["Helper text","on or off, and text","helperText"],
+    ["Error","on or off, and text","error"],
+    ["State","Default, Hover, Focus, Error, Disabled","built in; error, disabled"],
+  ]}
+/>
+
+## Installation
+
+Copy these files into your project, for example into `components/msingi/`: `text-input.tsx`, and `field.tsx`, which every form field shares. Field uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` too. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="text-input" />
+
+<ComponentSource name="field" />
+
 ## Usage
 
 Everything an `<input>` takes still works: `type`, `name`, `value`, `onChange`, `required`, `autoComplete` and so on.
@@ -111,16 +185,14 @@ Field gives any control the same label, help and error. It passes the props to t
 
 Any other prop goes to the `<input>` or `<textarea>`.
 
-## Accessibility
-
-- The label is always shown and tied to the box, so clicking it puts the cursor in the box, and screen readers read it.
-- Help and error are tied to the box too, so screen readers read them after the label. An error also marks the box as invalid.
-- On phones the text is 16px, so iPhones don't zoom in when the box is tapped.
-- Borders are dark enough to see against the page (3:1), as WCAG asks for anything people need to find to use.
-
 ## Do and don't
 
 - **Do** use `type` and `autoComplete` (email, tel, name), so phones show the right keyboard and browsers can fill it in.
 - **Do** mark the few optional fields, not the many required ones.
 - **Don't** use placeholder text instead of a label. It disappears as soon as people type.
 - **Don't** disable the submit button until the form is right. People can't tell what's missing; let them press it and show the errors.
+
+## Related
+
+- [Select](/docs/components/select): pick from a known list.
+- [Search](/docs/components/search): find something across the site.

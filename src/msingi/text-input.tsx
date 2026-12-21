@@ -8,6 +8,8 @@
  * Everything an <input> or <textarea> takes still works: type, name,
  * value, onChange, required, autoComplete and so on.
  *
+ * Anatomy: Label, Helper text, Container (the box), Error message. See field.tsx.
+ *
  * Plain React, no framework imports. Needs field.tsx and icons.tsx next to it.
  */
 

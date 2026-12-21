@@ -15,6 +15,8 @@ export interface AnatomyPart {
   prop: string;
   /** One line: when to use it, or what never to do. */
   rule: string;
+  /** Where its number goes, when the layout's choice would sit on other parts. */
+  marker?: "above" | "below" | "left" | "right";
 }
 
 interface Marker {
@@ -24,7 +26,7 @@ interface Marker {
   /** Where the line ends on the part. */
   tx: number;
   ty: number;
-  side: "above" | "below" | "left";
+  side: "above" | "below" | "left" | "right";
 }
 
 /**
@@ -32,7 +34,16 @@ interface Marker {
  * the data-part attributes the component itself renders, so the picture
  * always matches the code. Then the parts table.
  */
-export function Anatomy({ parts, children }: { parts: AnatomyPart[]; children: ReactNode }) {
+export function Anatomy({
+  parts,
+  markers: layout = "around",
+  children,
+}: {
+  parts: AnatomyPart[];
+  /** "around": numbers above and below, for components in a row. "left": all down the left, for stacked ones like form fields. */
+  markers?: "around" | "left";
+  children: ReactNode;
+}) {
   const figure = useRef<HTMLDivElement>(null);
   const [markers, setMarkers] = useState<Marker[]>([]);
 
@@ -43,24 +54,33 @@ export function Anatomy({ parts, children }: { parts: AnatomyPart[]; children: R
       const box = el.getBoundingClientRect();
       let flip = 0;
       const next: Marker[] = [];
-      parts.forEach((p, i) => {
+      const found = parts.map((p) => {
         const target = el.querySelector(`[data-part="${p.part}"]`);
-        if (!target) return;
+        if (!target) return null;
         const r = target.getBoundingClientRect();
-        const left = r.left - box.left;
-        const top = r.top - box.top;
-        if (p.part === "container") {
-          // The container is numbered from the left, so it doesn't sit on the parts inside it.
-          next.push({ n: i + 1, x: left - 36, y: top + r.height / 2, tx: left, ty: top + r.height / 2, side: "left" });
-          return;
-        }
-        const above = flip++ % 2 === 0;
+        return { left: r.left - box.left, top: r.top - box.top, width: r.width, height: r.height };
+      });
+      // Numbers on the right share one column, just past the widest of those parts.
+      const rightColumn =
+        Math.max(0, ...found.map((r, i) => (r && parts[i].marker === "right" ? r.left + r.width : 0))) + 36;
+      // The container is numbered from the left, so it doesn't sit on the parts inside it.
+      const sides = parts.map(
+        (p) => p.marker ?? (p.part === "container" || layout === "left" ? "left" : flip++ % 2 === 0 ? "above" : "below"),
+      );
+      // Numbers on the left share one column too, just before the leftmost of those parts.
+      const lefts = found.flatMap((r, i) => (r && sides[i] === "left" ? [r.left] : []));
+      const leftColumn = (lefts.length ? Math.min(...lefts) : 0) - 36;
+      parts.forEach((p, i) => {
+        const r = found[i];
+        if (!r) return;
+        const { left, top } = r;
+        const midY = top + r.height / 2;
+        const side = sides[i];
         const cx = left + r.width / 2;
-        next.push(
-          above
-            ? { n: i + 1, x: cx, y: top - 32, tx: cx, ty: top, side: "above" }
-            : { n: i + 1, x: cx, y: top + r.height + 32, tx: cx, ty: top + r.height, side: "below" },
-        );
+        if (side === "left") next.push({ n: i + 1, x: leftColumn, y: midY, tx: left, ty: midY, side });
+        else if (side === "right") next.push({ n: i + 1, x: rightColumn, y: midY, tx: left + r.width, ty: midY, side });
+        else if (side === "above") next.push({ n: i + 1, x: cx, y: top - 32, tx: cx, ty: top, side });
+        else next.push({ n: i + 1, x: cx, y: top + r.height + 32, tx: cx, ty: top + r.height, side });
       });
       setMarkers(next);
     };
@@ -69,7 +89,7 @@ export function Anatomy({ parts, children }: { parts: AnatomyPart[]; children: R
     ro.observe(el);
     document.fonts?.ready.then(measure);
     return () => ro.disconnect();
-  }, [parts]);
+  }, [parts, layout]);
 
   return (
     <div className="not-prose my-6">
@@ -87,7 +107,7 @@ export function Anatomy({ parts, children }: { parts: AnatomyPart[]; children: R
           {markers.map((m) => (
             <line
               key={m.n}
-              x1={m.side === "left" ? m.x + 10 : m.x}
+              x1={m.side === "left" ? m.x + 10 : m.side === "right" ? m.x - 10 : m.x}
               y1={m.side === "above" ? m.y + 10 : m.side === "below" ? m.y - 10 : m.y}
               x2={m.tx}
               y2={m.ty}

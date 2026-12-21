@@ -1,3 +1,6 @@
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
 import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
@@ -9,6 +12,8 @@ export const metadata = { title: "Radio group" };
 # Radio group
 
 Pick exactly one from a few options that are worth seeing at once.
+
+<Status value="New" changed="21 Dec 2026" />
 
 <ComponentPreview code={`<RadioGroup
   legend="Billing"
@@ -32,11 +37,33 @@ Pick exactly one from a few options that are worth seeing at once.
   </div>
 </ComponentPreview>
 
-## Installation
+## When to use it
 
-Copy `radio.tsx` into your project, for example into `components/msingi/radio.tsx`, with `checkbox.tsx`, `field.tsx` and `icons.tsx` next to it. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+- **Use it** to pick exactly one of up to about six options, all worth seeing at once.
+- **Use a [Select](/docs/components/select) instead** for longer lists.
+- **Use a [Checkbox](/docs/components/checkbox) instead** when people can pick more than one.
 
-<ComponentSource name="radio" />
+## Anatomy
+
+<Anatomy
+  parts={[
+    { part: "label", name: "Label", required: true, size: "text-sm 14px, medium", prop: "legend, optional", rule: "The question. Read before each option.", marker: "left" },
+    { part: "helper-text", name: "Helper text", required: false, size: "text-sm 14px", prop: "helperText", rule: "For the group, or for one option.", marker: "left" },
+    { part: "indicator", name: "Indicator", required: true, size: "16px circle, 6px dot", prop: "value, defaultValue", rule: "The dot is drawn in, not just a colour change.", marker: "left" },
+    { part: "option-label", name: "Label (each option)", required: true, size: "text-sm 14px", prop: "options[].label", rule: "Short, and all the same kind of answer.", marker: "right" },
+    { part: "error-message", name: "Error message", required: false, size: "text-sm 14px, with a 16px icon", prop: "error", rule: "Says what to choose.", marker: "left" },
+  ]}
+>
+  <RadioGroup legend="Billing" helperText="You can change this later." defaultValue="monthly" options={[{ value: "monthly", label: "Monthly" }]} error="Choose how often to pay" />
+</Anatomy>
+
+**Not included:** options laid out side by side. Radios stack, so labels of any length line up.
+
+**Changing it**
+
+- **With props:** question, options, help, error and the chosen value.
+- **With the theme:** the accent colour of the chosen option.
+- **Never:** start with nothing chosen when there's a sensible default, or use radios for on and off.
 
 ## Errors
 
@@ -59,6 +86,51 @@ Copy `radio.tsx` into your project, for example into `components/msingi/radio.ts
   />
   </div>
 </ComponentPreview>
+
+## Content
+
+- **The legend asks:** "Billing", "Delivery".
+- **Options answer,** in the same form: "Monthly", "Yearly", not "Monthly" and "I'd like to pay yearly".
+
+## On phones
+
+- Options stack, so long labels wrap instead of squeezing.
+- The whole label is a tap target.
+
+## Accessibility
+
+- It's the browser's own radio buttons, so Tab moves into the group and the arrow keys move between options and choose them.
+- The group is a fieldset, so screen readers read the question before each option, and say "1 of 3".
+- The chosen option has a dot drawn in, not just a colour change.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Moves into the group, onto the chosen option."],
+    ["Up/Down or Left/Right arrows","Move to the next option and choose it."],
+    ["Tab again","Leaves the group."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Options","list of labels","options"],
+    ["Selected","which option","value, defaultValue"],
+    ["Helper text","on or off, and text","helperText"],
+    ["Error","on or off, and text","error"],
+    ["State","Default, Hover, Focus, Disabled","built in; disabled"],
+  ]}
+/>
+
+## Installation
+
+Copy `radio.tsx` into your project, for example into `components/msingi/radio.tsx`, with `checkbox.tsx`, `field.tsx` and `icons.tsx` next to it. They are plain React written in TypeScript, so they work in Next.js, React Router or any React app.
+
+<ComponentSource name="radio" />
 
 ## Usage
 
@@ -96,14 +168,14 @@ const [plan, setPlan] = useState("monthly");
   ]}
 />
 
-## Accessibility
-
-- It's the browser's own radio buttons, so Tab moves into the group and the arrow keys move between options and choose them.
-- The group is a fieldset, so screen readers read the question before each option, and say "1 of 3".
-- The chosen option has a dot drawn in, not just a colour change.
-
 ## Do and don't
 
 - **Do** choose a sensible default when there is one, so people can skip the question.
 - **Do** use a [Select](/docs/components/select) for more than about six options.
 - **Don't** use a radio group for on or off. That's a [Checkbox](/docs/components/checkbox) or a [Switch](/docs/components/switch).
+
+## Related
+
+- [Checkbox](/docs/components/checkbox): pick any number.
+- [Select](/docs/components/select): pick one from a long list.
+- [Toggle group](/docs/components/toggle-group): switch between views.

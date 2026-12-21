@@ -1,10 +1,15 @@
 import SpecTable from "@/components/docs/spec-table";
+import ComponentCount from "@/components/docs/component-count";
 
 export const metadata = { title: "Components" };
 
 # Components
 
-Real React code, shown live. Copy a file into your project; there's nothing to install.
+A component is one ready-made piece of a screen: a button, a checkbox, an alert. It looks and works the same everywhere it's used.
+
+**Think of a kitchen.** If [foundations](/docs/foundations) are the ingredients, components are the dishes: each one made from the same ingredients, the same way, every time. A designer drags the dish onto a Figma screen; an engineer copies the same dish into the code. Both mean the same thing when they say "button".
+
+Msingi has **<ComponentCount /> components** so far, and the number grows as more are added. Each one is real code you can try right on its page, then copy into your own project.
 
 ## What's on every page
 
@@ -23,10 +28,10 @@ Each page also says its **status**: Stable, New or Changing.
 
 ## Anatomy
 
-The parts a component is made of, like the properties of a Figma component. It's the contract between design and code.
+Anatomy is the list of parts a component is made of: its box, its text, its icon. It's the same idea as the properties on a Figma component, and it's the agreement between design and code about what each part is called and what it does.
 
-- **Every optional part is a prop.** Nothing is hidden, and nothing can only be removed by editing the code.
-- **The table** gives each part: whether it's required, its size (token and pixels), the prop that controls it, and one rule.
+- **Every optional part has its own setting** (a prop, explained below). Nothing is hidden, and nothing can only be removed by editing the code.
+- **The table** gives each part: whether it's required, its size (by name and in pixels), the prop that controls it, and one rule for using it.
 - **Not included** names the parts you might look for that aren't there, and what to use instead.
 - **Changing it** says what to change with props, what with the theme, and what never to change, and why.
 
@@ -53,7 +58,23 @@ A new name is added here only when none of these fit.
 
 ### Prop names
 
-The same names in every component: `label`, `helperText`, `iconStart`, `iconEnd`, `size`, `variant`, `tone`.
+A **prop** is a setting you give a component in code, like the switches and dropdowns on a Figma component. `iconStart` is the code version of turning on "Icon start" in Figma.
+
+Every component uses the same names for the same settings, so once you've learnt them on one, you know them on all:
+
+<SpecTable
+  columns={["Prop", "What it sets"]}
+  mono={[0]}
+  rows={[
+    ["label", "The main text, like \"Email\" above a field."],
+    ["helperText", "The smaller line of help, like \"We'll never share it\"."],
+    ["iconStart", "An icon before the text."],
+    ["iconEnd", "An icon after the text, like a ▾ on a button that opens a menu."],
+    ["size", "How big it is: sm (small) or md (medium)."],
+    ["variant", "Which look it has, like a filled or an outlined button."],
+    ["tone", "What kind of message it is: info, warning or error."],
+  ]}
+/>
 
 ## All components
 
