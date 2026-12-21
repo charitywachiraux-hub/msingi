@@ -71,9 +71,10 @@ Click an option. The filled one is on; the line underneath shows what the list w
 - **Start with "All"** when it filters a list.
 - **Short labels,** the same kind of word: "Week, Month, Year".
 
-## On phones
+## Responsiveness
 
-Options wrap onto a new line rather than squeezing or scrolling. The dashed box here is 256px wide, about the width of a narrow side panel.
+- **Every width:** Options wrap onto a new line rather than squeezing or scrolling. The dashed box here is 256px wide, about the width of a narrow side panel. If a group wraps onto three lines, it has too many options: use a Select instead.
+- **Touch:** Every option is at least 28px (sm) tall, above the 24px minimum.
 
 <ComponentPreview code={`<div className="w-64 rounded-control border border-dashed border-border p-2">
   <ToggleGroup
@@ -86,8 +87,6 @@ Options wrap onto a new line rather than squeezing or scrolling. The dashed box 
 </div>`}>
   <WrapDemo />
 </ComponentPreview>
-
-If a group wraps onto three lines, it has too many options. Use a select menu instead.
 
 ## Accessibility
 

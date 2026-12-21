@@ -47,10 +47,10 @@ This is the button that opens search. The search box itself opens in a dialog ab
 
 <Anatomy
   parts={[
-    { part: "container", name: "Container", required: true, size: "h-8 32px · 32px wide on phones, 224px above", prop: "className", rule: "Looks like a box to type in, so people know what it does." },
-    { part: "icon-start", name: "Icon (start)", required: true, size: "16px", prop: "always shown", rule: "The magnifier. Alone on phones." },
-    { part: "label", name: "Label", required: true, size: "text-sm 14px", prop: "label", rule: "Hidden on phones; still read by screen readers." },
-    { part: "shortcut", name: "Shortcut", required: false, size: "text-xs 12px", prop: "shortcut", rule: "⌘K on a Mac, Ctrl K elsewhere. Hidden on phones." },
+    { part: "container", name: "Container", required: true, size: "h-8 32px · 32px wide when narrow, 224px above", prop: "className", rule: "Looks like a box to type in, so people know what it does." },
+    { part: "icon-start", name: "Icon (start)", required: true, size: "16px", prop: "always shown", rule: "The magnifier. Alone when narrow." },
+    { part: "label", name: "Label", required: true, size: "text-sm 14px", prop: "label", rule: "Hidden when narrow; still read by screen readers." },
+    { part: "shortcut", name: "Shortcut", required: false, size: "text-xs 12px", prop: "shortcut", rule: "⌘K on a Mac, Ctrl K elsewhere. Hidden when narrow." },
   ]}
 >
   <SearchButtonDemo />
@@ -73,9 +73,11 @@ This is the button that opens search. The search box itself opens in a dialog ab
 - **Placeholder** says what can be found: "Search items", not just "Search".
 - **When nothing matches,** say what to try next: "Try a shorter word".
 
-## On phones
+## Responsiveness
 
-- The button shrinks to the magnifier alone. The dialog fills the width, less 16px each side.
+- **Narrow:** The button shrinks to the magnifier alone, and the shortcut hint is hidden.
+- **Medium and wide:** The button shows its label and the shortcut. The dialog is up to 576px wide, and never closer than 16px to the screen edge.
+- **Touch:** Results are tall enough to tap. There's no keyboard shortcut to show, so tap the button.
 
 ## Accessibility
 

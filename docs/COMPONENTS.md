@@ -4,7 +4,7 @@ Last updated 21 Dec 2026, after 1 to 7 and 13 to 19. Pick by number, for example
 
 ## The Anatomy rule (21 Dec 2026)
 
-Every component page follows the order and Anatomy section on /docs/components. **All 20 built components are done** (21 Dec 2026). Every new one follows it from the start. Search's `emptyHint` is now `emptyHelperText`.
+Every component page follows the order and Anatomy section on /docs/components. **All 20 built components are done** (21 Dec 2026). Every new one follows it from the start. Search's `emptyHint` is now `emptyHelperText`. "On phones" is now **Responsiveness** (Narrow, Medium, Wide, Touch, Folds and edges; only the lines that apply). Still to do: components respond to the screen's width today; moving them to respond to the space they're given (container queries) is a later change.
 
 ## Built (22)
 

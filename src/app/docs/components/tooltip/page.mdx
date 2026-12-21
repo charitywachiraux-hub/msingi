@@ -34,8 +34,8 @@ The small label above the button is the tooltip; the button is what it belongs t
 
 ## When to use it
 
-- **Tooltip:** names an icon-only button in a few words. Shows on hover and keyboard focus. Doesn't show on phones, which have no hover.
-- **InfoTip:** explains a number, a term or a rule in a sentence or two. Opens on hover, focus, click and tap, so it works on phones.
+- **Tooltip:** names an icon-only button in a few words. Shows on hover and keyboard focus. Doesn't show on touch screens, which have no hover.
+- **InfoTip:** explains a number, a term or a rule in a sentence or two. Opens on hover, focus, click and tap, so it works on touch screens too.
 - **Don't use either** for anything people must read to finish a task. Put that on the page.
 
 ## Anatomy
@@ -127,9 +127,10 @@ Without `open`, it works like this one. Point at the "?", Tab to it, or click or
 - **Tooltip:** the button's name, a verb: "Copy link".
 - **InfoTip:** what the thing means, in plain words, no more than two sentences.
 
-## On phones
+## Responsiveness
 
-Phones have no hover, so a Tooltip never shows there. That's why a tooltip should only repeat something that is already available another way, like the button's `aria-label`. InfoTip works on phones: tap the "?" to open it, and tap anywhere else to close it.
+- **Touch:** There's no hover, so a Tooltip never shows. That's why it should only repeat something already there, like the button's `aria-label`. InfoTip works: tap the "?" to open it, and tap anywhere else to close it.
+- **Every width:** Both move to the other side, and shift sideways, to stay inside the screen.
 
 ## Accessibility
 

@@ -77,9 +77,10 @@ Click a page. The marked link moves, as it would when the page changes.
 - **Page titles,** the same words as the page's heading.
 - **Short section names:** one or two words.
 
-## On phones
+## Responsiveness
 
-There's no room for a side column on a phone, so `SidebarMenu` puts the same list behind a Menu button. It opens in a panel from the left. Choosing a page, Esc, or tapping outside closes it.
+- **Narrow:** There's no room for a side column, so `SidebarMenu` puts the same list behind a Menu button. It opens in a panel from the left. Choosing a page, Esc, or tapping outside closes it.
+- **Medium and wide:** The list sits in a side column.
 
 <ComponentPreview code={`<SidebarMenu label="My items" title="My items" currentHref={pathname} sections={sections} />`}>
   <MenuDemo />

@@ -57,7 +57,7 @@ It's the trail for this page. The last step, "Breadcrumbs", is the page you're o
 
 **Changing it**
 
-- **With props:** the pages in the trail, and whether it folds on phones.
+- **With props:** the pages in the trail, and whether it folds up on narrow screens.
 - **With the theme:** the link and text colours.
 - **Never:** make the current page a link, or show the trail backwards.
 
@@ -66,9 +66,10 @@ It's the trail for this page. The last step, "Breadcrumbs", is the page you're o
 - **Use the page titles** people see on those pages, word for word.
 - **Short titles:** long ones make the trail wrap.
 
-## On phones
+## Responsiveness
 
-There's rarely room for the whole trail on a phone, so by default it becomes one back link to the page one level up. Below 640px wide this example shows only "← Components":
+- **Narrow:** There's rarely room for the whole trail, so it becomes one back link to the page one level up. Make your window narrower than 640px to see this example change to "← Components".
+- **Medium and wide:** The whole trail, wrapping if it must. Pass `collapse={false}` to show the whole trail at every width.
 
 <ComponentPreview code={`<Breadcrumbs
   items={[
@@ -85,8 +86,6 @@ There's rarely room for the whole trail on a phone, so by default it becomes one
     ]}
   />
 </ComponentPreview>
-
-On a wide screen it shows the whole trail, like the first example. Pass `collapse={false}` to show the whole trail at every width, and let it wrap.
 
 ## Accessibility
 
@@ -110,7 +109,7 @@ On a wide screen it shows the whole trail, like the first example. Pass `collaps
   mono={[2]}
   rows={[
     ["Items","list of page titles","items"],
-    ["Collapse on phones","true, false","collapse"],
+    ["Collapse when narrow","true, false","collapse"],
   ]}
 />
 

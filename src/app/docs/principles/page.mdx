@@ -2,11 +2,7 @@ export const metadata = { title: "Principles" };
 
 # Principles
 
-The rules every part of Msingi follows.
-
-## A foundation, not a brand
-
-Msingi has no colour or brand of its own. Products build on it and bring their own theme, the same way many products can be built on one design system and still look like themselves.
+The rules every part of Msingi follows. Each page says how its own part keeps them.
 
 ## Solid colours over transparency
 
@@ -16,3 +12,16 @@ State colours are solid, mixed ahead of time with `color-mix()`. For example, ho
 
 - Every text and background pair is checked against WCAG.
 - Every interactive element has a visible keyboard focus ring.
+- Nothing is shown by colour alone: an error has an icon and words too.
+
+## Respond to space, not devices
+
+Phones, tablets and laptops come in too many shapes to design for each one, and a foldable is a phone one minute and a tablet the next. So Msingi never says "on an iPhone". It says how much room there is, and how people touch it:
+
+- **Narrow:** under 640px wide. Most phones, and a foldable when it's closed.
+- **Medium:** 640 to 1024px. Tablets, and a foldable when it's open.
+- **Wide:** over 1024px. Laptops and desktops.
+- **Touch:** any screen without a mouse. There's no hover, so nothing important hides behind it, and everything is big enough for a finger.
+- **Folds and edges:** a screen with a fold down the middle, or with curved edges and a notch. The browser says where the fold and the safe area are, and anything that reaches the edge of the screen must keep clear of them. This matters for whole pages and for things that slide in from the edge, which come with Dialog, Toast and the page layouts. It doesn't matter for a button or a chip.
+
+Each component's **Responsiveness** section lists only the lines that change anything for it.
