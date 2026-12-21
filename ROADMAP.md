@@ -17,6 +17,7 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [x] 11. Search: ⌘K, Ctrl K or / opens a search across every page and section, built from the docs with the site (15 Dec 2026)
 - [x] 12. Foundations made visual: colour swatches read from the stylesheet with contrast checks, type styles, spacing scale and corner shapes (16 Dec 2026)
 - [x] Components 1 to 4 from docs/COMPONENTS.md: Theme toggle, Tabs, Search, Sidebar nav (21 Dec 2026)
+- [x] Components 5 to 7: Text link, Breadcrumbs, Skeleton (21 Dec 2026)
 - [x] 5. Phone menu: a Menu button in the header opens every docs page, built as part of Sidebar nav (21 Dec 2026)
 
 ## Next, in order

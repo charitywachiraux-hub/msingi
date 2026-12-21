@@ -1,0 +1,103 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { Breadcrumbs } from "@/msingi/breadcrumbs";
+
+export const metadata = { title: "Breadcrumbs" };
+
+# Breadcrumbs
+
+The trail of pages above the one you're on. Each step links back up.
+
+<ComponentPreview code={`<Breadcrumbs
+  collapse={false}
+  items={[
+    { title: "Docs", href: "/docs" },
+    { title: "Components", href: "/docs/components" },
+    { title: "Breadcrumbs" },
+  ]}
+/>`}>
+  <Breadcrumbs
+    collapse={false}
+    items={[
+      { title: "Docs", href: "/docs" },
+      { title: "Components", href: "/docs/components" },
+      { title: "Breadcrumbs" },
+    ]}
+  />
+</ComponentPreview>
+
+It's the trail for this page. The last step, "Breadcrumbs", is the page you're on, so it's plain text, not a link.
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/breadcrumbs.tsx`. It uses the Msingi [Text link](/docs/components/text-link) styles and [icons](/docs/foundations/icons), so copy `text-link.tsx` and `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="breadcrumbs" />
+
+## On a phone
+
+There's rarely room for the whole trail on a phone, so by default it becomes one back link to the page one level up. Below 640px wide this example shows only "← Components":
+
+<ComponentPreview code={`<Breadcrumbs
+  items={[
+    { title: "Docs", href: "/docs" },
+    { title: "Components", href: "/docs/components" },
+    { title: "Breadcrumbs" },
+  ]}
+/>`}>
+  <Breadcrumbs
+    items={[
+      { title: "Docs", href: "/docs" },
+      { title: "Components", href: "/docs/components" },
+      { title: "Breadcrumbs" },
+    ]}
+  />
+</ComponentPreview>
+
+On a wide screen it shows the whole trail, like the first example. Pass `collapse={false}` to show the whole trail at every width, and let it wrap.
+
+## Usage
+
+List the steps from the top level down to the page you're on. Leave out `href` on the last one. Pass `renderLink` to use your framework's own Link.
+
+<CodeBlock
+  title="tsx"
+  code={`import Link from "next/link"; // or: import { Link } from "react-router";
+import { Breadcrumbs } from "@/components/msingi/breadcrumbs";
+
+<Breadcrumbs
+  items={[
+    { title: "Items", href: "/items" },
+    { title: "Reports", href: "/items/reports" },
+    { title: "Annual report" },
+  ]}
+  renderLink={({ href, ...props }) => <Link href={href} {...props} />}
+/>`}
+/>
+
+## Props
+
+<PropsTable
+  rows={[
+    ["items", "Crumb[]", "", "The steps, from the top down. Crumb is { title, href? }."],
+    ["collapse", "boolean", "true", "Below 640px, show only a back link to the page one level up."],
+    ["renderLink", "(props) => ReactNode", "a plain <a>", "Draws links with your framework's Link."],
+    ["className", "string", "", "Extra classes on the nav."],
+  ]}
+/>
+
+## Accessibility
+
+- It's a nav landmark named "Breadcrumb", holding an ordered list, so screen readers say how many steps there are.
+- The page you're on is marked with `aria-current="page"`.
+- The arrows between steps are hidden from screen readers. The list already says the order.
+- On a phone, the back link reads "Back to Components".
+
+## Do and don't
+
+- **Do** use breadcrumbs when pages sit inside other pages, three or more levels deep.
+- **Do** use the same names as the pages themselves.
+- **Don't** use breadcrumbs for steps in a form. They show where a page sits, not what comes next.
+- **Don't** make the page you're on a link to itself.

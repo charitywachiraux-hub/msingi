@@ -1,11 +1,11 @@
 # Msingi components: what's built and what's left
 
-Last updated 21 Dec 2026, after 1 to 4. Pick by number, for example "do 1 to 5".
+Last updated 21 Dec 2026, after 1 to 7. Pick by number, for example "do 1 to 5".
 
-## Built (12)
+## Built (15)
 
 - Avatar, Chip, Empty state, Pagination, Toggle group, Tooltip and InfoTip: no known issues from the checks done when each was built.
-- Theme toggle, Tabs, Search, Sidebar nav (with the phone menu): built 21 Dec 2026, from 1 to 4 below.
+- Theme toggle, Tabs, Search, Sidebar nav (with the phone menu), Text link, Breadcrumbs, Skeleton: built 21 Dec 2026, from 1 to 7 below.
 - Button: no loading state, and no ready-made link version (links can only borrow its look through `buttonClasses`).
 - All of them: not yet seen in the Bunge Hub theme.
 
@@ -17,12 +17,9 @@ Last updated 21 Dec 2026, after 1 to 4. Pick by number, for example "do 1 to 5".
 2. ~~Tabs~~ (21 Dec 2026)
 3. ~~Search~~ (21 Dec 2026)
 4. ~~Sidebar nav, with the phone menu~~ (21 Dec 2026)
-
-**Small and new**
-
-5. Link: one look for text links. Small.
-6. Breadcrumbs: small. Builds on Link.
-7. Skeleton / loading: small. Must respect reduced motion.
+5. ~~Link~~, called Text link (21 Dec 2026)
+6. ~~Breadcrumbs~~ (21 Dec 2026)
+7. ~~Skeleton~~ (21 Dec 2026)
 
 **From Bunge Hub, need making general**
 

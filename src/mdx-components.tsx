@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import { slug, textOf } from "@/lib/slug";
+import { TextLink } from "@/msingi/text-link";
 
 // How Markdown in the docs pages is styled.
 const components: MDXComponents = {
@@ -19,12 +20,12 @@ const components: MDXComponents = {
   ol: (props) => <ol className="mb-4 ml-6 list-decimal space-y-1 leading-7 text-muted-foreground" {...props} />,
   strong: (props) => <strong className="font-semibold text-foreground" {...props} />,
   code: (props) => <code className="rounded-control bg-muted px-1.5 py-0.5 font-mono text-sm" {...props} />,
-  a: ({ href = "", ref: _ref, ...props }) =>
-    href.startsWith("/") ? (
-      <Link href={href} className="font-medium text-foreground underline underline-offset-4" {...props} />
-    ) : (
-      <a href={href} className="font-medium text-foreground underline underline-offset-4" {...props} />
-    ),
+  // Links are Msingi Text links: pages in the site use the Next.js Link; other sites open in a new tab.
+  a: ({ href = "", ref: _ref, children, ...props }) => (
+    <TextLink href={href} renderLink={(p) => <Link {...p} />} {...props}>
+      {children}
+    </TextLink>
+  ),
 };
 
 export function useMDXComponents(): MDXComponents {

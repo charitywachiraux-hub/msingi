@@ -1,0 +1,86 @@
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { TextLink } from "@/msingi/text-link";
+
+export const metadata = { title: "Text link" };
+
+# Text link
+
+One look for links in words. Every link on this site is a Msingi Text link.
+
+<ComponentPreview code={`<div className="max-w-md text-sm leading-6 text-muted-foreground">
+  Read the <TextLink href="/docs/components/button">Button guide</TextLink> before you start,
+  or see the <TextLink href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG guidelines</TextLink>.
+</div>`}>
+  <div className="max-w-md text-sm leading-6 text-muted-foreground">Read the <TextLink href="/docs/components/button">Button guide</TextLink> before you start, or see the <TextLink href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG guidelines</TextLink>.</div>
+</ComponentPreview>
+
+The first link stays on this site. The second goes to another site, so it opens in a new tab and shows a small arrow.
+
+## Installation
+
+Copy this file into your project, for example into `components/msingi/text-link.tsx`. It uses the Msingi [icons](/docs/foundations/icons), so copy `icons.tsx` next to it too. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="text-link" />
+
+## Usage
+
+Pass `renderLink` to use your framework's own Link for pages in your site, so moving between them stays fast.
+
+<CodeBlock
+  title="tsx"
+  code={`import Link from "next/link"; // or: import { Link } from "react-router";
+import { TextLink } from "@/components/msingi/text-link";
+
+<TextLink href="/items" renderLink={(props) => <Link {...props} />}>
+  All items
+</TextLink>`}
+/>
+
+Any address that starts with `http://` or `https://` opens in a new tab. If it's your own site on a full address, pass `external={false}`.
+
+## Default or quiet?
+
+- **Default** is underlined in the text colour. Use it inside sentences: the underline is what tells a link apart from the words around it.
+- **Quiet** is grey and underlined only on hover. Use it only for links that stand alone, like a footer or a list of related pages.
+
+<ComponentPreview code={`<TextLink href="/docs">Introduction</TextLink>
+<TextLink variant="quiet" href="/docs/principles">Principles</TextLink>
+<TextLink variant="quiet" href="/docs/changelog">Changelog</TextLink>`}>
+  <TextLink href="/docs">Introduction</TextLink>
+  <TextLink variant="quiet" href="/docs/principles">Principles</TextLink>
+  <TextLink variant="quiet" href="/docs/changelog">Changelog</TextLink>
+</ComponentPreview>
+
+## Link or button?
+
+A link goes somewhere: another page, or a place on this one. A [Button](/docs/components/button) does something: saves, opens, deletes. If it changes the address, it's a link, even when it looks like a button.
+
+## Props
+
+<PropsTable
+  rows={[
+    ["href", "string", "", "Where the link goes."],
+    ["variant", '"default" | "quiet"', '"default"', "Underlined in the text colour, or grey and underlined on hover."],
+    ["external", "boolean", "true for http(s) addresses", "Opens in a new tab with an arrow."],
+    ["renderLink", "(props) => ReactNode", "a plain <a>", "Draws links within your site with your framework's Link."],
+    ["...props", "<a> props", "", "Anything an <a> takes."],
+  ]}
+/>
+
+`textLinkClasses(variant)` gives the classes alone, for when something else draws the link.
+
+## Accessibility
+
+- In sentences, links are underlined, not just a different colour, so they don't rely on colour alone.
+- Links that open a new tab say so: screen readers hear "opens in a new tab", and everyone else sees the arrow.
+- The arrow stays on the same line as the last word, so it never sits on a line by itself.
+
+## Do and don't
+
+- **Do** use words that say where the link goes: "the Button guide", not "click here".
+- **Do** use quiet links only where it's clear they're links, like a list of pages.
+- **Don't** open pages in your own site in a new tab.
+- **Don't** use a link to do something like save or delete. Use a Button.

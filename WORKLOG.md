@@ -171,3 +171,9 @@ What was decided, when and why, each pull request, and where AI did the work. Th
   - **Sidebar nav** (`sidebar-nav.tsx`): SidebarNav for wide screens, SidebarMenu for phones: a Menu button opening a panel from the left (a native modal dialog, so focus stays inside and returns to the button). Closes on a link, Esc, a backdrop tap or a page change. This is roadmap step 5, the phone menu.
 - The source viewer now shows `.ts` files too, for `theme-script.ts`.
 - Replaced the starter Next.js tab icon with a Msingi "m" mark (src/app/icon.svg) that flips for dark mode. The "N" badge in the corner of the local site is Next.js's own developer tool; it only shows while running locally, never on the live site.
+
+## 21 Dec 2026: Components 5 to 7
+
+- **Text link** (`text-link.tsx`): "Link" became "Text link", so it doesn't clash with the Link every framework already has. Two looks: default (underlined, text colour) for links in sentences, quiet (grey, underline on hover) only for links standing alone. Addresses starting http(s) open in a new tab with Charity's External link icon and "(opens in a new tab)" for screen readers; the icon is glued to the last word so it never wraps alone. The docs site's own links now use it, so links to other sites on the docs now open in a new tab.
+- **Breadcrumbs** (`breadcrumbs.tsx`): an ordered list in a "Breadcrumb" nav, the current page as plain text with `aria-current`. The arrows sit inside each step so screen readers count steps, not arrows. On phones it collapses to one back link ("← Components", read as "Back to Components"), as many design systems do, with `collapse={false}` to turn that off.
+- **Skeleton** (`skeleton.tsx`): Skeleton (line, circle, block), SkeletonText, and Loading, which wraps them as a busy status with one spoken label. Still shapes for people who ask for reduced motion. The page says when to use it: nothing under a second, a skeleton for one to ten, a progress bar beyond.
