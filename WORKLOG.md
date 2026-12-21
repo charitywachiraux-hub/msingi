@@ -170,3 +170,4 @@ What was decided, when and why, each pull request, and where AI did the work. Th
   - **Search** (`search-dialog.tsx`): SearchButton and SearchDialog. The dialog draws the box, list, keyboard and empty state; the product passes the results and what happens on a choice. The docs search now keeps only its own index, scoring and jump-to-heading.
   - **Sidebar nav** (`sidebar-nav.tsx`): SidebarNav for wide screens, SidebarMenu for phones: a Menu button opening a panel from the left (a native modal dialog, so focus stays inside and returns to the button). Closes on a link, Esc, a backdrop tap or a page change. This is roadmap step 5, the phone menu.
 - The source viewer now shows `.ts` files too, for `theme-script.ts`.
+- Replaced the starter Next.js tab icon with a Msingi "m" mark (src/app/icon.svg) that flips for dark mode. The "N" badge in the corner of the local site is Next.js's own developer tool; it only shows while running locally, never on the live site.
