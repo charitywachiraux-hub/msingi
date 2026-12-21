@@ -6,7 +6,7 @@ import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
 import { CodeBlock } from "@/components/docs/code-block";
-import { SearchDemo } from "@/components/docs/examples/search-dialog-demo";
+import { SearchDemo, SearchOpenPicture } from "@/components/docs/examples/search-dialog-demo";
 
 export const metadata = { title: "Search" };
 
@@ -34,7 +34,13 @@ const results = items.filter((i) => i.title.toLowerCase().includes(query.trim().
   <SearchDemo />
 </ComponentPreview>
 
-Click the button, then type "re" or "plan". Use ↑ ↓ and Enter, or click a result. Type something that isn't there to see the empty state.
+This is what opens, with "an" typed:
+
+<div className="not-prose my-6 flex justify-center rounded-control border border-border bg-muted p-8">
+  <SearchOpenPicture />
+</div>
+
+Try the real one above: type "re" or "plan", use ↑ ↓ and Enter, or type something that isn't there to see the empty state.
 
 ## When to use it
 

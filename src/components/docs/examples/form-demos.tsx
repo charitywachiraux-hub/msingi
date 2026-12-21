@@ -57,7 +57,8 @@ export function EmailDemo() {
 /** Checkbox: a single box that must be ticked. */
 export function TermsDemo() {
   const [agreed, setAgreed] = useState(false);
-  const [tried, setTried] = useState(false);
+  // Starts as if Continue was pressed, so the error is visible straight away.
+  const [tried, setTried] = useState(true);
   const [done, setDone] = useState(false);
   return (
     <form
@@ -102,7 +103,8 @@ export function SwitchDemo() {
 
 /** Alert: an error that appears after something fails, with a way to fix it. */
 export function AlertRetryDemo() {
-  const [failed, setFailed] = useState(false);
+  // Starts failed, so the alert is visible without pressing anything.
+  const [failed, setFailed] = useState(true);
   return (
     <div className="w-full max-w-md space-y-4">
       <Button variant="outlined" onClick={() => setFailed(true)} disabled={failed}>

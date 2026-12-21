@@ -6,7 +6,7 @@ import ComponentPreview from "@/components/docs/component-preview";
 import ComponentSource from "@/components/docs/component-source";
 import PropsTable from "@/components/docs/props-table";
 import { CodeBlock } from "@/components/docs/code-block";
-import { NavDemo, MenuDemo } from "@/components/docs/examples/sidebar-nav-demo";
+import { NavDemo, MenuDemo, MenuOpenPicture } from "@/components/docs/examples/sidebar-nav-demo";
 
 export const metadata = { title: "Sidebar nav" };
 
@@ -85,6 +85,12 @@ Click a page. The marked link moves, as it would when the page changes.
 <ComponentPreview code={`<SidebarMenu label="My items" title="My items" currentHref={pathname} sections={sections} />`}>
   <MenuDemo />
 </ComponentPreview>
+
+This is the panel the Menu button opens:
+
+<div className="not-prose my-6 flex justify-center rounded-control border border-border bg-muted p-8">
+  <MenuOpenPicture />
+</div>
 
 Show one or the other by screen width. On this site, the sidebar shows from 768px wide, and the Menu button below that:
 

@@ -101,16 +101,27 @@ Icons are sized by the button, so any icon set fits. An icon-only button needs a
 
 ## States
 
-Hover, press and hold, or press Tab to try them.
+Each state is held still here so you can see it. In your product they happen on their own; you only set disabled.
 
-<ComponentPreview
-  code={`<Button variant="filled">Filled</Button>
-<Button variant="outlined">Outlined</Button>
-<Button variant="filled" disabled>Disabled</Button>`}
->
-  <Button variant="filled">Filled</Button>
-  <Button variant="outlined">Outlined</Button>
-  <Button variant="filled" disabled>Disabled</Button>
+<ComponentPreview code={`// Hover, pressed and focus are built in.
+<Button variant="filled">Save</Button>
+<Button variant="filled" disabled>Save</Button>`}>
+  <div className="flex flex-col gap-4">
+  <div className="flex flex-wrap items-center gap-3">
+    <Button variant="filled" tabIndex={-1}>Default</Button>
+    <Button variant="filled" className="bg-accent-hover" tabIndex={-1}>Hover</Button>
+    <Button variant="filled" className="bg-accent-pressed" tabIndex={-1}>Pressed</Button>
+    <Button variant="filled" className="outline-2 outline-offset-2 outline-focus" tabIndex={-1}>Focus</Button>
+    <Button variant="filled" disabled tabIndex={-1}>Disabled</Button>
+  </div>
+  <div className="flex flex-wrap items-center gap-3">
+    <Button variant="outlined" tabIndex={-1}>Default</Button>
+    <Button variant="outlined" className="border-foreground bg-hover" tabIndex={-1}>Hover</Button>
+    <Button variant="outlined" className="bg-pressed" tabIndex={-1}>Pressed</Button>
+    <Button variant="outlined" className="outline-2 outline-offset-2 outline-focus" tabIndex={-1}>Focus</Button>
+    <Button variant="outlined" disabled tabIndex={-1}>Disabled</Button>
+  </div>
+  </div>
 </ComponentPreview>
 
 <SpecTable
