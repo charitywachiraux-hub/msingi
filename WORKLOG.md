@@ -217,3 +217,14 @@ Charity's decision: components come in React, Vue and Svelte (not Angular: heavi
 - **Docs:** a React / Vue / Svelte picker on Installation; Installation, Usage and Props switch with it, and the choice holds on every page. Previews stay React, since all three draw the same thing. The Icons page has the picker too.
 - **Code samples keep their indentation:** MDX was removing up to two spaces from each line of every code sample on the site (React ones too, live). `mdx/remark-keep-code-indent.mjs` puts them back from the page source.
 - **Next:** batch 2 (Text input, Select, Checkbox, Radio, Switch), then batch 3 (Tabs, Toggle group, Pagination, Tooltip, Theme toggle, Sidebar nav, Search).
+
+## 22 Dec 2026: Stepper
+
+Brought in from Bunge Hub's Stepper and made general, with an order (Ordered, Packed, Shipped, Delivered) as the example.
+
+- **No colours of its own.** Charity's decision: each project's colours differ, so the Stepper adds no colour tokens. It uses core's black and greys, and the page has rules for colouring steps ("Colouring the steps") instead of set colours. The contrast rule stays in one place, on the Colour page.
+- **All its colours sit in one list** (`colours`) near the top of each file, so a project changes them there in its copy. Bunge Hub does this with its gold and green.
+- **Names made general:** Bunge Hub's `date` is `helperText`, `icons` is `indicators`, `label` is `aria-label`.
+- **`tone` widened:** a message is info, warning or error; a process is progress, success or stopped.
+- **Small fixes on the way:** the vertical line now sits exactly under the middle of the tick, and a long label wraps instead of running off a narrow screen.
+- **React, Vue and Svelte together,** the first component built in all three from the start. Seven new comparison cases, 48 in all.

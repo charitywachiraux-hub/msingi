@@ -1,0 +1,486 @@
+import { Framework } from "@/components/docs/framework";
+import { FrameworkPicker } from "@/components/docs/framework-picker";
+import { Anatomy } from "@/components/docs/anatomy";
+import Status from "@/components/docs/status";
+import SpecTable from "@/components/docs/spec-table";
+import ComponentPreview from "@/components/docs/component-preview";
+import ComponentSource from "@/components/docs/component-source";
+import PropsTable from "@/components/docs/props-table";
+import { CodeBlock } from "@/components/docs/code-block";
+import { Stepper } from "@/msingi/stepper";
+
+export const metadata = { title: "Stepper" };
+
+# Stepper
+
+The steps of a process in order, and where it is now. Like tracking a parcel: ordered, packed, shipped, delivered.
+
+<Status value="New" changed="22 Dec 2026" />
+
+<ComponentPreview code={`<Stepper
+  aria-label="Order progress"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ]}
+/>`}>
+  <Stepper
+    aria-label="Order progress"
+    steps={[
+      { label: "Ordered", status: "done", helperText: "1 Dec" },
+      { label: "Packed", status: "done", helperText: "2 Dec" },
+      { label: "Shipped", status: "current", helperText: "3 Dec" },
+      { label: "Delivered", status: "upcoming" },
+    ]}
+  />
+</ComponentPreview>
+
+## When to use it
+
+- **Use it** when something moves through known steps, like an order or an application, and people want to know how far it has got.
+- **Don't use it** when the steps can happen in any order, or when there are more than about six.
+- **Use [Tabs](/docs/components/tabs) instead** if people click to switch between sections. A Stepper only shows; nothing in it is clickable.
+- **Use [Breadcrumbs](/docs/components/breadcrumbs) instead** to show where a page sits in the site.
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { part: "container", name: "Container", required: true, size: "50px, two lines (md) · 22px, one line (sm)", prop: "size, tone", rule: "The pill. Every step keeps its frame; only its look changes." },
+    { part: "indicator", name: "Indicator", required: false, size: "size-4 16px (md) · size-3.5 14px (sm)", prop: "indicators", rule: "A tick for done, an X for not done. On every step or none, never a mix.", marker: "above" },
+    { part: "label", name: "Label", required: true, size: "text-sm 14px (md) · text-xs 12px (sm)", prop: "steps[].label", rule: "Medium weight; regular on upcoming steps.", marker: "above" },
+    { part: "helper-text", name: "Helper text", required: false, size: "text-xs 12px", prop: "steps[].helperText", rule: "A date or short note. An upcoming step without one says \"Not yet\".", marker: "below" },
+    { part: "connector", name: "Connector", required: true, size: "w-6 24px arrow (md) · w-3.5 14px arrow (sm) · h-3 12px line (vertical)", prop: "always shown", rule: "Strong up to the current step, faint after it.", marker: "below" },
+  ]}
+>
+  <Stepper className="w-max flex-nowrap!" aria-label="Order progress" steps={[{ label: "Sent", status: "done", helperText: "3 Dec" }, { label: "Home", status: "upcoming" }]} />
+</Anatomy>
+
+**Not included:** clicking a step, step numbers, or a percentage. The order and the marks already say how far along it is.
+
+**Changing it**
+
+- **With props:** the steps, indicators, tone, size and orientation.
+- **In your copy of the file:** the colours. They sit together in one list called `colours`. See [Colouring the steps](#colouring-the-steps).
+- **Never:** animate it, or show more than one current step.
+
+## Variants
+
+### Tone
+
+Tone says how the current step is going. It changes that step only.
+
+- **progress:** still moving. The default.
+- **success:** it reached a good end, so it gets the tick.
+- **stopped:** it ended early. The step goes grey.
+
+<ComponentPreview code={`<Stepper
+  aria-label="Order progress"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ]}
+/>
+
+<Stepper
+  aria-label="Order progress"
+  tone="success"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "done", helperText: "3 Dec" },
+    { label: "Delivered", status: "current", helperText: "5 Dec" },
+  ]}
+/>
+
+<Stepper
+  aria-label="Order progress"
+  tone="stopped"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Cancelled", status: "current", helperText: "3 Dec" },
+  ]}
+/>`}>
+  <div className="flex max-w-full flex-col items-start gap-6">
+    <Stepper
+      aria-label="Order progress"
+      steps={[
+        { label: "Ordered", status: "done", helperText: "1 Dec" },
+        { label: "Packed", status: "done", helperText: "2 Dec" },
+        { label: "Shipped", status: "current", helperText: "3 Dec" },
+        { label: "Delivered", status: "upcoming" },
+      ]}
+    />
+    <Stepper
+      aria-label="Order progress"
+      tone="success"
+      steps={[
+        { label: "Ordered", status: "done", helperText: "1 Dec" },
+        { label: "Packed", status: "done", helperText: "2 Dec" },
+        { label: "Shipped", status: "done", helperText: "3 Dec" },
+        { label: "Delivered", status: "current", helperText: "5 Dec" },
+      ]}
+    />
+    <Stepper
+      aria-label="Order progress"
+      tone="stopped"
+      steps={[
+        { label: "Ordered", status: "done", helperText: "1 Dec" },
+        { label: "Packed", status: "done", helperText: "2 Dec" },
+        { label: "Cancelled", status: "current", helperText: "3 Dec" },
+      ]}
+    />
+  </div>
+</ComponentPreview>
+
+### Indicators
+
+On by default. Turn them off with `indicators={false}` when the labels say enough.
+
+<ComponentPreview code={`<Stepper
+  aria-label="Order progress"
+  indicators={false}
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ]}
+/>`}>
+  <Stepper
+    aria-label="Order progress"
+    indicators={false}
+    steps={[
+      { label: "Ordered", status: "done", helperText: "1 Dec" },
+      { label: "Packed", status: "done", helperText: "2 Dec" },
+      { label: "Shipped", status: "current", helperText: "3 Dec" },
+      { label: "Delivered", status: "upcoming" },
+    ]}
+  />
+</ComponentPreview>
+
+### Size
+
+**md** has two lines, for the main Stepper on a page. **sm** has one line, for rows in a list, and shows helper text on the current step only.
+
+<ComponentPreview code={`<Stepper
+  aria-label="Order progress"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ]}
+/>
+
+<Stepper
+  aria-label="Order progress"
+  size="sm"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ]}
+/>`}>
+  <div className="flex max-w-full flex-col items-start gap-6">
+    <Stepper
+      aria-label="Order progress"
+      steps={[
+        { label: "Ordered", status: "done", helperText: "1 Dec" },
+        { label: "Packed", status: "done", helperText: "2 Dec" },
+        { label: "Shipped", status: "current", helperText: "3 Dec" },
+        { label: "Delivered", status: "upcoming" },
+      ]}
+    />
+    <Stepper
+      aria-label="Order progress"
+      size="sm"
+      steps={[
+        { label: "Ordered", status: "done", helperText: "1 Dec" },
+        { label: "Packed", status: "done", helperText: "2 Dec" },
+        { label: "Shipped", status: "current", helperText: "3 Dec" },
+        { label: "Delivered", status: "upcoming" },
+      ]}
+    />
+  </div>
+</ComponentPreview>
+
+### Orientation
+
+**horizontal** is a row that wraps if it must. **vertical** is a stack, with every step as wide as the widest. **auto** picks for you: a stack on narrow screens, a row on wider ones.
+
+<ComponentPreview code={`<Stepper
+  aria-label="Order progress"
+  orientation="vertical"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ]}
+/>`}>
+  <Stepper
+    aria-label="Order progress"
+    orientation="vertical"
+    steps={[
+      { label: "Ordered", status: "done", helperText: "1 Dec" },
+      { label: "Packed", status: "done", helperText: "2 Dec" },
+      { label: "Shipped", status: "current", helperText: "3 Dec" },
+      { label: "Delivered", status: "upcoming" },
+    ]}
+  />
+</ComponentPreview>
+
+## States
+
+A step is in one of three states. Go in order: done first, then one current step, then upcoming.
+
+<SpecTable
+  columns={["Status","What it means","How it looks"]}
+  mono={[0]}
+  rows={[
+    ["done","Finished.","Solid frame, filled tick."],
+    ["current","Where things are now. Exactly one.","Strongest frame, and the only one with a fill."],
+    ["upcoming","Not reached yet.","Dashed frame, muted text, outlined X."],
+  ]}
+/>
+
+## Colouring the steps
+
+Msingi's Stepper is black and grey. Your project brings its own colours, and they can be any you like, as long as they follow these rules:
+
+- **Done, current and upcoming look different** at a glance.
+- **Done steps and the path between them share one colour:** the one your project uses for "finished".
+- **The current step stands out most.** It's the only one with a fill.
+- **Upcoming steps stay quiet:** a dashed frame and muted text, never a bright colour.
+- **Colour is never the only clue.** The tick, the X and the dashed frame should still make sense in black and white.
+- **Don't use the warning or error colour for normal progress.** It reads as "something's wrong".
+- **Check the contrast** of any colour you choose, as on the [Colour](/docs/foundations/colour) page.
+
+## Content
+
+- **Short labels:** one or two words, like "Shipped", not "Your order has been shipped".
+- **Say what happened,** and use the same kind of word for each step: Ordered, Packed, Shipped.
+- **Format dates before you pass them in,** like "3 Dec". The Stepper shows helper text exactly as given.
+
+## Responsiveness
+
+- **Narrow:** a row wraps onto more lines. Use `orientation="auto"` to stack the steps instead, which is easier to follow. Make your window narrower than 640px to see this example change.
+- **Medium and wide:** one row, if the steps fit.
+
+<ComponentPreview code={`<Stepper
+  aria-label="Order progress"
+  orientation="auto"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ]}
+/>`}>
+  <Stepper
+    aria-label="Order progress"
+    orientation="auto"
+    steps={[
+      { label: "Ordered", status: "done", helperText: "1 Dec" },
+      { label: "Packed", status: "done", helperText: "2 Dec" },
+      { label: "Shipped", status: "current", helperText: "3 Dec" },
+      { label: "Delivered", status: "upcoming" },
+    ]}
+  />
+</ComponentPreview>
+
+## Accessibility
+
+- It's an ordered list with a name, so screen readers say "Order progress, list, 4 items".
+- Each step says its status in words: "Shipped 3 Dec, current step".
+- The current step is marked with `aria-current="step"`.
+- Ticks, Xs and arrows are hidden from screen readers. The words already say it.
+
+<SpecTable
+  columns={["Key","What it does"]}
+  rows={[
+    ["Tab","Skips past it. Nothing in it is clickable."],
+  ]}
+/>
+
+## Figma
+
+<SpecTable
+  columns={["Figma property","Values","Prop"]}
+  mono={[2]}
+  rows={[
+    ["Status (each step)","Done, Current, Upcoming","steps[].status"],
+    ["Label (each step)","text","steps[].label"],
+    ["Helper text (each step)","text","steps[].helperText"],
+    ["Indicators","true, false","indicators"],
+    ["Tone","Progress, Success, Stopped","tone"],
+    ["Size","sm, md","size"],
+    ["Orientation","Horizontal, Vertical","orientation"],
+  ]}
+/>
+
+## Installation
+
+<FrameworkPicker />
+
+<Framework name="react">
+
+Copy this file into your project, for example into `components/msingi/stepper.tsx`. It needs no other file. It is plain React written in TypeScript, so it works in Next.js, React Router or any React app.
+
+<ComponentSource name="stepper" />
+
+</Framework>
+
+<Framework name="vue">
+
+Copy this file into your project, for example into `components/msingi/vue/Stepper.vue`. It needs no other file. It's a Vue 3 component written in TypeScript, so it works in Vite, Nuxt or any Vue 3 app.
+
+<ComponentSource name="Stepper" framework="vue" />
+
+</Framework>
+
+<Framework name="svelte">
+
+Copy this file into your project, for example into `lib/msingi/svelte/Stepper.svelte`. It needs no other file. It's a Svelte 5 component written in TypeScript, so it works in SvelteKit or any Svelte 5 app.
+
+<ComponentSource name="Stepper" framework="svelte" />
+
+</Framework>
+
+## Usage
+
+List the steps in order and give each one a status. When things move on, change the statuses.
+
+<Framework name="react">
+
+<CodeBlock
+  title="tsx"
+  code={`import { Stepper } from "@/components/msingi/stepper";
+
+<Stepper
+  aria-label="Order progress"
+  orientation="auto"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ]}
+/>`}
+/>
+
+</Framework>
+
+<Framework name="vue">
+
+<CodeBlock
+  title="vue"
+  code={`<script setup lang="ts">
+import Stepper, { type Step } from "@/components/msingi/vue/Stepper.vue";
+
+const steps: Step[] = [
+  { label: "Ordered", status: "done", helperText: "1 Dec" },
+  { label: "Packed", status: "done", helperText: "2 Dec" },
+  { label: "Shipped", status: "current", helperText: "3 Dec" },
+  { label: "Delivered", status: "upcoming" },
+];
+</script>
+
+<template>
+  <Stepper aria-label="Order progress" orientation="auto" :steps="steps" />
+</template>`}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<CodeBlock
+  title="svelte"
+  code={`<script lang="ts">
+  import Stepper from "$lib/msingi/svelte/Stepper.svelte";
+</script>
+
+<Stepper
+  aria-label="Order progress"
+  orientation="auto"
+  steps={[
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done", helperText: "2 Dec" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ]}
+/>`}
+/>
+
+</Framework>
+
+## Props
+
+<Framework name="react">
+
+<PropsTable
+  rows={[
+    ["steps", "Step[]", "", "In the order they happen. Step is { label, status, helperText? }; status is done, current or upcoming."],
+    ["aria-label", "string", "", "Names the list for screen readers, like \"Order progress\". Always give one."],
+    ["indicators", "boolean", "true", "Tick for done, X for not done, on every step or none."],
+    ["tone", '"progress" | "success" | "stopped"', '"progress"', "How the current step is going."],
+    ["size", '"sm" | "md"', '"md"', "How big it is."],
+    ["orientation", '"horizontal" | "vertical" | "auto"', '"horizontal"', "auto stacks below 640px and is a row from there up."],
+    ["className", "string", "", "Extra classes on the list."],
+  ]}
+/>
+
+</Framework>
+
+<Framework name="vue">
+
+<PropsTable
+  rows={[
+    ["steps", "Step[]", "", "In the order they happen. Step is { label, status, helperText? }; status is done, current or upcoming."],
+    ["aria-label", "string", "", "Names the list for screen readers, like \"Order progress\". Always give one."],
+    ["indicators", "boolean", "true", "Tick for done, X for not done, on every step or none."],
+    ["tone", '"progress" | "success" | "stopped"', '"progress"', "How the current step is going."],
+    ["size", '"sm" | "md"', '"md"', "How big it is."],
+    ["orientation", '"horizontal" | "vertical" | "auto"', '"horizontal"', "auto stacks below 640px and is a row from there up."],
+    ["class", "string", "", "Extra classes on the list."],
+  ]}
+/>
+
+</Framework>
+
+<Framework name="svelte">
+
+<PropsTable
+  rows={[
+    ["steps", "Step[]", "", "In the order they happen. Step is { label, status, helperText? }; status is done, current or upcoming."],
+    ["aria-label", "string", "", "Names the list for screen readers, like \"Order progress\". Always give one."],
+    ["indicators", "boolean", "true", "Tick for done, X for not done, on every step or none."],
+    ["tone", '"progress" | "success" | "stopped"', '"progress"', "How the current step is going."],
+    ["size", '"sm" | "md"', '"md"', "How big it is."],
+    ["orientation", '"horizontal" | "vertical" | "auto"', '"horizontal"', "auto stacks below 640px and is a row from there up."],
+    ["class", "string", "", "Extra classes on the list."],
+  ]}
+/>
+
+</Framework>
+
+## Do and don't
+
+- **Do** show exactly one current step.
+- **Do** keep every step in view, including the ones to come.
+- **Don't** animate or pulse the current step. Its fill already says it's live.
+- **Don't** give some steps an indicator and others none.
+
+## Related
+
+- [Tabs](/docs/components/tabs): sections people click between.
+- [Breadcrumbs](/docs/components/breadcrumbs): where a page sits in the site.
+- [Chip](/docs/components/chip): a single label, like one status on its own.

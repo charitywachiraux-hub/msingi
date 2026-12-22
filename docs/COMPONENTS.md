@@ -1,16 +1,17 @@
 # Msingi components: what's built and what's left
 
-Last updated 21 Dec 2026, after 1 to 7 and 13 to 19. Pick by number, for example "do 1 to 5".
+Last updated 22 Dec 2026, after the Stepper. Pick by number, for example "do 1 to 5".
 
 ## The Anatomy rule (21 Dec 2026)
 
 Every component page follows the order and Anatomy section on /docs/components. **All 20 built components are done** (21 Dec 2026). Every new one follows it from the start. Search's `emptyHint` is now `emptyHelperText`. "On phones" is now **Responsiveness** (Narrow, Medium, Wide, Touch, Folds and edges; only the lines that apply). Still to do: components respond to the screen's width today; moving them to respond to the space they're given (container queries) is a later change.
 
-## Built (22)
+## Built (23)
 
 - Avatar, Chip, Empty state, Pagination, Toggle group, Tooltip and InfoTip: no known issues from the checks done when each was built.
 - Theme toggle, Tabs, Search, Sidebar nav (with the phone menu), Text link, Breadcrumbs, Skeleton: built 21 Dec 2026, from 1 to 7 below.
 - Alert, Text input, Textarea, Checkbox, Radio group, Switch, Select (and Field, which they share): built 21 Dec 2026, from 13 to 19 below, after Charity chose clear red and amber for errors and warnings.
+- Stepper: built 22 Dec 2026 in React, Vue and Svelte, from Bunge Hub's Stepper. In core colours, the progress and success tones differ only by the X or tick, so with `indicators` off they look the same until a project adds its own colours.
 - Button: no loading state, and no ready-made link version (links can only borrow its look through `buttonClasses`).
 - All of them: not yet seen in the Bunge Hub theme.
 

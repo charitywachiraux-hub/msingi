@@ -9,6 +9,7 @@ import SkeletonText from "../../src/msingi/vue/SkeletonText.vue";
 import Avatar from "../../src/msingi/vue/Avatar.vue";
 import Alert from "../../src/msingi/vue/Alert.vue";
 import Breadcrumbs from "../../src/msingi/vue/Breadcrumbs.vue";
+import Stepper from "../../src/msingi/vue/Stepper.vue";
 import EmptyState from "../../src/msingi/vue/EmptyState.vue";
 import ChipGroup from "../../src/msingi/vue/ChipGroup.vue";
 import Icon from "../../src/msingi/vue/Icon.vue";
@@ -48,6 +49,7 @@ const toggle = (t: string) => (on.value = on.value.includes(t) ? on.value.filter
     <Alert tone="warning" title="Almost full">You've used 90% of your space.</Alert>
     <Alert tone="error" title="Changes not saved">The connection dropped.<template #action><Button size="sm">Try again</Button></template></Alert>
     <Breadcrumbs :items="[{ title: 'Items', href: '#items' }, { title: 'Reports', href: '#reports' }, { title: 'Annual report' }]" />
+    <Stepper orientation="auto" aria-label="Order progress" :steps="[{ label: 'Ordered', status: 'done', helperText: '1 Dec' }, { label: 'Shipped', status: 'current', helperText: '3 Dec' }, { label: 'Delivered', status: 'upcoming' }]" />
     <EmptyState title="No items match these filters" description="Try a different status.">
       <template #icon><Icon name="search" /></template>
       <template #action><Button>Clear filters</Button></template>

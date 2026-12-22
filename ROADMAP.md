@@ -22,6 +22,7 @@ The order we work in. Take the next one down the list; no need to choose each ti
 - [x] The Anatomy rule: every component page in one order, with its parts numbered on the live component (21 Dec 2026)
 - [x] 5. Phone menu: a Menu button in the header opens every docs page, built as part of Sidebar nav (21 Dec 2026)
 - [x] Vue and Svelte, batch 1: Button, Chip, Text link, Skeleton, Avatar, Alert, Breadcrumbs, Empty state, with a React / Vue / Svelte picker in the docs (21 Dec 2026)
+- [x] Stepper, brought in from Bunge Hub and made general, in React, Vue and Svelte (22 Dec 2026)
 
 ## Next, in order
 

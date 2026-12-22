@@ -8,6 +8,7 @@
   import Avatar from "../../src/msingi/svelte/Avatar.svelte";
   import Alert from "../../src/msingi/svelte/Alert.svelte";
   import Breadcrumbs from "../../src/msingi/svelte/Breadcrumbs.svelte";
+  import Stepper from "../../src/msingi/svelte/Stepper.svelte";
   import EmptyState from "../../src/msingi/svelte/EmptyState.svelte";
   import ChipGroup from "../../src/msingi/svelte/ChipGroup.svelte";
   import Icon from "../../src/msingi/svelte/Icon.svelte";
@@ -48,6 +49,7 @@
   <Alert tone="warning" title="Almost full">You've used 90% of your space.</Alert>
   <Alert tone="error" title="Changes not saved">The connection dropped.{#snippet action()}<Button size="sm">Try again</Button>{/snippet}</Alert>
   <Breadcrumbs items={[{ title: "Items", href: "#items" }, { title: "Reports", href: "#reports" }, { title: "Annual report" }]} />
+  <Stepper orientation="auto" aria-label="Order progress" steps={[{ label: "Ordered", status: "done", helperText: "1 Dec" }, { label: "Shipped", status: "current", helperText: "3 Dec" }, { label: "Delivered", status: "upcoming" }]} />
   <EmptyState title="No items match these filters" description="Try a different status.">
     {#snippet icon()}<Icon name="search" />{/snippet}
     {#snippet action()}<Button>Clear filters</Button>{/snippet}

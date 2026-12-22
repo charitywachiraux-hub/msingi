@@ -17,6 +17,7 @@ import { Avatar } from "../../src/msingi/avatar";
 import { Alert } from "../../src/msingi/alert";
 import { Breadcrumbs } from "../../src/msingi/breadcrumbs";
 import { EmptyState } from "../../src/msingi/empty-state";
+import { Stepper } from "../../src/msingi/stepper";
 
 import VButton from "../../src/msingi/vue/Button.vue";
 import VChip from "../../src/msingi/vue/Chip.vue";
@@ -28,6 +29,7 @@ import VAvatar from "../../src/msingi/vue/Avatar.vue";
 import VAlert from "../../src/msingi/vue/Alert.vue";
 import VBreadcrumbs from "../../src/msingi/vue/Breadcrumbs.vue";
 import VEmptyState from "../../src/msingi/vue/EmptyState.vue";
+import VStepper from "../../src/msingi/vue/Stepper.vue";
 
 import SButton from "../../src/msingi/svelte/Button.svelte";
 import SChip from "../../src/msingi/svelte/Chip.svelte";
@@ -39,6 +41,7 @@ import SAvatar from "../../src/msingi/svelte/Avatar.svelte";
 import SAlert from "../../src/msingi/svelte/Alert.svelte";
 import SBreadcrumbs from "../../src/msingi/svelte/Breadcrumbs.svelte";
 import SEmptyState from "../../src/msingi/svelte/EmptyState.svelte";
+import SStepper from "../../src/msingi/svelte/Stepper.svelte";
 
 /** Content passed into a component, written once as HTML for all three. */
 const STAR = '<span class="star">★</span>';
@@ -79,6 +82,16 @@ async function renderSvelte([C, props, slots = {}]: Case["svelte"]) {
 }
 
 const crumbs = [{ title: "Items", href: "/items" }, { title: "Reports", href: "/items/reports" }, { title: "Annual report" }];
+
+const order = {
+  "aria-label": "Order progress",
+  steps: [
+    { label: "Ordered", status: "done", helperText: "1 Dec" },
+    { label: "Packed", status: "done" },
+    { label: "Shipped", status: "current", helperText: "3 Dec" },
+    { label: "Delivered", status: "upcoming" },
+  ],
+};
 
 const cases: Case[] = [
   same("Button outlined", Button, VButton, SButton, {}, { default: "Save" }),
@@ -133,6 +146,18 @@ const cases: Case[] = [
   same("Empty state title only", EmptyState, VEmptyState, SEmptyState, { title: "Nothing saved yet" }),
   same("Empty state full", EmptyState, VEmptyState, SEmptyState, { title: "No items match", description: "Try a different status." }, { icon: STAR, action: TRY }),
   same("Empty state sm", EmptyState, VEmptyState, SEmptyState, { title: "No results", description: "Try fewer words.", size: "sm" }, { action: TRY }),
+  same("Stepper", Stepper, VStepper, SStepper, order),
+  same("Stepper no indicators", Stepper, VStepper, SStepper, { ...order, indicators: false }),
+  same("Stepper success", Stepper, VStepper, SStepper, { ...order, tone: "success" }),
+  same("Stepper stopped sm", Stepper, VStepper, SStepper, { ...order, tone: "stopped", size: "sm" }),
+  same("Stepper vertical", Stepper, VStepper, SStepper, { ...order, orientation: "vertical" }),
+  same("Stepper auto sm no indicators", Stepper, VStepper, SStepper, { ...order, orientation: "auto", size: "sm", indicators: false }),
+  {
+    name: "Stepper auto with own class",
+    react: [Stepper, { ...order, orientation: "auto", className: "mt-4" }],
+    vue: [VStepper, { ...order, orientation: "auto", class: "mt-4" }],
+    svelte: [SStepper, { ...order, orientation: "auto", class: "mt-4" }],
+  },
 ];
 
 describe("React, Vue and Svelte draw the same HTML", () => {

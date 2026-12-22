@@ -6,6 +6,7 @@ import { Loading, Skeleton, SkeletonText } from "../../src/msingi/skeleton";
 import { Avatar } from "../../src/msingi/avatar";
 import { Alert } from "../../src/msingi/alert";
 import { Breadcrumbs } from "../../src/msingi/breadcrumbs";
+import { Stepper } from "../../src/msingi/stepper";
 import { EmptyState } from "../../src/msingi/empty-state";
 import { ChipGroup } from "../../src/msingi/chip-group";
 import { ChevronRightIcon, PlusIcon, SearchIcon } from "../../src/msingi/icons";
@@ -46,6 +47,7 @@ export default function ReactDemo() {
       <Alert tone="warning" title="Almost full">You've used 90% of your space.</Alert>
       <Alert tone="error" title="Changes not saved" action={<Button size="sm">Try again</Button>}>The connection dropped.</Alert>
       <Breadcrumbs items={[{ title: "Items", href: "#items" }, { title: "Reports", href: "#reports" }, { title: "Annual report" }]} />
+      <Stepper orientation="auto" aria-label="Order progress" steps={[{ label: "Ordered", status: "done", helperText: "1 Dec" }, { label: "Shipped", status: "current", helperText: "3 Dec" }, { label: "Delivered", status: "upcoming" }]} />
       <EmptyState title="No items match these filters" description="Try a different status." icon={<SearchIcon />} action={<Button>Clear filters</Button>} />
     </div>
   );

@@ -45,6 +45,7 @@ export const docsNav: NavGroup[] = [
       { title: "Select", href: "/docs/components/select" },
       { title: "Sidebar nav", href: "/docs/components/sidebar-nav" },
       { title: "Skeleton", href: "/docs/components/skeleton" },
+      { title: "Stepper", href: "/docs/components/stepper" },
       { title: "Switch", href: "/docs/components/switch" },
       { title: "Tabs", href: "/docs/components/tabs" },
       { title: "Text input", href: "/docs/components/text-input" },
