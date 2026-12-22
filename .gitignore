@@ -43,3 +43,8 @@ next-env.d.ts
 # Vue and Svelte test app
 /playground/node_modules
 /playground/dist
+
+# Component briefs from other projects (this repo is public)
+/docs/inbox/*
+!/docs/inbox/README.md
+!/docs/inbox/TEMPLATE.md

@@ -228,3 +228,7 @@ Brought in from Bunge Hub's Stepper and made general, with an order (Ordered, Pa
 - **`tone` widened:** a message is info, warning or error; a process is progress, success or stopped.
 - **Small fixes on the way:** the vertical line now sits exactly under the middle of the tick, and a long label wraps instead of running off a narrow screen.
 - **React, Vue and Svelte together,** the first component built in all three from the start. Seven new comparison cases, 48 in all.
+
+## 22 Dec 2026: The inbox
+
+A quicker way to bring components in from other projects, using the Stepper brief as the model. A project fills in `docs/inbox/TEMPLATE.md` and leaves it in `docs/inbox/`; Msingi picks it up, builds it and moves the brief to `done/`. Briefs stay out of git, because the repo is public and a brief can name private files.
